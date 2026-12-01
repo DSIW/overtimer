@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, Chip } from "@mui/material";
 import SportsScoreIcon from "@mui/icons-material/SportsScore";
 import { format } from "date-fns";
 
@@ -7,20 +7,30 @@ interface Props {
 }
 
 export default function ForecastIndicator({ endTime }: Props) {
+  const formatted = format(endTime, "HH:mm");
+
   return (
-    <Box
-      aria-label="forecast end time"
+    <Chip
+      size="small"
+      icon={<SportsScoreIcon />}
+      aria-label={`forecast end time ${formatted}`}
+      label={
+        <Box component="span" sx={{ fontVariantNumeric: "tabular-nums" }}>
+          {formatted}
+        </Box>
+      }
       sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: 0.5,
-        fontSize: "0.8em",
-        color: "text.secondary",
-        fontVariantNumeric: "tabular-nums",
+        mt: "1.5rem",
+        color: "primary.main",
+        bgcolor: "action.hover",
+        "& .MuiChip-icon": { color: "primary.main" },
+        "@keyframes forecast-fade-in": {
+          from: { opacity: 0 },
+          to: { opacity: 1 },
+        },
+        animation: "forecast-fade-in 0.4s ease-out",
+        "@media (prefers-reduced-motion: reduce)": { animation: "none" },
       }}
-    >
-      <SportsScoreIcon fontSize="inherit" aria-hidden />
-      {format(endTime, "HH:mm")}
-    </Box>
+    />
   );
 }
