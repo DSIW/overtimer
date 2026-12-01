@@ -6,6 +6,7 @@ import "react-circular-progressbar/dist/styles.css";
 import TimeLog from "../../domain/TimeLog";
 import Time from "./Time";
 import PauseIndicator from "./PauseIndicator";
+import ForecastIndicator from "./ForecastIndicator";
 import StartStopButton from "./StartStopButton";
 import TimeLogStatistics from "../../domain/TimeLogStatistics";
 import { useTheme } from "@mui/material";
@@ -26,7 +27,7 @@ export default function Timer({ timeLogs, onClick }: Props) {
 
   const statistics = new TimeLogStatistics(timeLogs);
 
-  const { isRunning, value, percentage, isOverdue, pauseMs } =
+  const { isRunning, value, percentage, isOverdue, pauseMs, endForecast } =
     statistics.getTimerValues();
 
   const color = isOverdue ? red : blue;
@@ -52,6 +53,8 @@ export default function Timer({ timeLogs, onClick }: Props) {
           >
             <Time milliseconds={value} />
           </div>
+
+          {endForecast && <ForecastIndicator endTime={endForecast} />}
 
           <StartStopButton
             isRunning={isRunning}
