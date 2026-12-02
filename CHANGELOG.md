@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/DSIW/overtimer/compare/overtimer-v1.5.0...overtimer-v1.5.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* refuse to start while a time log runs and warn about open ones ([#1433](https://github.com/DSIW/overtimer/issues/1433)) ([b05cfff](https://github.com/DSIW/overtimer/commit/b05cfffe4e80e9d167a7b3b715ea08a8c30e1beb))
+
 ## [1.5.0](https://github.com/DSIW/overtimer/compare/overtimer-v1.4.0...overtimer-v1.5.0) (2026-12-01)
 
 
