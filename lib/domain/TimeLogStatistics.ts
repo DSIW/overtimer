@@ -44,19 +44,11 @@ export default class TimeLogStatistics {
 
     const percentage = isOverdue ? 100 : (value / totalWorkTimeMs) * 100;
 
-    // Only a running timer can be forecast: the target is reached once the
-    // remaining work time has passed without a further pause.
-    const endForecast =
-      isRunning && !isOverdue
-        ? new Date(+this.nowDate + workTimeMs)
-        : undefined;
-
     return {
       isRunning,
       value,
       percentage,
       isOverdue,
-      endForecast,
       pauseMs: isRunning || isOverdue ? undefined : this.getCurrentPauseMs(),
     };
   }

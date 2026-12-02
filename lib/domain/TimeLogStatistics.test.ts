@@ -267,24 +267,7 @@ describe("TimeLogStatistics", () => {
         value: 4 * HOUR,
         percentage: 50,
         isOverdue: false,
-        endForecast: DateFns.addHours(today, 4),
       });
-    });
-
-    it("forecasts no end time when the timer is stopped", () => {
-      const statistics = new TimeLogStatistics([], TODAY);
-
-      expect(statistics.getTimerValues().endForecast).toBeUndefined();
-    });
-
-    it("forecasts no end time once the target is reached", () => {
-      const today = withTime(new Date(), "17:00:00");
-      const timeLog = TimeLogTestFactory.testRunningTimeLog(
-        DateFns.subHours(today, 9)
-      );
-      const statistics = new TimeLogStatistics([timeLog], today);
-
-      expect(statistics.getTimerValues().endForecast).toBeUndefined();
     });
 
     it("returns overtime of 1h if timer runs for 9 hours", () => {

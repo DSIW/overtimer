@@ -460,9 +460,6 @@ surface TimerDashboard {
     let remaining_today = config.daily_target_work_time - worked_today
     let is_overdue = remaining_today <= 0.minutes
     let is_running = shown_logs.any(l => l.status = running)
-    -- Forecast: while running and below the target, the target is reached
-    -- once the remaining time has passed (assuming no further pause).
-    let forecast_end = now + remaining_today
 
     -- Pause: time since the last stop today, shown only while stopped,
     -- below the daily target and within the pause window.
@@ -487,7 +484,6 @@ surface TimerDashboard {
         absolute(remaining_today) when is_overdue
         is_running
         is_overdue
-        forecast_end when is_running and not is_overdue
         now - last_stop_today
             when not is_running and not is_overdue and in_pause_window
                 and last_stop_today != null
