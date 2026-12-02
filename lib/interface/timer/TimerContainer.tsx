@@ -50,13 +50,16 @@ export default function TimerContainer({ timeLogs }: Props) {
     isOverdue ? "Stop working!" : `${formattedDuration} remaining`
   );
 
-  async function handleStartStop() {
+  async function handleStartStop(): Promise<boolean | void> {
     if (currentTimeLog && currentTimeLog.isRunning()) {
       pause();
       await timerApplicationService.stop(currentTimeLog);
     } else {
-      start();
-      await timerApplicationService.start();
+      const started = await timerApplicationService.start();
+      if (started) {
+        start();
+      }
+      return started;
     }
   }
 

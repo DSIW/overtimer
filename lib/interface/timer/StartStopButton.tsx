@@ -9,7 +9,8 @@ import TimeLog from "../../domain/TimeLog";
 interface Props {
   isRunning: boolean;
   isOverdue: boolean;
-  onClick: () => Promise<void>;
+  // resolves to false if no timer was started
+  onClick: () => Promise<boolean | void>;
 }
 
 export default function StartStopButton({
@@ -30,8 +31,9 @@ export default function StartStopButton({
   }
 
   async function handleExtendedStart() {
-    await onClick();
-    dialogState.open();
+    if ((await onClick()) !== false) {
+      dialogState.open();
+    }
   }
 
   function close() {

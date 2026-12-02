@@ -13,7 +13,7 @@ import { useTheme } from "@mui/material";
 
 interface Props {
   timeLogs: TimeLog[];
-  onClick: () => Promise<void>;
+  onClick: () => Promise<boolean | void>;
 }
 
 const GRAY = "#dddddd";

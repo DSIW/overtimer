@@ -4,6 +4,7 @@ import TimeLogSummary from "./stats/TimeLogSummary";
 import TimerContainer from "./timer/TimerContainer";
 import { SnackbarProvider } from "notistack";
 import PersistenceWarning from "./PersistenceWarning";
+import OpenTimeLogsWarning from "./OpenTimeLogsWarning";
 import { useTimeLogs } from "./hooks/useTimeLogs";
 import { useTimeRangeOption } from "./hooks/useTimeRangeOption";
 import Footer from "./footer/Footer";
@@ -15,6 +16,7 @@ export default function TimerApp() {
   return (
     <>
       <SnackbarProvider maxSnack={1}>
+        <OpenTimeLogsWarning />
         <TimerContainer timeLogs={timeLogs} />
         <TimeLogSummary timeLogs={timeLogs} />
         <PersistenceWarning timeLogs={timeLogs} />
