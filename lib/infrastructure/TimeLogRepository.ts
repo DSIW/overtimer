@@ -23,6 +23,15 @@ export default class TimeLogRepository {
     return await this.db.timeLogs.count();
   }
 
+  async running(): Promise<TimeLog[]> {
+    const records = await this.db.timeLogs
+      .orderBy("startTime")
+      .filter((timeLog) => !timeLog.endTime)
+      .reverse()
+      .toArray();
+    return records.map((record) => new TimeLog({ ...record }));
+  }
+
   async allBefore(limitDate: Date, endDate?: Date): Promise<TimeLog[]> {
     const records = await this.db.timeLogs
       .orderBy("startTime")

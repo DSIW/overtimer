@@ -107,3 +107,21 @@ describe("TimeLogRepository#allBefore (time logs shown for a time range)", () =>
     expect(await repository.count()).toBe(2);
   });
 });
+
+describe("TimeLogRepository#running", () => {
+  it("returns only time logs without end time, newest first", async () => {
+    store("2026-07-01T08:00:00Z", "2026-07-03T08:00:00Z");
+    records.push({
+      id: 3,
+      startTime: new Date("2026-07-02T08:00:00Z"),
+      endTime: new Date("2026-07-02T16:00:00Z"),
+    });
+
+    const running = await new TimeLogRepository().running();
+
+    expect(startsOf(running)).toEqual([
+      "2026-07-03T08:00:00.000Z",
+      "2026-07-01T08:00:00.000Z",
+    ]);
+  });
+});

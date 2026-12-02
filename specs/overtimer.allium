@@ -173,7 +173,9 @@ rule StartTimer {
 
     @guidance
         -- The dashboard decides between start and stop by looking at the
-        -- most recent time log only; see open questions.
+        -- most recent time log only; see open questions. The requirement
+        -- is enforced on the whole history, including time logs outside
+        -- the selected time range: a start while any log runs is ignored.
 }
 
 -- "Start with time": the worker is already working and back-dates the
@@ -217,6 +219,18 @@ rule DiscardEmptyTimeLog {
     requires: stopped_at <= log.started_at
 
     ensures: not exists log
+}
+
+-- A timer forgotten on an earlier day keeps running and blocks starting a
+-- new one, even when the selected time range hides it. The worker can end
+-- all of them at once; each ends at the end of the day it started on.
+rule CloseOpenTimeLogsBeforeToday {
+    when: WorkerClosesOpenTimeLogs(worker)
+
+    for log in TimeLogs where status = running and day != day_of(now):
+        ensures:
+            log.status = done
+            log.ended_at = end_of_day(log.day)
 }
 
 -- Editing and deleting ---------------------------------------
@@ -460,6 +474,8 @@ surface TimerDashboard {
     let remaining_today = config.daily_target_work_time - worked_today
     let is_overdue = remaining_today <= 0.minutes
     let is_running = shown_logs.any(l => l.status = running)
+    let open_logs_before_today =
+        TimeLogs where status = running and day != day_of(now)
     -- Forecast: while running and below the target, the target is reached
     -- once the remaining time has passed (assuming no further pause).
     let forecast_end = now + remaining_today
@@ -492,6 +508,10 @@ surface TimerDashboard {
             when not is_running and not is_overdue and in_pause_window
                 and last_stop_today != null
 
+        -- Warning for forgotten timers: running time logs from earlier days
+        -- are listed regardless of the selected time range.
+        open_logs_before_today when open_logs_before_today.count > 0
+
         -- Overtime summary.
         weekly_overtime when weekly_overtime != 0.minutes
         total_overtime
@@ -510,6 +530,7 @@ surface TimerDashboard {
     provides:
         WorkerStartsTimer(worker) when not is_running
         WorkerStartsTimerWithStartTime(worker, started_at) when not is_running
+        WorkerClosesOpenTimeLogs(worker) when open_logs_before_today.count > 0
         for log in shown_logs:
             WorkerStopsTimer(worker, log) when log.status = running
             WorkerEditsTimeLog(worker, log, started_at, ended_at?)
@@ -629,7 +650,7 @@ surface AnalysisPage {
 -- Open Questions
 ------------------------------------------------------------
 
-open question "Start/stop is decided by the most recent time log only (the timer stops the latest log if it is running, otherwise starts a new one). Should the rule be 'no running time log exists' as specified, or is a second running log (e.g. after back-dating a running log before an earlier done log) acceptable?"
+open question "Start/stop is decided by the most recent shown time log only (the timer stops the latest log if it is running, otherwise starts a new one). Starting is refused while any time log runs, but the button can still read Start when the running log is outside the selected range. Should the dashboard decide on the whole history?"
 open question "'Start with time' is implemented as start-now plus an edit dialog; cancelling the dialog leaves the log started at now. Is that intended, or should cancelling abort the start?"
 open question "Every calendar day with at least one done time log is expected to have 8 h of work, including weekends and public holidays, while days without time logs count as neither over- nor undertime. Is counting weekend days as 8 h targets intended?"
 open question "Dashboard statistics (total and weekly overtime, today's remaining time) only consider time logs inside the selected time range, so 'total overtime' changes with the range. Is total overtime meant to be range-scoped?"

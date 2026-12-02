@@ -2,18 +2,22 @@ import { vi } from "vitest";
 import TimeLog from "../domain/TimeLog";
 import TimerApplicationService from "./TimerApplicationService";
 
-const { save, update, remove, exportAfterWorkdayEnd } = vi.hoisted(() => ({
-  save: vi.fn(),
-  update: vi.fn(),
-  remove: vi.fn(),
-  exportAfterWorkdayEnd: vi.fn(),
-}));
+const { save, update, remove, running, exportAfterWorkdayEnd } = vi.hoisted(
+  () => ({
+    save: vi.fn(),
+    update: vi.fn(),
+    remove: vi.fn(),
+    running: vi.fn(),
+    exportAfterWorkdayEnd: vi.fn(),
+  })
+);
 
 vi.mock("../infrastructure/TimeLogRepository", () => ({
   default: class {
     save = save;
     update = update;
     delete = remove;
+    running = running;
   },
 }));
 vi.mock("./ExportImportApplicationService", () => ({
@@ -81,19 +85,94 @@ describe("TimerApplicationService#start()", () => {
     vi.setSystemTime(new Date("2026-10-28T10:00:00.800"));
   });
 
+  beforeEach(() => {
+    running.mockResolvedValue([]);
+  });
+
   afterEach(() => {
     vi.useRealTimers();
-    vi.clearAllMocks();
+    vi.resetAllMocks();
   });
 
   it("creates a running time log started now", async () => {
-    await new TimerApplicationService().start();
+    expect(await new TimerApplicationService().start()).toBe(true);
 
     expect(save).toHaveBeenCalledTimes(1);
     const created: TimeLog = save.mock.calls[0][0];
     expect(created.startTime).toEqual(new Date("2026-10-28T10:00:00"));
     expect(created.endTime).toBeUndefined();
     expect(created.isRunning()).toBe(true);
+  });
+});
+
+describe("TimerApplicationService#start() with a running time log", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-28T10:00:00.800"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.resetAllMocks();
+  });
+
+  it.each([
+    ["today", "2026-10-28T08:00:00"],
+    ["an earlier day", "2026-10-20T08:00:00"],
+  ])("does not start another timer while one runs from %s", async (_, at) => {
+    running.mockResolvedValue([
+      new TimeLog({ id: 1, startTime: new Date(at) }),
+    ]);
+
+    expect(await new TimerApplicationService().start()).toBe(false);
+
+    expect(save).not.toHaveBeenCalled();
+  });
+});
+
+describe("TimerApplicationService open time logs before today", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-28T10:00:00.800"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.resetAllMocks();
+  });
+
+  const today = new TimeLog({
+    id: 3,
+    startTime: new Date("2026-10-28T08:00:00"),
+  });
+  const yesterday = new TimeLog({
+    id: 2,
+    startTime: new Date("2026-10-27T08:00:00"),
+  });
+  const lastWeek = new TimeLog({
+    id: 1,
+    startTime: new Date("2026-10-20T09:00:00"),
+  });
+
+  it("lists only running time logs from earlier days", async () => {
+    running.mockResolvedValue([today, yesterday, lastWeek]);
+
+    expect(
+      await new TimerApplicationService().getOpenTimeLogsBeforeToday()
+    ).toEqual([yesterday, lastWeek]);
+  });
+
+  it("ends each of them at the end of the day it started on", async () => {
+    running.mockResolvedValue([today, yesterday, lastWeek]);
+
+    await new TimerApplicationService().closeOpenTimeLogsBeforeToday();
+
+    expect(update).toHaveBeenCalledTimes(2);
+    expect(update.mock.calls.map(([log]) => log.endTime)).toEqual([
+      new Date("2026-10-27T23:59:59"),
+      new Date("2026-10-20T23:59:59"),
+    ]);
+    expect(exportAfterWorkdayEnd).not.toHaveBeenCalled();
   });
 });
 
