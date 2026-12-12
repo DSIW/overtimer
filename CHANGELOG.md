@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/DSIW/overtimer/compare/overtimer-v1.6.0...overtimer-v1.6.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* repair the analysis page on phones and other browser-check findings ([#1454](https://github.com/DSIW/overtimer/issues/1454)) ([f37306c](https://github.com/DSIW/overtimer/commit/f37306c6cde3dfdee1edf39ac9937e780d234f93))
+
 ## [1.6.0](https://github.com/DSIW/overtimer/compare/overtimer-v1.5.0...overtimer-v1.6.0) (2026-12-12)
 
 
