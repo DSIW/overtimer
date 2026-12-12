@@ -55,6 +55,7 @@
     "test:e2e": "playwright test --ui",
     "test:e2e:headless": "playwright test",
     "vitest": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "screenshots": "node scripts/pr-screenshots.js"
   }
 }

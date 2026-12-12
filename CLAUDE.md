@@ -29,3 +29,9 @@ Pure refactors, dependency bumps and styling changes that do not alter behaviour
 **Never release or deploy without explicit human confirmation.** Merging the release-please PR (`chore(main): release overtimer x.y.z`) publishes a GitHub release and deploys production, so agents must not merge it on their own. An instruction such as "merge all PRs" does not cover it.
 
 Before asking for that confirmation, check every changed UI in a real browser, at desktop and phone width, against a production build with realistic data, and report what you saw.
+
+## Screenshots in pull requests
+
+A pull request that changes the UI shows before and after screenshots in its description. Once the change is committed and the pull request exists, run `npm run screenshots -- <PR number>`. Don't write one-off screenshot scripts.
+
+The script builds the merge base and `HEAD`, takes both pages at phone and desktop width with fixed sample data (never real user data: the repository is public), reports overflow and console errors, adds the changed images to the `pr-screenshots` branch and updates the pull request description. Never delete or rewrite that branch, because pull requests link to it. If a new page or state matters for the change, add it to the script.
