@@ -231,13 +231,19 @@ rule DiscardEmptyTimeLog {
 -- A timer forgotten on an earlier day keeps running and blocks starting a
 -- new one, even when the selected time range hides it. The worker can end
 -- all of them at once; each ends at the end of the day it started on.
+-- As with stopping, a log that would end up empty (started within the
+-- last second of its day) is discarded instead. Closing is not a stop of
+-- the timer: it produces no automatic backup.
 rule CloseOpenTimeLogsBeforeToday {
     when: WorkerClosesOpenTimeLogs(worker)
 
     for log in TimeLogs where status = running and day != day_of(now):
         ensures:
-            log.status = done
-            log.ended_at = end_of_day(log.day)
+            if end_of_day(log.day) > log.started_at:
+                log.status = done
+                log.ended_at = end_of_day(log.day)
+            else:
+                not exists log
 }
 
 -- Editing and deleting ---------------------------------------
@@ -515,9 +521,9 @@ surface TimerDashboard {
             when not is_running and not is_overdue and in_pause_window
                 and last_stop_today != null
 
-        -- Warning for forgotten timers: running time logs from earlier days
-        -- are listed regardless of the selected time range.
-        open_logs_before_today when open_logs_before_today.count > 0
+        -- Warning for forgotten timers: the number of running time logs
+        -- from earlier days, regardless of the selected time range.
+        open_logs_before_today.count when open_logs_before_today.count > 0
 
         -- Overtime summary.
         weekly_overtime when weekly_overtime != 0.minutes
