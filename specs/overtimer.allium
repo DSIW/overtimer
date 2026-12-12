@@ -626,6 +626,14 @@ surface AnalysisPage {
         overtime_of(selected_logs, now)
         selected_workdays.count
 
+        -- "Overtime burn-down": the total overtime as days off
+        -- (overtime / config.daily_target_work_time), the average weekly
+        -- overtime and, from 2 weeks of data on, the projected balance in
+        -- 4 weeks, shown as duration and as days off.
+        overtime_of(selected_logs, now) / config.daily_target_work_time
+        average_weekly_overtime(selected_logs, now)
+        projected_overtime(selected_logs, now)
+
         -- "Days": workdays with overtime versus without.
         (selected_workdays where has_overtime).count
         (selected_workdays where not has_overtime).count
@@ -694,6 +702,12 @@ surface AnalysisPage {
         -- measured in whole minutes since midnight (seconds are dropped),
         -- so the median of an even count can fall on a half minute.
         -- Weekdays without selected workdays are left out.
+        -- average_weekly_overtime: the mean of overtime_of(logs, now) per
+        -- calendar week (Monday first) over the last 8 weeks that contain
+        -- done time logs; weeks without worked days are skipped, 0 without
+        -- data. projected_overtime = overtime_of(selected_logs, now)
+        -- + 4 * average_weekly_overtime, only shown when at least 2 such
+        -- weeks exist. Days off are shown rounded to one decimal.
         -- Breaks: the median pause only counts workdays with at least one
         -- break (two or more done time logs); the median break count counts
         -- every selected workday (a single-log day has 0 breaks). The
