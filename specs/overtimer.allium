@@ -109,6 +109,9 @@ entity Workday {
     -- Sum of the gaps between consecutive done time logs of the day.
     pause: total_gaps(done_logs)
     weekday: weekday_of(day)
+    -- Earliest start and latest end of the done time logs of the day.
+    start_time: earliest_start(done_logs)
+    end_time: latest_end(done_logs)
 
     over_and_undertime: total_work_time - config.daily_target_work_time
     has_overtime: total_work_time > config.daily_target_work_time
@@ -625,6 +628,13 @@ surface AnalysisPage {
             wd.capped_work_time
             wd.overtime
 
+        -- "Working hours": per weekday (Monday first), the median start and
+        -- the median end of its workdays, as time of day.
+        for wd in selected_workdays:
+            wd.weekday
+            wd.start_time
+            wd.end_time
+
         -- "History": over/undertime (signed) summed per period plus the
         -- running cumulative total, in chronological order.
         for wd in selected_workdays:
@@ -639,6 +649,13 @@ surface AnalysisPage {
     @guidance
         -- Weekday statistics: median(pause), median(capped_work_time) and
         -- median(overtime) over the selected workdays sharing a weekday.
+        -- Working hours: per weekday, the median of the time of day of
+        -- start_time and of end_time over the selected workdays sharing
+        -- that weekday (start_time is the earliest start and end_time the
+        -- latest end of the workday's done time logs). The time of day is
+        -- measured in whole minutes since midnight (seconds are dropped),
+        -- so the median of an even count can fall on a half minute.
+        -- Weekdays without selected workdays are left out.
         -- history_of: a period is a calendar week when all selected
         -- workdays fall in one year, otherwise a calendar month; each
         -- period's value is the sum of its workdays' over_and_undertime.
@@ -654,6 +671,7 @@ open question "Start/stop is decided by the most recent shown time log only (the
 open question "'Start with time' is implemented as start-now plus an edit dialog; cancelling the dialog leaves the log started at now. Is that intended, or should cancelling abort the start?"
 open question "Every calendar day with at least one done time log is expected to have 8 h of work, including weekends and public holidays, while days without time logs count as neither over- nor undertime. Is counting weekend days as 8 h targets intended?"
 open question "Dashboard statistics (total and weekly overtime, today's remaining time) only consider time logs inside the selected time range, so 'total overtime' changes with the range. Is total overtime meant to be range-scoped?"
+open question "Working hours measure the time of day as elapsed minutes since local midnight, so on a daylight-saving change day a 09:00 start counts as 08:00 or 10:00. Should the time of day follow the wall clock instead?"
 open question "The time range start and the set of selectable quarters are computed from the date the page was loaded, not the current date, so a page kept open across midnight or a quarter boundary uses a stale range. Intended?"
 open question "The README says 'Limit timelogs to 8 full weeks' but nothing is ever deleted; older logs are only hidden and counted as 'outdated'. Is automatic pruning expected, or should the README change?"
 open question "Importing an empty backup file changes nothing but still reports success. Should an empty import be rejected or replace everything with nothing?"
