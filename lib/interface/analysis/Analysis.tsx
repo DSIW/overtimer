@@ -13,6 +13,8 @@ import OvertimeRatioDiagram from "./days/OvertimeRatioDiagram";
 import OvertimeRatioDiagramDataFactory from "./days/OvertimeRatioDiagramDataFactory";
 import WorkingHoursDiagram from "./hours/WorkingHoursDiagram";
 import WorkingHoursDiagramDataFactory from "./hours/WorkingHoursDiagramDataFactory";
+import TimeOfDayDiagram from "./timeofday/TimeOfDayDiagram";
+import TimeOfDayDiagramDataFactory from "./timeofday/TimeOfDayDiagramDataFactory";
 import { Grid } from "@mui/material";
 
 interface Props {
@@ -29,6 +31,9 @@ export default function Analysis({ timeLogs }: Props) {
 
   const weekdayData = new WeekdayDiagramDataFactory(doneTimeLogs).createData();
   const workingHoursData = new WorkingHoursDiagramDataFactory(
+    doneTimeLogs
+  ).createData();
+  const timeOfDayData = new TimeOfDayDiagramDataFactory(
     doneTimeLogs
   ).createData();
   const overtimeData = new OvertimeDiagramDataFactory(
@@ -55,6 +60,9 @@ export default function Analysis({ timeLogs }: Props) {
         </DiagramCard>
         <DiagramCard title="Working hours">
           <WorkingHoursDiagram data={workingHoursData} />
+        </DiagramCard>
+        <DiagramCard title="Time of day">
+          <TimeOfDayDiagram data={timeOfDayData} />
         </DiagramCard>
         <DiagramCard title="History">
           <OvertimeDiagram data={overtimeData} />
