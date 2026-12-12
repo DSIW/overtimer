@@ -7,6 +7,7 @@ import TimeLogStatistics from "../../domain/TimeLogStatistics";
 import OvertimeDiagram from "./history/OvertimeDiagram";
 import Duration from "../Duration";
 import StatisticsTileRow from "./StatisticsTileRow";
+import SectionHeading from "./SectionHeading";
 import WeekdayDiagram from "./weekday/WeekdayDiagram";
 import DiagramCard from "./DiagramCard";
 import OvertimeRatioDiagram from "./days/OvertimeRatioDiagram";
@@ -68,44 +69,52 @@ export default function Analysis({ timeLogs }: Props) {
 
   return (
     <Fragment>
+      <SectionHeading>Overtime</SectionHeading>
       <StatisticsTileRow>
         <StatisticsTile title="total overtime">
           <Duration milliseconds={totalOvertimeMs} />
         </StatisticsTile>
-        <StatisticsTile title="days">{days}</StatisticsTile>
+        <StatisticsTile title="days worked">{days}</StatisticsTile>
       </StatisticsTileRow>
       <StatisticsTileRow>
-        <StatisticsTile title="overtime as days off">
+        <StatisticsTile title="as days off">
           <DaysOff milliseconds={totalOvertimeMs} />
         </StatisticsTile>
-        <StatisticsTile title="avg. weekly overtime">
+        <StatisticsTile title="weekly average">
           <Duration milliseconds={forecast.getAverageWeeklyOvertimeMs()} />
         </StatisticsTile>
         {projectedMs !== undefined && (
-          <StatisticsTile title="in 4 weeks">
+          <StatisticsTile title="expected in 4 weeks">
             <Duration milliseconds={projectedMs} /> (
             <DaysOff milliseconds={projectedMs} />)
           </StatisticsTile>
         )}
       </StatisticsTileRow>
+      <Grid container sx={{ width: "100%", mt: 1 }}>
+        <DiagramCard title="Overtime history">
+          <OvertimeDiagram data={overtimeData} />
+        </DiagramCard>
+      </Grid>
+      {breakStatistics.hasData() && <SectionHeading>Breaks</SectionHeading>}
       {breakStatistics.hasData() && (
         <StatisticsTileRow>
-          <StatisticsTile title="median break">
+          <StatisticsTile title="typical break per day">
             <Duration milliseconds={breakStatistics.getMedianPauseMs()} />
           </StatisticsTile>
-          <StatisticsTile title="median breaks / day">
+          <StatisticsTile title="typical breaks per day">
             {breakStatistics.getMedianBreakCount()}
           </StatisticsTile>
-          <StatisticsTile title="median longest stretch">
+          <StatisticsTile title="typical longest stretch">
             <Duration
               milliseconds={breakStatistics.getMedianLongestStretchMs()}
             />
           </StatisticsTile>
-          <StatisticsTile title="max longest stretch">
+          <StatisticsTile title="record stretch">
             <Duration milliseconds={breakStatistics.getMaxLongestStretchMs()} />
           </StatisticsTile>
         </StatisticsTileRow>
       )}
+      <SectionHeading>Consistency</SectionHeading>
       <StatisticsTileRow>
         <StatisticsTile title="current streak">
           {streakStatistics.getCurrentStreak()} d
@@ -113,22 +122,23 @@ export default function Analysis({ timeLogs }: Props) {
         <StatisticsTile title="longest streak">
           {streakStatistics.getLongestStreak()} d
         </StatisticsTile>
-        <StatisticsTile title="deviation">
+        <StatisticsTile title="daily variation">
           {new DomainDuration(
             streakStatistics.getWorkTimeDeviationMs()
           ).getFormatted()}
         </StatisticsTile>
-        <StatisticsTile title="late end">
+        <StatisticsTile title="ended later than usual">
           {lateEndShare === undefined
             ? "-"
             : `${Math.round(lateEndShare * 100)} %`}
         </StatisticsTile>
       </StatisticsTileRow>
-      <Grid container sx={{ gap: 2, mt: 1 }}>
-        <DiagramCard title="Days">
+      <SectionHeading>Patterns</SectionHeading>
+      <Grid container sx={{ width: "100%", gap: 2, mt: 1 }}>
+        <DiagramCard title="Overtime days">
           <OvertimeRatioDiagram data={ratioData} />
         </DiagramCard>
-        <DiagramCard title="Weekday">
+        <DiagramCard title="By weekday">
           <WeekdayDiagram data={weekdayData} />
         </DiagramCard>
         <DiagramCard title="Working hours">
@@ -139,9 +149,6 @@ export default function Analysis({ timeLogs }: Props) {
         </DiagramCard>
         <DiagramCard title="Time of day">
           <TimeOfDayDiagram data={timeOfDayData} />
-        </DiagramCard>
-        <DiagramCard title="History">
-          <OvertimeDiagram data={overtimeData} />
         </DiagramCard>
       </Grid>
     </Fragment>

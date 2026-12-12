@@ -639,11 +639,23 @@ surface AnalysisPage {
         average_weekly_overtime(selected_logs, now)
         projected_overtime(selected_logs, now)
 
-        -- "Days": workdays with overtime versus without.
+        -- The page is grouped into the sections Overtime (figures and the
+        -- overtime history), Breaks, Consistency (streaks, daily variation
+        -- and late end) and Patterns (the remaining diagrams). Breaks is left out
+        -- when there is no break data.
+
+        -- "Overtime history" (in the Overtime section): over/undertime (signed) summed per period plus the
+        -- running cumulative total, in chronological order.
+        for wd in selected_workdays:
+            wd.day
+            wd.over_and_undertime
+        history_of(selected_workdays)
+
+        -- "Overtime days": workdays with overtime versus without.
         (selected_workdays where has_overtime).count
         (selected_workdays where not has_overtime).count
 
-        -- "Weekday": per weekday (Monday first), the median pause, median
+        -- "By weekday": per weekday (Monday first), the median pause, median
         -- capped work time and median overtime of its workdays.
         for wd in selected_workdays:
             wd.weekday
@@ -665,13 +677,6 @@ surface AnalysisPage {
         median(selected_workdays.longest_stretch)
         max(selected_workdays.longest_stretch)
 
-        -- "History": over/undertime (signed) summed per period plus the
-        -- running cumulative total, in chronological order.
-        for wd in selected_workdays:
-            wd.day
-            wd.over_and_undertime
-        history_of(selected_workdays)
-
         -- "Calendar": one grid per calendar year of the selected workdays
         -- (newest first), one cell per day, coloured by over_and_undertime.
         for wd in selected_workdays:
@@ -685,7 +690,7 @@ surface AnalysisPage {
             weekday_of(l.started_at)
             minutes_worked_in_hour(l)
 
-        -- "Streaks & consistency": current and longest streak of days that
+        -- "Consistency": current and longest streak of days that
         -- reached the daily target, the standard deviation of the daily
         -- work time, and the share of workdays ending after the median end.
         current_streak_of(selected_workdays, now)
