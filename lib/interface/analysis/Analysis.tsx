@@ -13,10 +13,16 @@ import OvertimeRatioDiagram from "./days/OvertimeRatioDiagram";
 import OvertimeRatioDiagramDataFactory from "./days/OvertimeRatioDiagramDataFactory";
 import WorkingHoursDiagram from "./hours/WorkingHoursDiagram";
 import WorkingHoursDiagramDataFactory from "./hours/WorkingHoursDiagramDataFactory";
+import OvertimeForecast from "../../domain/OvertimeForecast";
 import { Grid } from "@mui/material";
 
 interface Props {
   timeLogs: TimeLog[];
+}
+
+function DaysOff({ milliseconds }: { milliseconds: number }) {
+  const days = Math.round(OvertimeForecast.toDaysOff(milliseconds) * 10) / 10;
+  return <span>{`${days} ${Math.abs(days) === 1 ? "day" : "days"}`}</span>;
 }
 
 export default function Analysis({ timeLogs }: Props) {
@@ -26,6 +32,9 @@ export default function Analysis({ timeLogs }: Props) {
 
   const totalOvertimeMs = timeLogStatistics.getTotalOvertimeMs();
   const days = timeLogStatistics.getDays();
+
+  const forecast = new OvertimeForecast(doneTimeLogs);
+  const projectedMs = forecast.getProjectedBalanceMs();
 
   const weekdayData = new WeekdayDiagramDataFactory(doneTimeLogs).createData();
   const workingHoursData = new WorkingHoursDiagramDataFactory(
@@ -45,6 +54,20 @@ export default function Analysis({ timeLogs }: Props) {
           <Duration milliseconds={totalOvertimeMs} />
         </StatisticsCard>
         <StatisticsCard title="days">{days}</StatisticsCard>
+      </StatisticsRow>
+      <StatisticsRow>
+        <StatisticsCard title="overtime as days off">
+          <DaysOff milliseconds={totalOvertimeMs} />
+        </StatisticsCard>
+        <StatisticsCard title="avg. weekly overtime">
+          <Duration milliseconds={forecast.getAverageWeeklyOvertimeMs()} />
+        </StatisticsCard>
+        {projectedMs !== undefined && (
+          <StatisticsCard title="in 4 weeks">
+            <Duration milliseconds={projectedMs} /> (
+            <DaysOff milliseconds={projectedMs} />)
+          </StatisticsCard>
+        )}
       </StatisticsRow>
       <Grid container sx={{ gap: 2 }}>
         <DiagramCard title="Days">

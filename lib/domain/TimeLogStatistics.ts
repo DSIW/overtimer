@@ -3,7 +3,7 @@ import * as DateFns from "date-fns";
 import { HOUR, MONDAY, withTime } from "./time-constants";
 
 const WORK_HOURS = 8;
-const WORK_HOURS_MS = WORK_HOURS * HOUR;
+export const WORK_HOURS_MS = WORK_HOURS * HOUR;
 const PAUSE_WINDOW_START = "06:00:00";
 const PAUSE_WINDOW_END = "17:00:00";
 
