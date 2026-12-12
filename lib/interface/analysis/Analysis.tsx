@@ -20,6 +20,8 @@ import CalendarHeatmapDataFactory from "./calendar/CalendarHeatmapDataFactory";
 import TimeOfDayDiagram from "./timeofday/TimeOfDayDiagram";
 import TimeOfDayDiagramDataFactory from "./timeofday/TimeOfDayDiagramDataFactory";
 import { Grid } from "@mui/material";
+import StreakStatistics from "../../domain/analysis/StreakStatistics";
+import DomainDuration from "../../domain/analysis/Duration";
 
 interface Props {
   timeLogs: TimeLog[];
@@ -32,6 +34,10 @@ export default function Analysis({ timeLogs }: Props) {
 
   const totalOvertimeMs = timeLogStatistics.getTotalOvertimeMs();
   const days = timeLogStatistics.getDays();
+
+  const workdays = Workday.fromTimeLogs(doneTimeLogs);
+  const streakStatistics = new StreakStatistics(workdays);
+  const lateEndShare = streakStatistics.getLateEndShare();
 
   const weekdayData = new WeekdayDiagramDataFactory(doneTimeLogs).createData();
   const workingHoursData = new WorkingHoursDiagramDataFactory(
@@ -47,9 +53,7 @@ export default function Analysis({ timeLogs }: Props) {
     doneTimeLogs
   ).createData();
 
-  const breakStatistics = new BreakStatistics(
-    Workday.fromTimeLogs(doneTimeLogs)
-  );
+  const breakStatistics = new BreakStatistics(workdays);
   const calendarData = new CalendarHeatmapDataFactory(
     doneTimeLogs
   ).createData();
@@ -80,6 +84,24 @@ export default function Analysis({ timeLogs }: Props) {
           </StatisticsCard>
         </StatisticsRow>
       )}
+      <StatisticsRow>
+        <StatisticsCard title="current streak">
+          {streakStatistics.getCurrentStreak()} d
+        </StatisticsCard>
+        <StatisticsCard title="longest streak">
+          {streakStatistics.getLongestStreak()} d
+        </StatisticsCard>
+        <StatisticsCard title="deviation">
+          {new DomainDuration(
+            streakStatistics.getWorkTimeDeviationMs()
+          ).getFormatted()}
+        </StatisticsCard>
+        <StatisticsCard title="late end">
+          {lateEndShare === undefined
+            ? "-"
+            : `${Math.round(lateEndShare * 100)} %`}
+        </StatisticsCard>
+      </StatisticsRow>
       <Grid container sx={{ gap: 2 }}>
         <DiagramCard title="Days">
           <OvertimeRatioDiagram data={ratioData} />
