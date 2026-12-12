@@ -88,6 +88,16 @@ export default class Workday {
     return sum;
   }
 
+  /** Number of breaks: gaps between consecutive time logs of the day. */
+  getBreakCount(): number {
+    return this.timeLogs.length - 1;
+  }
+
+  /** Duration of the longest single time log (uninterrupted stretch). */
+  getLongestStretchMs(): number {
+    return Math.max(...this.timeLogs.map((it) => it.getDurationMs()));
+  }
+
   private validate(timeLogs: TimeLog[]) {
     if (timeLogs.length === 0) {
       throw new Error(`Workday can't be created, because timelogs are empty`);
