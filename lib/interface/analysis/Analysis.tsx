@@ -14,6 +14,8 @@ import OvertimeRatioDiagramDataFactory from "./days/OvertimeRatioDiagramDataFact
 import WorkingHoursDiagram from "./hours/WorkingHoursDiagram";
 import WorkingHoursDiagramDataFactory from "./hours/WorkingHoursDiagramDataFactory";
 import OvertimeForecast from "../../domain/OvertimeForecast";
+import CalendarHeatmap from "./calendar/CalendarHeatmap";
+import CalendarHeatmapDataFactory from "./calendar/CalendarHeatmapDataFactory";
 import { Grid } from "@mui/material";
 
 interface Props {
@@ -44,6 +46,10 @@ export default function Analysis({ timeLogs }: Props) {
     doneTimeLogs
   ).createData();
   const ratioData = new OvertimeRatioDiagramDataFactory(
+    doneTimeLogs
+  ).createData();
+
+  const calendarData = new CalendarHeatmapDataFactory(
     doneTimeLogs
   ).createData();
 
@@ -78,6 +84,9 @@ export default function Analysis({ timeLogs }: Props) {
         </DiagramCard>
         <DiagramCard title="Working hours">
           <WorkingHoursDiagram data={workingHoursData} />
+        </DiagramCard>
+        <DiagramCard title="Calendar">
+          <CalendarHeatmap data={calendarData} />
         </DiagramCard>
         <DiagramCard title="History">
           <OvertimeDiagram data={overtimeData} />
