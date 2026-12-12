@@ -109,6 +109,9 @@ entity Workday {
     -- Sum of the gaps between consecutive done time logs of the day.
     pause: total_gaps(done_logs)
     weekday: weekday_of(day)
+    -- Earliest start and latest end of the done time logs of the day.
+    start_time: earliest_start(done_logs)
+    end_time: latest_end(done_logs)
 
     over_and_undertime: total_work_time - config.daily_target_work_time
     has_overtime: total_work_time > config.daily_target_work_time
@@ -625,6 +628,13 @@ surface AnalysisPage {
             wd.capped_work_time
             wd.overtime
 
+        -- "Working hours": per weekday (Monday first), the median start and
+        -- the median end of its workdays, as time of day.
+        for wd in selected_workdays:
+            wd.weekday
+            wd.start_time
+            wd.end_time
+
         -- "History": over/undertime (signed) summed per period plus the
         -- running cumulative total, in chronological order.
         for wd in selected_workdays:
@@ -639,6 +649,9 @@ surface AnalysisPage {
     @guidance
         -- Weekday statistics: median(pause), median(capped_work_time) and
         -- median(overtime) over the selected workdays sharing a weekday.
+        -- Working hours: median(start_time) and median(end_time) over the
+        -- selected workdays sharing a weekday; start_time is the earliest
+        -- start and end_time the latest end of the workday's time logs.
         -- history_of: a period is a calendar week when all selected
         -- workdays fall in one year, otherwise a calendar month; each
         -- period's value is the sum of its workdays' over_and_undertime.
