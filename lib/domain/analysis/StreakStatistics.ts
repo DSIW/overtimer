@@ -1,6 +1,7 @@
 import * as DateFns from "date-fns";
 import Workday from "../Workday";
 import median from "./median";
+import { minutesOfDay } from "../time-constants";
 
 export default class StreakStatistics {
   private readonly streaks: { current: number; longest: number };
@@ -75,8 +76,4 @@ export default class StreakStatistics {
 
     return { current, longest };
   }
-}
-
-function minutesOfDay(date: Date): number {
-  return DateFns.differenceInMinutes(date, DateFns.startOfDay(date));
 }

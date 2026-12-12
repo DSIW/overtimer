@@ -21,7 +21,8 @@ export default class OvertimeDiagramDataFactory {
       _.uniq(workdays.map((it) => it.format("yyyy"))).length === 1;
 
     const groupedByWeek = groupBy(workdays, (workday) =>
-      workday.format(allSameYear ? "ww" : "MM/yyyy")
+      // ISO weeks start on Monday; "R" is the year the week belongs to.
+      workday.format(allSameYear ? "RRRR-II" : "MM/yyyy")
     );
 
     const entries: OvertimeDiagramEntryDto[] = [];
@@ -31,7 +32,7 @@ export default class OvertimeDiagramDataFactory {
       const overtimeSum = sum(overtimes);
 
       const workday = workdays[0];
-      const name = workday.format(allSameYear ? "ww" : "MMM yyyy");
+      const name = workday.format(allSameYear ? "II" : "MMM yyyy");
 
       const diagramEntryDto: OvertimeDiagramEntryDto = {
         date: workday.getStartTime(),

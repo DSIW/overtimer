@@ -1,4 +1,5 @@
 import * as DateFns from "date-fns";
+import { vi } from "vitest";
 import TimeLogTestFactory from "../../../domain/TimeLogTestFactory";
 import WorkingHoursDiagramDataFactory from "./WorkingHoursDiagramDataFactory";
 
@@ -26,6 +27,21 @@ describe("WorkingHoursDiagramDataFactory", () => {
         range: [8 * 60 + 30, 17 * 60],
       },
     ]);
+  });
+
+  it("reads the wall clock on a daylight saving change day", () => {
+    vi.stubEnv("TZ", "Europe/Berlin");
+    // clocks jump from 02:00 to 03:00
+    const data = new WorkingHoursDiagramDataFactory([
+      TimeLogTestFactory.testFulfilledTimeLog(
+        DateFns.parseISO("2026-03-29"),
+        "09:00:00",
+        8
+      ),
+    ]).createData();
+
+    expect(data[0].range).toEqual([9 * 60, 17 * 60]);
+    vi.unstubAllEnvs();
   });
 
   it("uses the median over all workdays of a weekday", () => {

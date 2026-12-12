@@ -2,9 +2,7 @@ import TimeLog from "./TimeLog";
 import * as DateFns from "date-fns";
 import TimeLogCollection from "./TimeLogCollection";
 import { sum } from "lodash";
-import { HOUR } from "./time-constants";
-
-const HOUR_LIMIT = 8 * HOUR;
+import { DAILY_TARGET_MS } from "./time-constants";
 
 export type Weekday =
   | "Monday"
@@ -52,11 +50,11 @@ export default class Workday {
   }
 
   getCappedTotalWorkTimeMs(): number {
-    return Math.min(this.getTotalWorkTimeMs(), HOUR_LIMIT);
+    return Math.min(this.getTotalWorkTimeMs(), DAILY_TARGET_MS);
   }
 
   getOvertimeMs(): number {
-    return Math.max(this.getTotalWorkTimeMs() - HOUR_LIMIT, 0);
+    return Math.max(this.getTotalWorkTimeMs() - DAILY_TARGET_MS, 0);
   }
 
   hasOvertime() {
@@ -64,7 +62,7 @@ export default class Workday {
   }
 
   getOverAndUndertimeMs(): number {
-    return this.getTotalWorkTimeMs() - HOUR_LIMIT;
+    return this.getTotalWorkTimeMs() - DAILY_TARGET_MS;
   }
 
   getPauseMs() {
