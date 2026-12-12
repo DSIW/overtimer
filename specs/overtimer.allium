@@ -655,6 +655,12 @@ surface AnalysisPage {
             wd.total_work_time
             wd.over_and_undertime
 
+        -- "Time of day": per weekday (Monday first) and clock hour, the
+        -- total minutes worked in that hour.
+        for l in selected_logs:
+            weekday_of(l.started_at)
+            minutes_worked_in_hour(l)
+
     provides:
         WorkerSelectsAnalysisYear(worker, year?)
         WorkerOpensAnalysis(worker)
@@ -681,6 +687,13 @@ surface AnalysisPage {
         -- intensity capped at 3 hours; days without selected workdays are
         -- empty. Each cell is labelled with its date, hours worked and
         -- over/undertime. Today is shown like any other day.
+        -- Time of day: a grid of clock hour x weekday. Every selected time
+        -- log is split at full-hour boundaries (08:30-10:15 adds 30 min to
+        -- 08h, 60 to 09h and 15 to 10h); the cell value is the plain total
+        -- of minutes over all selected logs on that weekday and hour (not
+        -- an average per occurrence). Only the hours from the earliest to
+        -- the latest hour with data are shown, and every cell is shaded
+        -- relative to the largest cell. Cells without time stay empty.
 }
 
 ------------------------------------------------------------
