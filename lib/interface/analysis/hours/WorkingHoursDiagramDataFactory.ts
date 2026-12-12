@@ -1,8 +1,8 @@
-import * as DateFns from "date-fns";
 import { groupBy } from "lodash";
 import TimeLog from "../../../domain/TimeLog";
 import Workday, { Weekday } from "../../../domain/Workday";
 import median from "../../../domain/analysis/median";
+import { minutesOfDay } from "../../../domain/time-constants";
 
 export type WorkingHoursDiagramEntryDto = {
   weekday: Weekday;
@@ -34,8 +34,8 @@ export default class WorkingHoursDiagramDataFactory {
 
     return WEEKDAYS.filter((weekday) => byWeekday[weekday]).map((weekday) => {
       const days = byWeekday[weekday];
-      const start = median(days.map((it) => minutesOf(it.getStartTime())));
-      const end = median(days.map((it) => minutesOf(it.getEndTime())));
+      const start = median(days.map((it) => minutesOfDay(it.getStartTime())));
+      const end = median(days.map((it) => minutesOfDay(it.getEndTime())));
 
       return {
         weekday,
@@ -46,8 +46,4 @@ export default class WorkingHoursDiagramDataFactory {
       };
     });
   }
-}
-
-function minutesOf(date: Date): number {
-  return DateFns.differenceInMinutes(date, DateFns.startOfDay(date));
 }

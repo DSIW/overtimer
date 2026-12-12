@@ -1,9 +1,7 @@
 import TimeLog from "./TimeLog";
 import * as DateFns from "date-fns";
-import { HOUR, MONDAY, withTime } from "./time-constants";
+import { DAILY_TARGET_MS, MONDAY, withTime } from "./time-constants";
 
-const WORK_HOURS = 8;
-export const WORK_HOURS_MS = WORK_HOURS * HOUR;
 const PAUSE_WINDOW_START = "06:00:00";
 const PAUSE_WINDOW_END = "17:00:00";
 
@@ -44,10 +42,10 @@ export default class TimeLogStatistics {
 
     const percentage = isOverdue ? 100 : (value / totalWorkTimeMs) * 100;
 
-    // Only a running timer can be forecast: the target is reached once the
-    // remaining work time has passed without a further pause.
+    // Only a timer running since today can be forecast: the target is reached
+    // once the remaining work time has passed without a further pause.
     const endForecast =
-      isRunning && !isOverdue
+      isRunning && this.isToday(currentTimeLog) && !isOverdue
         ? new Date(+this.nowDate + workTimeMs)
         : undefined;
 
@@ -106,7 +104,7 @@ export default class TimeLogStatistics {
   }
 
   private getTotalWorkTimeMs() {
-    return WORK_HOURS_MS;
+    return DAILY_TARGET_MS;
   }
 
   private getTotalDuration() {

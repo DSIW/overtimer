@@ -4,6 +4,7 @@ export const SEC = 1000;
 export const MIN = 60 * SEC;
 export const HOUR = 60 * MIN;
 export const MONDAY = 1;
+export const DAILY_TARGET_MS = 8 * HOUR;
 const TODAY = new Date();
 
 export type TimeRangeOption =
@@ -72,6 +73,11 @@ export function endOfTimeRange(
   }
 
   return DateFns.endOfQuarter(DateFns.setQuarter(today, option.quarter));
+}
+
+/** Wall-clock time, also on daylight saving change days. */
+export function minutesOfDay(date: Date): number {
+  return date.getHours() * 60 + date.getMinutes();
 }
 
 export function todayWorkdayEnd() {

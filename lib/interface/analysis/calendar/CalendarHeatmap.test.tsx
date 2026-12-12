@@ -19,4 +19,19 @@ describe("<CalendarHeatmap />", () => {
     ).toBeTruthy();
     expect(screen.getByLabelText("2024-03-06: no time logs")).toBeTruthy();
   });
+
+  it("opens scrolled to the latest worked week", () => {
+    const data = new CalendarHeatmapDataFactory([
+      new TimeLog({
+        startTime: new Date("2024-12-10T08:00:00"),
+        endTime: new Date("2024-12-10T17:00:00"),
+      }),
+    ]).createData();
+    render(<CalendarHeatmap data={data} />);
+
+    const scroller =
+      screen.getByLabelText("Calendar 2024").parentElement!.parentElement!;
+    // jsdom has no layout (visible width 0): the end of week 50 of 53
+    expect(scroller.scrollLeft).toBe(30 + 50 * 17);
+  });
 });

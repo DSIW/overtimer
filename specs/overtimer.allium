@@ -489,8 +489,13 @@ surface TimerDashboard {
     let is_running = shown_logs.any(l => l.status = running)
     let open_logs_before_today =
         TimeLogs where status = running and day != day_of(now)
-    -- Forecast: while running and below the target, the target is reached
-    -- once the remaining time has passed (assuming no further pause).
+    -- Forecast: while the latest shown log runs since today and today is
+    -- below the target, the target is reached once the remaining time has
+    -- passed (assuming no further pause). A timer forgotten from a previous
+    -- day shows no forecast.
+    let is_running_today =
+        latest_log != null and latest_log.status = running
+            and latest_log.day = day_of(now)
     let forecast_end = now + remaining_today
 
     -- Pause: time since the last stop today, shown only while stopped,
@@ -516,7 +521,7 @@ surface TimerDashboard {
         absolute(remaining_today) when is_overdue
         is_running
         is_overdue
-        forecast_end when is_running and not is_overdue
+        forecast_end when is_running_today and not is_overdue
         now - last_stop_today
             when not is_running and not is_overdue and in_pause_window
                 and last_stop_today != null
@@ -699,7 +704,8 @@ surface AnalysisPage {
         -- start_time and of end_time over the selected workdays sharing
         -- that weekday (start_time is the earliest start and end_time the
         -- latest end of the workday's done time logs). The time of day is
-        -- measured in whole minutes since midnight (seconds are dropped),
+        -- the wall-clock time in whole minutes (seconds are dropped), also
+        -- on daylight-saving change days (a 09:00 start counts as 09:00),
         -- so the median of an even count can fall on a half minute.
         -- Weekdays without selected workdays are left out.
         -- average_weekly_overtime: the mean of overtime_of(logs, now) per
@@ -715,9 +721,12 @@ surface AnalysisPage {
         -- not merged across breaks. The median pause reads 0 when no
         -- selected workday has a break. The breaks row is hidden when there
         -- are no selected workdays.
-        -- history_of: a period is a calendar week when all selected
-        -- workdays fall in one year, otherwise a calendar month; each
-        -- period's value is the sum of its workdays' over_and_undertime.
+        -- history_of: a period is a week when all selected workdays fall in
+        -- one calendar year, otherwise a calendar month; each period's
+        -- value is the sum of its workdays' over_and_undertime. A week is a
+        -- Monday-start ISO 8601 week identified by ISO week-year and week
+        -- number, so late-December and early-January days only share a
+        -- period when they fall in the same ISO week.
         -- Workdays only count done time logs, so a day whose only log is
         -- still running is left out of the analysis.
         -- Calendar: each year's grid has weeks as columns (Monday first)
@@ -751,8 +760,8 @@ surface AnalysisPage {
         -- over the selected workdays (a duration, lower is steadier); 0
         -- without workdays.
         -- late_end_share: the share of selected workdays whose end_time,
-        -- as time of day in whole minutes, is later than the median of
-        -- those times; null without workdays.
+        -- as wall-clock time of day in whole minutes, is later than the
+        -- median of those times; null without workdays.
 }
 
 ------------------------------------------------------------
@@ -763,7 +772,6 @@ open question "Start/stop is decided by the most recent shown time log only (the
 open question "'Start with time' is implemented as start-now plus an edit dialog; cancelling the dialog leaves the log started at now. Is that intended, or should cancelling abort the start?"
 open question "Every calendar day with at least one done time log is expected to have 8 h of work, including weekends and public holidays, while days without time logs count as neither over- nor undertime. Is counting weekend days as 8 h targets intended?"
 open question "Dashboard statistics (total and weekly overtime, today's remaining time) only consider time logs inside the selected time range, so 'total overtime' changes with the range. Is total overtime meant to be range-scoped?"
-open question "Working hours measure the time of day as elapsed minutes since local midnight, so on a daylight-saving change day a 09:00 start counts as 08:00 or 10:00. Should the time of day follow the wall clock instead?"
 open question "The time range start and the set of selectable quarters are computed from the date the page was loaded, not the current date, so a page kept open across midnight or a quarter boundary uses a stale range. Intended?"
 open question "The README says 'Limit timelogs to 8 full weeks' but nothing is ever deleted; older logs are only hidden and counted as 'outdated'. Is automatic pruning expected, or should the README change?"
 open question "Importing an empty backup file changes nothing but still reports success. Should an empty import be rejected or replace everything with nothing?"
@@ -771,5 +779,4 @@ open question "Import validity is judged relative to the import moment: a runnin
 open question "Backups are only made when the timer is stopped after 17:00. Days on which the worker stops earlier (or never stops) get no automatic backup. Is a stop-triggered backup the intended policy, or is a once-per-day backup expected?"
 open question "Is Worker a single implicit actor (single-user, device-local app), or should multiple people/devices be modelled?"
 open question "Analysis history sums signed over/undertime per workday, so today's unfinished day shows as undertime, while the total overtime figures ignore today's undertime. Should history exclude today's undertime too?"
-open question "Analysis history groups by locale week number (not Monday-start weeks as on the dashboard); late-December days can land in week 1 and merge with early January. Which week definition is intended?"
 open question "The analysis page uses every stored time log regardless of the dashboard time range, while the dashboard's 'total overtime' is range-scoped. Should the two totals agree?"
