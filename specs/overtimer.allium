@@ -648,6 +648,13 @@ surface AnalysisPage {
             wd.over_and_undertime
         history_of(selected_workdays)
 
+        -- "Calendar": one grid per calendar year of the selected workdays
+        -- (newest first), one cell per day, coloured by over_and_undertime.
+        for wd in selected_workdays:
+            wd.day
+            wd.total_work_time
+            wd.over_and_undertime
+
         -- "Time of day": per weekday (Monday first) and clock hour, the
         -- total minutes worked in that hour.
         for l in selected_logs:
@@ -673,6 +680,13 @@ surface AnalysisPage {
         -- period's value is the sum of its workdays' over_and_undertime.
         -- Workdays only count done time logs, so a day whose only log is
         -- still running is left out of the analysis.
+        -- Calendar: each year's grid has weeks as columns (Monday first)
+        -- and weekdays as rows. A day with a selected workday is coloured by
+        -- over_and_undertime relative to the daily target: neutral at the
+        -- target, one hue for undertime, another for overtime, with the
+        -- intensity capped at 3 hours; days without selected workdays are
+        -- empty. Each cell is labelled with its date, hours worked and
+        -- over/undertime. Today is shown like any other day.
         -- Time of day: a grid of clock hour x weekday. Every selected time
         -- log is split at full-hour boundaries (08:30-10:15 adds 30 min to
         -- 08h, 60 to 09h and 15 to 10h); the cell value is the plain total
