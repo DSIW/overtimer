@@ -108,6 +108,10 @@ entity Workday {
     total_work_time: total_duration(done_logs)
     -- Sum of the gaps between consecutive done time logs of the day.
     pause: total_gaps(done_logs)
+    -- Gaps between consecutive done time logs of the day.
+    break_count: done_logs.count - 1
+    -- Duration of the longest single done time log of the day.
+    longest_stretch: longest_duration(done_logs)
     weekday: weekday_of(day)
     -- Earliest start and latest end of the done time logs of the day.
     start_time: earliest_start(done_logs)
@@ -641,6 +645,13 @@ surface AnalysisPage {
             wd.start_time
             wd.end_time
 
+        -- "Breaks": median break (pause), median break count and median and
+        -- maximum longest stretch over the selected workdays.
+        median((selected_workdays where break_count > 0).pause)
+        median(selected_workdays.break_count)
+        median(selected_workdays.longest_stretch)
+        max(selected_workdays.longest_stretch)
+
         -- "History": over/undertime (signed) summed per period plus the
         -- running cumulative total, in chronological order.
         for wd in selected_workdays:
@@ -675,6 +686,13 @@ surface AnalysisPage {
         -- measured in whole minutes since midnight (seconds are dropped),
         -- so the median of an even count can fall on a half minute.
         -- Weekdays without selected workdays are left out.
+        -- Breaks: the median pause only counts workdays with at least one
+        -- break (two or more done time logs); the median break count counts
+        -- every selected workday (a single-log day has 0 breaks). The
+        -- longest stretch is the longest single done time log of a day,
+        -- not merged across breaks. The median pause reads 0 when no
+        -- selected workday has a break. The breaks row is hidden when there
+        -- are no selected workdays.
         -- history_of: a period is a calendar week when all selected
         -- workdays fall in one year, otherwise a calendar month; each
         -- period's value is the sum of its workdays' over_and_undertime.
