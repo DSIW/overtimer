@@ -642,6 +642,14 @@ surface AnalysisPage {
             wd.over_and_undertime
         history_of(selected_workdays)
 
+        -- "Streaks & consistency": current and longest streak of days that
+        -- reached the daily target, the standard deviation of the daily
+        -- work time, and the share of workdays ending after the median end.
+        current_streak_of(selected_workdays, now)
+        longest_streak_of(selected_workdays, now)
+        standard_deviation(selected_workdays.total_work_time)
+        late_end_share_of(selected_workdays)
+
     provides:
         WorkerSelectsAnalysisYear(worker, year?)
         WorkerOpensAnalysis(worker)
@@ -661,6 +669,22 @@ surface AnalysisPage {
         -- period's value is the sum of its workdays' over_and_undertime.
         -- Workdays only count done time logs, so a day whose only log is
         -- still running is left out of the analysis.
+        -- Streaks: walk the calendar days from the first selected workday
+        -- to today. A weekday (Monday to Friday) extends the streak by one
+        -- when total_work_time >= daily_target_work_time and resets it to 0
+        -- otherwise, including weekdays without any workday. A weekend day
+        -- extends the streak only when it was worked and reached the
+        -- target; otherwise it neither extends nor breaks it. Today extends
+        -- the streak when it reached the target, but an unfinished today
+        -- never breaks it. current_streak is the streak after the last day;
+        -- longest_streak is the maximum reached. Both are 0 without
+        -- selected workdays.
+        -- Consistency: the population standard deviation of total_work_time
+        -- over the selected workdays (a duration, lower is steadier); 0
+        -- without workdays.
+        -- late_end_share: the share of selected workdays whose end_time,
+        -- as time of day in whole minutes, is later than the median of
+        -- those times; null without workdays.
 }
 
 ------------------------------------------------------------

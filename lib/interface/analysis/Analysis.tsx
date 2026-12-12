@@ -14,6 +14,9 @@ import OvertimeRatioDiagramDataFactory from "./days/OvertimeRatioDiagramDataFact
 import WorkingHoursDiagram from "./hours/WorkingHoursDiagram";
 import WorkingHoursDiagramDataFactory from "./hours/WorkingHoursDiagramDataFactory";
 import { Grid } from "@mui/material";
+import Workday from "../../domain/Workday";
+import StreakStatistics from "../../domain/analysis/StreakStatistics";
+import DomainDuration from "../../domain/analysis/Duration";
 
 interface Props {
   timeLogs: TimeLog[];
@@ -26,6 +29,11 @@ export default function Analysis({ timeLogs }: Props) {
 
   const totalOvertimeMs = timeLogStatistics.getTotalOvertimeMs();
   const days = timeLogStatistics.getDays();
+
+  const streakStatistics = new StreakStatistics(
+    Workday.fromTimeLogs(doneTimeLogs)
+  );
+  const lateEndShare = streakStatistics.getLateEndShare();
 
   const weekdayData = new WeekdayDiagramDataFactory(doneTimeLogs).createData();
   const workingHoursData = new WorkingHoursDiagramDataFactory(
@@ -45,6 +53,24 @@ export default function Analysis({ timeLogs }: Props) {
           <Duration milliseconds={totalOvertimeMs} />
         </StatisticsCard>
         <StatisticsCard title="days">{days}</StatisticsCard>
+      </StatisticsRow>
+      <StatisticsRow>
+        <StatisticsCard title="current streak">
+          {streakStatistics.getCurrentStreak()} d
+        </StatisticsCard>
+        <StatisticsCard title="longest streak">
+          {streakStatistics.getLongestStreak()} d
+        </StatisticsCard>
+        <StatisticsCard title="deviation">
+          {new DomainDuration(
+            streakStatistics.getWorkTimeDeviationMs()
+          ).getFormatted()}
+        </StatisticsCard>
+        <StatisticsCard title="late end">
+          {lateEndShare === undefined
+            ? "-"
+            : `${Math.round(lateEndShare * 100)} %`}
+        </StatisticsCard>
       </StatisticsRow>
       <Grid container sx={{ gap: 2 }}>
         <DiagramCard title="Days">
