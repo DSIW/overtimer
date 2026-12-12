@@ -1,4 +1,5 @@
 import * as DateFns from "date-fns";
+import { uniq } from "lodash";
 import TimeLog from "../../../domain/TimeLog";
 import Workday from "../../../domain/Workday";
 import { HOUR } from "../../../domain/time-constants";
@@ -46,10 +47,9 @@ export default class CalendarHeatmapDataFactory {
       workdays.set(workday.format(DAY_FORMAT), workday)
     );
 
-    const years = new Set<number>();
-    this.timeLogs.forEach((it) => years.add(it.startTime.getFullYear()));
+    const years = uniq(this.timeLogs.map((it) => it.startTime.getFullYear()));
 
-    return [...years]
+    return years
       .sort((a, b) => b - a)
       .map((year) => createYear(year, workdays));
   }

@@ -652,6 +652,7 @@ surface AnalysisPage {
         -- (newest first), one cell per day, coloured by over_and_undertime.
         for wd in selected_workdays:
             wd.day
+            wd.total_work_time
             wd.over_and_undertime
 
     provides:
@@ -679,7 +680,7 @@ surface AnalysisPage {
         -- target, one hue for undertime, another for overtime, with the
         -- intensity capped at 3 hours; days without selected workdays are
         -- empty. Each cell is labelled with its date, hours worked and
-        -- over/undertime.
+        -- over/undertime. Today is shown like any other day.
 }
 
 ------------------------------------------------------------
