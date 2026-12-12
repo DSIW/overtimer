@@ -2,11 +2,11 @@ import React, { Fragment } from "react";
 import WeekdayDiagramDataFactory from "./weekday/WeekdayDiagramDataFactory";
 import TimeLog from "../../domain/TimeLog";
 import OvertimeDiagramDataFactory from "./history/OvertimeDiagramDataFactory";
-import StatisticsCard from "../stats/StatisticsCard";
+import StatisticsTile from "./StatisticsTile";
 import TimeLogStatistics from "../../domain/TimeLogStatistics";
 import OvertimeDiagram from "./history/OvertimeDiagram";
 import Duration from "../Duration";
-import StatisticsRow from "../stats/StatisticsRow";
+import StatisticsTileRow from "./StatisticsTileRow";
 import WeekdayDiagram from "./weekday/WeekdayDiagram";
 import DiagramCard from "./DiagramCard";
 import OvertimeRatioDiagram from "./days/OvertimeRatioDiagram";
@@ -68,62 +68,62 @@ export default function Analysis({ timeLogs }: Props) {
 
   return (
     <Fragment>
-      <StatisticsRow>
-        <StatisticsCard title="total overtime">
+      <StatisticsTileRow>
+        <StatisticsTile title="total overtime">
           <Duration milliseconds={totalOvertimeMs} />
-        </StatisticsCard>
-        <StatisticsCard title="days">{days}</StatisticsCard>
-      </StatisticsRow>
-      <StatisticsRow>
-        <StatisticsCard title="overtime as days off">
+        </StatisticsTile>
+        <StatisticsTile title="days">{days}</StatisticsTile>
+      </StatisticsTileRow>
+      <StatisticsTileRow>
+        <StatisticsTile title="overtime as days off">
           <DaysOff milliseconds={totalOvertimeMs} />
-        </StatisticsCard>
-        <StatisticsCard title="avg. weekly overtime">
+        </StatisticsTile>
+        <StatisticsTile title="avg. weekly overtime">
           <Duration milliseconds={forecast.getAverageWeeklyOvertimeMs()} />
-        </StatisticsCard>
+        </StatisticsTile>
         {projectedMs !== undefined && (
-          <StatisticsCard title="in 4 weeks">
+          <StatisticsTile title="in 4 weeks">
             <Duration milliseconds={projectedMs} /> (
             <DaysOff milliseconds={projectedMs} />)
-          </StatisticsCard>
+          </StatisticsTile>
         )}
-      </StatisticsRow>
+      </StatisticsTileRow>
       {breakStatistics.hasData() && (
-        <StatisticsRow>
-          <StatisticsCard title="median break">
+        <StatisticsTileRow>
+          <StatisticsTile title="median break">
             <Duration milliseconds={breakStatistics.getMedianPauseMs()} />
-          </StatisticsCard>
-          <StatisticsCard title="median breaks / day">
+          </StatisticsTile>
+          <StatisticsTile title="median breaks / day">
             {breakStatistics.getMedianBreakCount()}
-          </StatisticsCard>
-          <StatisticsCard title="median longest stretch">
+          </StatisticsTile>
+          <StatisticsTile title="median longest stretch">
             <Duration
               milliseconds={breakStatistics.getMedianLongestStretchMs()}
             />
-          </StatisticsCard>
-          <StatisticsCard title="max longest stretch">
+          </StatisticsTile>
+          <StatisticsTile title="max longest stretch">
             <Duration milliseconds={breakStatistics.getMaxLongestStretchMs()} />
-          </StatisticsCard>
-        </StatisticsRow>
+          </StatisticsTile>
+        </StatisticsTileRow>
       )}
-      <StatisticsRow>
-        <StatisticsCard title="current streak">
+      <StatisticsTileRow>
+        <StatisticsTile title="current streak">
           {streakStatistics.getCurrentStreak()} d
-        </StatisticsCard>
-        <StatisticsCard title="longest streak">
+        </StatisticsTile>
+        <StatisticsTile title="longest streak">
           {streakStatistics.getLongestStreak()} d
-        </StatisticsCard>
-        <StatisticsCard title="deviation">
+        </StatisticsTile>
+        <StatisticsTile title="deviation">
           {new DomainDuration(
             streakStatistics.getWorkTimeDeviationMs()
           ).getFormatted()}
-        </StatisticsCard>
-        <StatisticsCard title="late end">
+        </StatisticsTile>
+        <StatisticsTile title="late end">
           {lateEndShare === undefined
             ? "-"
             : `${Math.round(lateEndShare * 100)} %`}
-        </StatisticsCard>
-      </StatisticsRow>
+        </StatisticsTile>
+      </StatisticsTileRow>
       <Grid container sx={{ gap: 2, mt: 1 }}>
         <DiagramCard title="Days">
           <OvertimeRatioDiagram data={ratioData} />

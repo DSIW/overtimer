@@ -1,4 +1,4 @@
-import { Card, CardContent, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import { ChevronRight } from "@mui/icons-material";
 import { ReactNode } from "react";
 import Link from "next/link";
@@ -11,11 +11,8 @@ interface Props {
 
 export default function StatisticsCard({ title, children, href }: Props) {
   const content = (
-    <CardContent
-      sx={{ height: "100%", display: "flex", flexDirection: "column" }}
-    >
+    <div>
       <Typography
-        variant="body2"
         color="textSecondary"
         gutterBottom
         sx={{
@@ -28,36 +25,31 @@ export default function StatisticsCard({ title, children, href }: Props) {
         {href && <ChevronRight fontSize="small" />}
       </Typography>
       <Typography
+        variant="body2"
         component="p"
+        align="right"
         color="primary"
-        sx={{
-          mt: "auto",
-          fontSize: "1.3rem",
-          fontVariantNumeric: "tabular-nums",
-        }}
+        style={{ fontSize: "1.3rem" }}
       >
         {children}
       </Typography>
-    </CardContent>
+    </div>
   );
 
+  if (!href) {
+    return content;
+  }
+
   return (
-    <Card>
-      {href ? (
-        <Link
-          href={href}
-          style={{
-            display: "block",
-            height: "100%",
-            textDecoration: "none",
-            color: "inherit",
-          }}
-        >
-          {content}
-        </Link>
-      ) : (
-        content
-      )}
-    </Card>
+    <Link
+      href={href}
+      style={{
+        textDecoration: "none",
+        color: "inherit",
+        cursor: "pointer",
+      }}
+    >
+      {content}
+    </Link>
   );
 }
