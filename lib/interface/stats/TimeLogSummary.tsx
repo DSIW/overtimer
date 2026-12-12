@@ -1,4 +1,5 @@
 import React from "react";
+import { Box } from "@mui/material";
 import TimeLog from "../../domain/TimeLog";
 import Duration from "../Duration";
 import TimeLogStatistics from "../../domain/TimeLogStatistics";
@@ -17,15 +18,17 @@ export default function TimeLogSummary({ timeLogs }: Props) {
   const showWeekly = weeklyOvertimeMs !== 0;
 
   return (
-    <StatisticsRow>
-      {showWeekly && (
-        <StatisticsCard title="week overtime">
-          <Duration milliseconds={weeklyOvertimeMs} />
+    <Box sx={{ width: "100%", py: 1 }}>
+      <StatisticsRow>
+        {showWeekly && (
+          <StatisticsCard title="week overtime">
+            <Duration milliseconds={weeklyOvertimeMs} />
+          </StatisticsCard>
+        )}
+        <StatisticsCard title="total overtime" href="/analysis">
+          <Duration milliseconds={totalOvertimeMs} />
         </StatisticsCard>
-      )}
-      <StatisticsCard title="total overtime" href="/analysis">
-        <Duration milliseconds={totalOvertimeMs} />
-      </StatisticsCard>
-    </StatisticsRow>
+      </StatisticsRow>
+    </Box>
   );
 }

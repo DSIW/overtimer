@@ -124,7 +124,7 @@ export default function Analysis({ timeLogs }: Props) {
             : `${Math.round(lateEndShare * 100)} %`}
         </StatisticsCard>
       </StatisticsRow>
-      <Grid container sx={{ gap: 2 }}>
+      <Grid container sx={{ gap: 2, mt: 1 }}>
         <DiagramCard title="Days">
           <OvertimeRatioDiagram data={ratioData} />
         </DiagramCard>
