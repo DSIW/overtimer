@@ -9,6 +9,7 @@ import {
 } from "recharts";
 import { WorkingHoursDiagramEntryDto } from "./WorkingHoursDiagramDataFactory";
 import OvertimerTooltip from "../OvertimerTooltip";
+import { hourTicks } from "./hourTicks";
 
 interface Props {
   data: WorkingHoursDiagramEntryDto[];
@@ -40,16 +41,16 @@ export default function WorkingHoursDiagram({
     );
   }
 
+  const ticks = hourTicks(data.map((entry) => entry.range));
+
   return (
     <BarChart width={width} height={300} data={data}>
       <XAxis dataKey="weekdayShort" type="category" />
       <YAxis
         width={50}
         type="number"
-        domain={[
-          (min: number) => Math.max(0, Math.floor(min / 60) * 60 - 60),
-          (max: number) => Math.min(1440, Math.ceil(max / 60) * 60 + 60),
-        ]}
+        domain={[ticks[0], ticks[ticks.length - 1]]}
+        ticks={ticks}
         tickFormatter={formatMinutes}
       />
       <Bar dataKey="range" fill="#1876D2" radius={4} />

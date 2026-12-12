@@ -1,7 +1,7 @@
 import * as DateFns from "date-fns";
 import TimeLog from "./TimeLog";
-import TimeLogStatistics, { WORK_HOURS_MS } from "./TimeLogStatistics";
-import { MONDAY } from "./time-constants";
+import TimeLogStatistics from "./TimeLogStatistics";
+import { DAILY_TARGET_MS, MONDAY } from "./time-constants";
 
 export const FORECAST_AVERAGE_WEEKS = 8;
 export const FORECAST_MIN_WEEKS = 2;
@@ -21,7 +21,7 @@ export default class OvertimeForecast {
   }
 
   static toDaysOff(milliseconds: number): number {
-    return milliseconds / WORK_HOURS_MS;
+    return milliseconds / DAILY_TARGET_MS;
   }
 
   /** Number of calendar weeks (max. 8) containing worked days. */

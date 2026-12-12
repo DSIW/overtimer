@@ -7,6 +7,8 @@ export default function StatisticsRow({ children }: Children) {
       style={{
         display: "flex",
         justifyContent: "space-around",
+        flexWrap: "wrap",
+        gap: "1rem 4px",
         margin: "2rem",
         marginRight: 0,
         marginLeft: 0,

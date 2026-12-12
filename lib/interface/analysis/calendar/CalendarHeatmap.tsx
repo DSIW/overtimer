@@ -1,4 +1,4 @@
-import React, { ReactElement } from "react";
+import React, { ReactElement, useEffect, useRef } from "react";
 import { useTheme } from "@mui/material";
 import {
   CalendarDayDto,
@@ -50,7 +50,22 @@ export function describeDay(day: CalendarDayDto): string {
   return `${day.date}: ${formatHours(day.workedMs)} worked (${sign}${formatHours(diff)})`;
 }
 
-export default function CalendarHeatmap({ data }: Props): ReactElement {
+export default function CalendarHeatmap({ data, width }: Props): ReactElement {
+  const scroller = useRef<HTMLDivElement>(null);
+  const lastWorkedWeek = data[0]?.weeks.reduce(
+    (last, week, index) =>
+      week.some((day) => day?.workedMs !== undefined) ? index : last,
+    0
+  );
+
+  // Open at the latest worked week, which would be out of view on narrow screens.
+  useEffect(() => {
+    const element = scroller.current;
+    if (!element || lastWorkedWeek === undefined) return;
+    element.scrollLeft =
+      LEFT + (lastWorkedWeek + 1) * (CELL + GAP) - element.clientWidth;
+  }, [lastWorkedWeek, width]);
+
   const theme = useTheme();
   const neutral: Rgb =
     theme.palette.mode === "dark" ? [97, 97, 97] : [224, 224, 224];
@@ -58,7 +73,8 @@ export default function CalendarHeatmap({ data }: Props): ReactElement {
   const outline = theme.palette.divider;
 
   return (
-    <div style={{ overflowX: "auto" }}>
+    // The wide grid scrolls in its card instead of widening the page.
+    <div ref={scroller} style={{ overflowX: "auto", contain: "inline-size" }}>
       {data.map(({ year, weeks, months }) => (
         <div key={year} style={{ marginBottom: "1rem" }}>
           <svg

@@ -318,6 +318,20 @@ describe("TimeLogStatistics", () => {
     });
   });
 
+  it("forecasts no end time for a running time log from a previous day", () => {
+    const forgotten = TimeLogTestFactory.testRunningTimeLog(
+      new Date("2026-10-27T08:00:00")
+    );
+
+    const values = new TimeLogStatistics(
+      [forgotten],
+      new Date("2026-10-28T09:00:00")
+    ).getTimerValues();
+
+    expect(values.isRunning).toBe(true);
+    expect(values.endForecast).toBeUndefined();
+  });
+
   describe("pauseMs in getTimerValues()", () => {
     const at = (time: string) => withTime(TODAY, time);
     const doneLog = (start: string, hours: number) =>
