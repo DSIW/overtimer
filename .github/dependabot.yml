@@ -8,9 +8,17 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 10
     groups:
+      # One PR per week for everything that is not a major update. Major
+      # updates fall through to the themed groups below (or stand alone).
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
       next:
         patterns:
           - "next"
