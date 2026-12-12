@@ -13,12 +13,13 @@ import OvertimeRatioDiagram from "./days/OvertimeRatioDiagram";
 import OvertimeRatioDiagramDataFactory from "./days/OvertimeRatioDiagramDataFactory";
 import WorkingHoursDiagram from "./hours/WorkingHoursDiagram";
 import WorkingHoursDiagramDataFactory from "./hours/WorkingHoursDiagramDataFactory";
+import BreakStatistics from "../../domain/analysis/BreakStatistics";
+import Workday from "../../domain/Workday";
 import CalendarHeatmap from "./calendar/CalendarHeatmap";
 import CalendarHeatmapDataFactory from "./calendar/CalendarHeatmapDataFactory";
 import TimeOfDayDiagram from "./timeofday/TimeOfDayDiagram";
 import TimeOfDayDiagramDataFactory from "./timeofday/TimeOfDayDiagramDataFactory";
 import { Grid } from "@mui/material";
-import Workday from "../../domain/Workday";
 import StreakStatistics from "../../domain/analysis/StreakStatistics";
 import DomainDuration from "../../domain/analysis/Duration";
 
@@ -34,9 +35,8 @@ export default function Analysis({ timeLogs }: Props) {
   const totalOvertimeMs = timeLogStatistics.getTotalOvertimeMs();
   const days = timeLogStatistics.getDays();
 
-  const streakStatistics = new StreakStatistics(
-    Workday.fromTimeLogs(doneTimeLogs)
-  );
+  const workdays = Workday.fromTimeLogs(doneTimeLogs);
+  const streakStatistics = new StreakStatistics(workdays);
   const lateEndShare = streakStatistics.getLateEndShare();
 
   const weekdayData = new WeekdayDiagramDataFactory(doneTimeLogs).createData();
@@ -53,6 +53,7 @@ export default function Analysis({ timeLogs }: Props) {
     doneTimeLogs
   ).createData();
 
+  const breakStatistics = new BreakStatistics(workdays);
   const calendarData = new CalendarHeatmapDataFactory(
     doneTimeLogs
   ).createData();
@@ -65,6 +66,24 @@ export default function Analysis({ timeLogs }: Props) {
         </StatisticsCard>
         <StatisticsCard title="days">{days}</StatisticsCard>
       </StatisticsRow>
+      {breakStatistics.hasData() && (
+        <StatisticsRow>
+          <StatisticsCard title="median break">
+            <Duration milliseconds={breakStatistics.getMedianPauseMs()} />
+          </StatisticsCard>
+          <StatisticsCard title="median breaks / day">
+            {breakStatistics.getMedianBreakCount()}
+          </StatisticsCard>
+          <StatisticsCard title="median longest stretch">
+            <Duration
+              milliseconds={breakStatistics.getMedianLongestStretchMs()}
+            />
+          </StatisticsCard>
+          <StatisticsCard title="max longest stretch">
+            <Duration milliseconds={breakStatistics.getMaxLongestStretchMs()} />
+          </StatisticsCard>
+        </StatisticsRow>
+      )}
       <StatisticsRow>
         <StatisticsCard title="current streak">
           {streakStatistics.getCurrentStreak()} d
