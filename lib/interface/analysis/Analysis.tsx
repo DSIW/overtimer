@@ -15,6 +15,8 @@ import WorkingHoursDiagram from "./hours/WorkingHoursDiagram";
 import WorkingHoursDiagramDataFactory from "./hours/WorkingHoursDiagramDataFactory";
 import BreakStatistics from "../../domain/analysis/BreakStatistics";
 import Workday from "../../domain/Workday";
+import CalendarHeatmap from "./calendar/CalendarHeatmap";
+import CalendarHeatmapDataFactory from "./calendar/CalendarHeatmapDataFactory";
 import { Grid } from "@mui/material";
 
 interface Props {
@@ -43,6 +45,9 @@ export default function Analysis({ timeLogs }: Props) {
   const breakStatistics = new BreakStatistics(
     Workday.fromTimeLogs(doneTimeLogs)
   );
+  const calendarData = new CalendarHeatmapDataFactory(
+    doneTimeLogs
+  ).createData();
 
   return (
     <Fragment>
@@ -79,6 +84,9 @@ export default function Analysis({ timeLogs }: Props) {
         </DiagramCard>
         <DiagramCard title="Working hours">
           <WorkingHoursDiagram data={workingHoursData} />
+        </DiagramCard>
+        <DiagramCard title="Calendar">
+          <CalendarHeatmap data={calendarData} />
         </DiagramCard>
         <DiagramCard title="History">
           <OvertimeDiagram data={overtimeData} />
