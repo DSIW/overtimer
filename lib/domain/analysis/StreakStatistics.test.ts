@@ -107,6 +107,17 @@ describe("StreakStatistics", () => {
     });
   });
 
+  describe("streaks of past logs", () => {
+    it("has no current streak once weekdays have passed", () => {
+      const stats = new StreakStatistics(
+        [workday(0, 8), workday(1, 8)],
+        DateFns.addYears(MONDAY, 1)
+      );
+      expect(stats.getCurrentStreak()).toBe(0);
+      expect(stats.getLongestStreak()).toBe(2);
+    });
+  });
+
   describe("getWorkTimeDeviationMs", () => {
     it("is 0 without workdays or a single day", () => {
       expect(new StreakStatistics([], NOW).getWorkTimeDeviationMs()).toBe(0);

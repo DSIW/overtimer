@@ -684,7 +684,10 @@ surface AnalysisPage {
         -- the streak when it reached the target, but an unfinished today
         -- never breaks it. current_streak is the streak after the last day;
         -- longest_streak is the maximum reached. Both are 0 without
-        -- selected workdays.
+        -- selected workdays. The walk only sees selected workdays but always
+        -- ends today: with a year filter a streak does not carry over from
+        -- the year before, and the current streak of a past year is 0 once
+        -- a weekday has passed since its last workday.
         -- Consistency: the population standard deviation of total_work_time
         -- over the selected workdays (a duration, lower is steadier); 0
         -- without workdays.

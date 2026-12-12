@@ -58,7 +58,7 @@ export default class StreakStatistics {
     }
 
     const today = DateFns.startOfDay(this.now);
-    const days = [...reachedTarget.keys()];
+    const days = Array.from(reachedTarget.keys());
     const first = new Date(Math.min(...days));
     const last = new Date(Math.max(...days, +today));
 
