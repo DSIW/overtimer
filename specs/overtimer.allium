@@ -677,8 +677,9 @@ surface AnalysisPage {
         -- break (two or more done time logs); the median break count counts
         -- every selected workday (a single-log day has 0 breaks). The
         -- longest stretch is the longest single done time log of a day,
-        -- not merged across breaks. All four values read 0 and the row is
-        -- hidden when there are no selected workdays.
+        -- not merged across breaks. The median pause reads 0 when no
+        -- selected workday has a break. The breaks row is hidden when there
+        -- are no selected workdays.
         -- history_of: a period is a calendar week when all selected
         -- workdays fall in one year, otherwise a calendar month; each
         -- period's value is the sum of its workdays' over_and_undertime.
