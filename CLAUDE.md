@@ -23,3 +23,9 @@ The behaviour of the app is specified in `specs/overtimer.allium`. Spec and code
 - CI runs `allium check` and `allium analyse` on spec changes (`.github/workflows/allium.yml`); errors fail the build.
 
 Pure refactors, dependency bumps and styling changes that do not alter behaviour don't need a spec change.
+
+## Releases
+
+**Never release or deploy without explicit human confirmation.** Merging the release-please PR (`chore(main): release overtimer x.y.z`) publishes a GitHub release and deploys production, so agents must not merge it on their own. An instruction such as "merge all PRs" does not cover it.
+
+Before asking for that confirmation, check every changed UI in a real browser, at desktop and phone width, against a production build with realistic data, and report what you saw.
