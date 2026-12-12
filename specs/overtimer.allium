@@ -108,6 +108,10 @@ entity Workday {
     total_work_time: total_duration(done_logs)
     -- Sum of the gaps between consecutive done time logs of the day.
     pause: total_gaps(done_logs)
+    -- Gaps between consecutive done time logs of the day.
+    break_count: done_logs.count - 1
+    -- Duration of the longest single done time log of the day.
+    longest_stretch: longest_duration(done_logs)
     weekday: weekday_of(day)
     -- Earliest start and latest end of the done time logs of the day.
     start_time: earliest_start(done_logs)
@@ -649,6 +653,13 @@ surface AnalysisPage {
             wd.start_time
             wd.end_time
 
+        -- "Breaks": median break (pause), median break count and median and
+        -- maximum longest stretch over the selected workdays.
+        median((selected_workdays where break_count > 0).pause)
+        median(selected_workdays.break_count)
+        median(selected_workdays.longest_stretch)
+        max(selected_workdays.longest_stretch)
+
         -- "History": over/undertime (signed) summed per period plus the
         -- running cumulative total, in chronological order.
         for wd in selected_workdays:
@@ -662,6 +673,12 @@ surface AnalysisPage {
             wd.day
             wd.total_work_time
             wd.over_and_undertime
+
+        -- "Time of day": per weekday (Monday first) and clock hour, the
+        -- total minutes worked in that hour.
+        for l in selected_logs:
+            weekday_of(l.started_at)
+            minutes_worked_in_hour(l)
 
     provides:
         WorkerSelectsAnalysisYear(worker, year?)
@@ -683,6 +700,13 @@ surface AnalysisPage {
         -- data. projected_overtime = overtime_of(selected_logs, now)
         -- + 4 * average_weekly_overtime, only shown when at least 2 such
         -- weeks exist. Days off are shown rounded to one decimal.
+        -- Breaks: the median pause only counts workdays with at least one
+        -- break (two or more done time logs); the median break count counts
+        -- every selected workday (a single-log day has 0 breaks). The
+        -- longest stretch is the longest single done time log of a day,
+        -- not merged across breaks. The median pause reads 0 when no
+        -- selected workday has a break. The breaks row is hidden when there
+        -- are no selected workdays.
         -- history_of: a period is a calendar week when all selected
         -- workdays fall in one year, otherwise a calendar month; each
         -- period's value is the sum of its workdays' over_and_undertime.
@@ -695,6 +719,13 @@ surface AnalysisPage {
         -- intensity capped at 3 hours; days without selected workdays are
         -- empty. Each cell is labelled with its date, hours worked and
         -- over/undertime. Today is shown like any other day.
+        -- Time of day: a grid of clock hour x weekday. Every selected time
+        -- log is split at full-hour boundaries (08:30-10:15 adds 30 min to
+        -- 08h, 60 to 09h and 15 to 10h); the cell value is the plain total
+        -- of minutes over all selected logs on that weekday and hour (not
+        -- an average per occurrence). Only the hours from the earliest to
+        -- the latest hour with data are shown, and every cell is shaded
+        -- relative to the largest cell. Cells without time stay empty.
 }
 
 ------------------------------------------------------------

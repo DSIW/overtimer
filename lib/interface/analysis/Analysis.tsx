@@ -14,8 +14,12 @@ import OvertimeRatioDiagramDataFactory from "./days/OvertimeRatioDiagramDataFact
 import WorkingHoursDiagram from "./hours/WorkingHoursDiagram";
 import WorkingHoursDiagramDataFactory from "./hours/WorkingHoursDiagramDataFactory";
 import OvertimeForecast from "../../domain/OvertimeForecast";
+import BreakStatistics from "../../domain/analysis/BreakStatistics";
+import Workday from "../../domain/Workday";
 import CalendarHeatmap from "./calendar/CalendarHeatmap";
 import CalendarHeatmapDataFactory from "./calendar/CalendarHeatmapDataFactory";
+import TimeOfDayDiagram from "./timeofday/TimeOfDayDiagram";
+import TimeOfDayDiagramDataFactory from "./timeofday/TimeOfDayDiagramDataFactory";
 import { Grid } from "@mui/material";
 
 interface Props {
@@ -42,6 +46,9 @@ export default function Analysis({ timeLogs }: Props) {
   const workingHoursData = new WorkingHoursDiagramDataFactory(
     doneTimeLogs
   ).createData();
+  const timeOfDayData = new TimeOfDayDiagramDataFactory(
+    doneTimeLogs
+  ).createData();
   const overtimeData = new OvertimeDiagramDataFactory(
     doneTimeLogs
   ).createData();
@@ -49,6 +56,9 @@ export default function Analysis({ timeLogs }: Props) {
     doneTimeLogs
   ).createData();
 
+  const breakStatistics = new BreakStatistics(
+    Workday.fromTimeLogs(doneTimeLogs)
+  );
   const calendarData = new CalendarHeatmapDataFactory(
     doneTimeLogs
   ).createData();
@@ -75,6 +85,24 @@ export default function Analysis({ timeLogs }: Props) {
           </StatisticsCard>
         )}
       </StatisticsRow>
+      {breakStatistics.hasData() && (
+        <StatisticsRow>
+          <StatisticsCard title="median break">
+            <Duration milliseconds={breakStatistics.getMedianPauseMs()} />
+          </StatisticsCard>
+          <StatisticsCard title="median breaks / day">
+            {breakStatistics.getMedianBreakCount()}
+          </StatisticsCard>
+          <StatisticsCard title="median longest stretch">
+            <Duration
+              milliseconds={breakStatistics.getMedianLongestStretchMs()}
+            />
+          </StatisticsCard>
+          <StatisticsCard title="max longest stretch">
+            <Duration milliseconds={breakStatistics.getMaxLongestStretchMs()} />
+          </StatisticsCard>
+        </StatisticsRow>
+      )}
       <Grid container sx={{ gap: 2 }}>
         <DiagramCard title="Days">
           <OvertimeRatioDiagram data={ratioData} />
@@ -87,6 +115,9 @@ export default function Analysis({ timeLogs }: Props) {
         </DiagramCard>
         <DiagramCard title="Calendar">
           <CalendarHeatmap data={calendarData} />
+        </DiagramCard>
+        <DiagramCard title="Time of day">
+          <TimeOfDayDiagram data={timeOfDayData} />
         </DiagramCard>
         <DiagramCard title="History">
           <OvertimeDiagram data={overtimeData} />
