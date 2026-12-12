@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.6.0](https://github.com/DSIW/overtimer/compare/overtimer-v1.5.0...overtimer-v1.6.0) (2026-12-12)
+
+
+### Features
+
+* show a calendar heatmap of over- and undertime in the analysis ([#1449](https://github.com/DSIW/overtimer/issues/1449)) ([af6ec8f](https://github.com/DSIW/overtimer/commit/af6ec8fb73823dd158a42e9f88ecca04e2c26931))
+* show break insights on the analysis page ([#1451](https://github.com/DSIW/overtimer/issues/1451)) ([2b02394](https://github.com/DSIW/overtimer/commit/2b0239423b4612259c8273876eb8fc427566651d))
+* show streaks and consistency in the analysis ([#1448](https://github.com/DSIW/overtimer/issues/1448)) ([2b21552](https://github.com/DSIW/overtimer/commit/2b215520f5b82f2369770f7834eee64a8e797c45))
+* show the overtime burn-down on the analysis page ([#1450](https://github.com/DSIW/overtimer/issues/1450)) ([a4250db](https://github.com/DSIW/overtimer/commit/a4250db79bd44dd1af9a4081fb80388585590507))
+* show time of day distribution in the analysis ([#1452](https://github.com/DSIW/overtimer/issues/1452)) ([f396378](https://github.com/DSIW/overtimer/commit/f3963786ba4f5ee13c9e5dbc9acce6370503508e))
+* show typical start and end time per weekday in the analysis ([#1444](https://github.com/DSIW/overtimer/issues/1444)) ([55c2b7e](https://github.com/DSIW/overtimer/commit/55c2b7e2360fcb57fe8b2cfa02920482e9b39856))
+
+
+### Bug Fixes
+
+* refuse to start while a time log runs and warn about open ones ([#1433](https://github.com/DSIW/overtimer/issues/1433)) ([b05cfff](https://github.com/DSIW/overtimer/commit/b05cfffe4e80e9d167a7b3b715ea08a8c30e1beb))
+
 ## [1.5.0](https://github.com/DSIW/overtimer/compare/overtimer-v1.4.0...overtimer-v1.5.0) (2026-12-01)
 
 
