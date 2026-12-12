@@ -42,7 +42,12 @@ export default class TimeOfDayDiagramDataFactory {
       const weekdayIndex = DateFns.getISODay(timeLog.startTime) - 1;
       let from = timeLog.startTime;
       while (from < timeLog.endTime) {
-        const hourEnd = DateFns.addHours(DateFns.startOfHour(from), 1);
+        // Not startOfHour + 1h: in the repeated hour at the end of daylight
+        // saving time that can lie before `from` and never advance.
+        const hourEnd = DateFns.addSeconds(
+          from,
+          3600 - from.getMinutes() * 60 - from.getSeconds()
+        );
         const to = hourEnd < timeLog.endTime ? hourEnd : timeLog.endTime;
         minutes[weekdayIndex][from.getHours()] +=
           DateFns.differenceInSeconds(to, from) / 60;

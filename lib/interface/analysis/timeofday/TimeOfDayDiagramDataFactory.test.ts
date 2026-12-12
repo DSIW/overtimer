@@ -1,3 +1,4 @@
+import { vi } from "vitest";
 import * as DateFns from "date-fns";
 import TimeLog from "../../../domain/TimeLog";
 import TimeLogTestFactory from "../../../domain/TimeLogTestFactory";
@@ -51,6 +52,21 @@ describe("TimeOfDayDiagramDataFactory", () => {
       TimeLogTestFactory.testFulfilledTimeLog(MONDAY, "08:00:00", 1),
     ]).createData();
     expect(data.hours).toEqual([8]);
+  });
+
+  it("handles the repeated hour at the end of daylight saving time", () => {
+    vi.stubEnv("TZ", "Europe/Berlin");
+    // 02:30 CEST to 03:30 CET, two hours of elapsed time.
+    const data = new TimeOfDayDiagramDataFactory([
+      new TimeLog({
+        startTime: new Date("2022-10-30T00:30:00Z"),
+        endTime: new Date("2022-10-30T02:30:00Z"),
+      }),
+    ]).createData();
+    vi.unstubAllEnvs();
+
+    expect(cell(data, "Sunday", 2).minutes).toBe(90);
+    expect(cell(data, "Sunday", 3).minutes).toBe(30);
   });
 
   it("sums the same weekday and hour over several days", () => {
