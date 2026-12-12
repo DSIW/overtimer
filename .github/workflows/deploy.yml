@@ -10,7 +10,8 @@ on:
 
 jobs:
   deploy-preview:
-    if: github.event_name == 'pull_request'
+    # Dependabot PRs do not get repository secrets, so the deploy would fail.
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     environment:
       name: Preview
