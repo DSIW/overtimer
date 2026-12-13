@@ -4,7 +4,18 @@ const prettierPlugin = require("eslint-plugin-prettier");
 const prettierConfig = require("eslint-config-prettier");
 const globals = require("globals");
 
+// Date is mutable, and instances are shared (see docs/adr/0002)
+const noDateMutation = {
+  selector:
+    "CallExpression[callee.object.name!='DateFns'][callee.property.name=/^set(FullYear|Month|Date|Hours|Minutes|Seconds|Milliseconds|Time)$/]",
+  message: "Do not mutate a Date; use the date-fns function of the same name.",
+};
+
 module.exports = [
+  {
+    files: ["lib/**/*.{ts,tsx}", "pages/**/*.{ts,tsx}"],
+    rules: { "no-restricted-syntax": ["error", noDateMutation] },
+  },
   // Next.js core-web-vitals flat config (includes next, react, react-hooks, @typescript-eslint)
   ...nextConfig,
 
@@ -86,6 +97,7 @@ module.exports = [
     rules: {
       "no-restricted-syntax": [
         "error",
+        noDateMutation,
         {
           selector: "NewExpression[callee.name='Date'][arguments.length=0]",
           message: "Take the current time as an argument.",
