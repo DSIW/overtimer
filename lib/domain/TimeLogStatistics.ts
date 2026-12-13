@@ -29,7 +29,7 @@ export default class TimeLogStatistics {
   }
 
   getTimerValues() {
-    const currentTimeLog = this.timeLogs[0];
+    const currentTimeLog = this.getCurrentTimeLog();
 
     const totalWorkTimeMs = this.getTotalWorkTimeMs();
     const workTimeMs = this.getCurrentWorkTimeMs();
@@ -45,7 +45,7 @@ export default class TimeLogStatistics {
     // Only a timer running since today can be forecast: the target is reached
     // once the remaining work time has passed without a further pause.
     const endForecast =
-      isRunning && this.isToday(currentTimeLog) && !isOverdue
+      currentTimeLog && this.isToday(currentTimeLog) && !isOverdue
         ? new Date(+this.nowDate + workTimeMs)
         : undefined;
 
@@ -125,8 +125,13 @@ export default class TimeLogStatistics {
     return totalDuration - days * this.getTotalWorkTimeMs();
   }
 
+  // expects the time logs newest first
+  private getCurrentTimeLog(): TimeLog | undefined {
+    return this.timeLogs.find((timeLog) => timeLog.isRunning());
+  }
+
   private getCurrentWorkTimeMs() {
-    const currentTimeLog = this.timeLogs[0];
+    const currentTimeLog = this.getCurrentTimeLog();
     // a running log forgotten from a previous day must not count for today
     const elapsedMs =
       (currentTimeLog &&

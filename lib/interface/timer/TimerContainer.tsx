@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function TimerContainer({ timeLogs }: Props) {
-  const currentTimeLog = timeLogs[0];
+  const currentTimeLog = timeLogs.find((timeLog) => timeLog.isRunning());
 
   // Update on focus for reset after midnight
   useWindowFocus();
@@ -22,7 +22,7 @@ export default function TimerContainer({ timeLogs }: Props) {
   const { start, pause } = useStopwatch({ autoStart: false });
 
   useEffect(() => {
-    if (currentTimeLog?.isRunning()) {
+    if (currentTimeLog) {
       start();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -51,7 +51,7 @@ export default function TimerContainer({ timeLogs }: Props) {
   );
 
   async function handleStartStop(): Promise<boolean | void> {
-    if (currentTimeLog && currentTimeLog.isRunning()) {
+    if (currentTimeLog) {
       pause();
       await timerApplicationService.stop(currentTimeLog);
     } else {
@@ -63,5 +63,11 @@ export default function TimerContainer({ timeLogs }: Props) {
     }
   }
 
-  return <Timer timeLogs={timeLogs} onClick={handleStartStop} />;
+  return (
+    <Timer
+      timeLogs={timeLogs}
+      currentTimeLog={currentTimeLog}
+      onClick={handleStartStop}
+    />
+  );
 }
