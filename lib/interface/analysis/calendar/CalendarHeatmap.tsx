@@ -5,7 +5,7 @@ import {
   CalendarYearDto,
   intensityOf,
 } from "./CalendarHeatmapDataFactory";
-import { MIN } from "../../../domain/time-constants";
+import { MIN } from "../../../domain/time-units";
 
 interface Props {
   data: CalendarYearDto[];

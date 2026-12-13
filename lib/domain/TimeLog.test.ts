@@ -1,7 +1,8 @@
 import { vi } from "vitest";
 import TimeLog from "./TimeLog";
 import * as DateFns from "date-fns";
-import { HOUR, todayWorkdayEnd } from "./time-constants";
+import { HOUR } from "./time-units";
+import { todayWorkdayEnd } from "./accounting-settings";
 
 const TODAY = todayWorkdayEnd();
 const YESTERDAY = DateFns.subDays(TODAY, 1);

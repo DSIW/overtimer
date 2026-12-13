@@ -1,7 +1,8 @@
 import * as DateFns from "date-fns";
 import TimeLog from "./TimeLog";
 import TimeLogStatistics from "./TimeLogStatistics";
-import { DAILY_TARGET_MS, MONDAY } from "./time-constants";
+import { DAILY_TARGET_MS } from "./accounting-settings";
+import { MONDAY } from "./time-units";
 
 const FORECAST_AVERAGE_WEEKS = 8;
 const FORECAST_MIN_WEEKS = 2;

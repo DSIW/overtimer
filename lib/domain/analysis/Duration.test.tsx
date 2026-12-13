@@ -1,4 +1,4 @@
-import { HOUR, MIN, SEC } from "../time-constants";
+import { HOUR, MIN, SEC } from "../time-units";
 import Duration from "./Duration";
 
 describe("Duration", () => {

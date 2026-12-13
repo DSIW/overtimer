@@ -1,7 +1,7 @@
 import { vi } from "vitest";
 import TimeLog from "../domain/TimeLog";
 import TimeLogApplicationService from "./TimeLogApplicationService";
-import { endOfTimeRange, startOfTimeRange } from "../domain/time-constants";
+import { endOfTimeRange, startOfTimeRange } from "../domain/time-ranges";
 
 const { all, allBefore } = vi.hoisted(() => ({
   all: vi.fn(),

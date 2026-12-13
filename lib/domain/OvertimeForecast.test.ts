@@ -1,7 +1,7 @@
 import * as DateFns from "date-fns";
 import OvertimeForecast from "./OvertimeForecast";
 import TimeLogTestFactory from "./TimeLogTestFactory";
-import { HOUR } from "./time-constants";
+import { HOUR } from "./time-units";
 
 // Friday, 2022-08-12; weeks start on Monday
 const NOW = DateFns.parseISO("2022-08-12T18:00:00");

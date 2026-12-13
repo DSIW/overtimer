@@ -1,7 +1,7 @@
 import * as DateFns from "date-fns";
 import TimeLogTestFactory from "../../../domain/TimeLogTestFactory";
 import WeekdayDiagramDataFactory from "./WeekdayDiagramDataFactory";
-import { HOUR } from "../../../domain/time-constants";
+import { HOUR } from "../../../domain/time-units";
 
 const DAY = DateFns.parseISO("2022-08-01");
 

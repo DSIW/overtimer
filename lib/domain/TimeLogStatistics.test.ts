@@ -2,7 +2,8 @@ import { vi } from "vitest";
 import TimeLog from "./TimeLog";
 import TimeLogStatistics from "./TimeLogStatistics";
 import * as DateFns from "date-fns";
-import { HOUR, withTime } from "./time-constants";
+import { HOUR } from "./time-units";
+import { withTime } from "./date-helpers";
 import TimeLogTestFactory from "./TimeLogTestFactory";
 
 // test week: Mon, 2022-08-01 .. Sun, 2022-08-07

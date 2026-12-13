@@ -1,5 +1,5 @@
 import * as DateFns from "date-fns";
-import { withTime } from "../time-constants";
+import { withTime } from "../date-helpers";
 import TimeStatistic from "./TimeStatistic";
 
 const DAY = DateFns.parseISO("2022-08-01");

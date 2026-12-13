@@ -1,7 +1,7 @@
 import Alert from "@mui/material/Alert";
 import React from "react";
 import TimeLog from "../../../domain/TimeLog";
-import { todayWorkdayEnd } from "../../../domain/time-constants";
+import { todayWorkdayEnd } from "../../../domain/accounting-settings";
 import { format } from "date-fns";
 import { TableCell, TableRow } from "@mui/material";
 import { TIME_FORMAT } from "../../../domain/date-formats";

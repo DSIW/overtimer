@@ -1,4 +1,4 @@
-import { withTime } from "./time-constants";
+import { withTime } from "./date-helpers";
 import TimeLog from "./TimeLog";
 import * as DateFns from "date-fns";
 

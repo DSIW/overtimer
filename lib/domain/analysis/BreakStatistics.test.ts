@@ -2,7 +2,7 @@ import * as DateFns from "date-fns";
 import BreakStatistics from "./BreakStatistics";
 import Workday from "../Workday";
 import TimeLogTestFactory from "../TimeLogTestFactory";
-import { HOUR } from "../time-constants";
+import { HOUR } from "../time-units";
 
 const DAY = DateFns.parseISO("2022-08-01");
 
