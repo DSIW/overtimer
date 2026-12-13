@@ -21,6 +21,10 @@
     "next-env.d.ts",
     "lib/**/*.ts",
     "lib/**/*.tsx",
+    "pages/**/*.ts",
+    "pages/**/*.tsx",
+    "tests/**/*.ts",
+    "./playwright.config.ts",
     "./vitest.setup.ts",
     "./vitest.config.ts"
   ],
