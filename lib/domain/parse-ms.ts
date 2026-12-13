@@ -1,4 +1,4 @@
-import { SEC, MIN, HOUR } from "../domain/time-constants";
+import { SEC, MIN, HOUR } from "./time-constants";
 
 export default function parseMs(milliseconds: number) {
   return {
