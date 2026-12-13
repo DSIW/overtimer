@@ -1,3 +1,4 @@
+import { isToday } from "date-fns";
 import TimeLog from "../domain/TimeLog";
 import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import {
@@ -23,6 +24,17 @@ export default class TimeLogApplicationService {
     const recentLimitDate = startOfTimeRange(timeRangeOptionId);
     const endDate = endOfTimeRange(timeRangeOptionId);
     return await this.timeLogRepository.allBefore(recentLimitDate, endDate);
+  }
+
+  /**
+   * The time logs the timer works on: today's and every running one, whatever
+   * time range is selected for display.
+   */
+  async getTimerTimeLogs(): Promise<TimeLog[]> {
+    const timeLogs = await this.timeLogRepository.all();
+    return timeLogs.filter(
+      (timeLog) => timeLog.isRunning() || isToday(timeLog.startTime)
+    );
   }
 
   async getAllTimeLogs() {

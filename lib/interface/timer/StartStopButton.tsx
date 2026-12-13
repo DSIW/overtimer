@@ -1,12 +1,12 @@
 import StartButton from "./start-button/StartButton";
 import FormDialog from "../form/FormDialog";
 import React from "react";
-import { useTimeLogs } from "../hooks/useTimeLogs";
 import { usePopupState } from "material-ui-popup-state/hooks";
 import StopButton from "./StopButton";
 import TimeLog from "../../domain/TimeLog";
 
 interface Props {
+  currentTimeLog: TimeLog | undefined;
   isRunning: boolean;
   isOverdue: boolean;
   // resolves to false if no timer was started
@@ -14,6 +14,7 @@ interface Props {
 }
 
 export default function StartStopButton({
+  currentTimeLog,
   isRunning,
   isOverdue,
   onClick,
@@ -24,7 +25,6 @@ export default function StartStopButton({
   });
 
   const color = isOverdue ? "secondary" : "primary";
-  const timeLog: TimeLog | undefined = useTimeLogs()[0];
 
   async function handleStart() {
     await onClick();
@@ -40,9 +40,6 @@ export default function StartStopButton({
     dialogState.close();
   }
 
-  // Wait for persisted running timeLog
-  const isExtendedStartFormOpen = dialogState.isOpen && timeLog?.isRunning();
-
   return (
     <div style={{ marginTop: "1rem", width: "143px" }}>
       {isRunning ? (
@@ -54,10 +51,11 @@ export default function StartStopButton({
           onExtendedStart={handleExtendedStart}
         />
       )}
-      {timeLog && (
+      {/* appears once the started time log is persisted */}
+      {currentTimeLog && (
         <FormDialog
-          open={isExtendedStartFormOpen}
-          timeLog={timeLog}
+          open={dialogState.isOpen}
+          timeLog={currentTimeLog}
           onClose={close}
         />
       )}

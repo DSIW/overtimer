@@ -15,9 +15,6 @@ vi.mock("../../application/TimerApplicationService", () => ({
 vi.mock("./useTimerNotification", () => ({
   default: notification,
 }));
-vi.mock("../hooks/useTimeLogs", () => ({
-  useTimeLogs: () => [],
-}));
 
 function running(start: string): TimeLog {
   return new TimeLog({ id: 1, startTime: new Date(start) });
@@ -85,6 +82,21 @@ describe("<TimerContainer />", () => {
 
       expect(stop).toHaveBeenCalledWith(log);
       expect(start).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("the current time log", () => {
+    it("is the running one even if a later time log is already done", () => {
+      const log = running("2026-10-28T08:00:00");
+      render(
+        <TimerContainer
+          timeLogs={[done("2026-10-28T09:00:00", "2026-10-28T10:00:00"), log]}
+        />
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: /Stop/ }));
+
+      expect(stop).toHaveBeenCalledWith(log);
     });
   });
 

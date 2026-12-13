@@ -13,13 +13,14 @@ import { useTheme } from "@mui/material";
 
 interface Props {
   timeLogs: TimeLog[];
+  currentTimeLog: TimeLog | undefined;
   onClick: () => Promise<boolean | void>;
 }
 
 const GRAY = "#dddddd";
 const DIAMETER = 250;
 
-export default function Timer({ timeLogs, onClick }: Props) {
+export default function Timer({ timeLogs, currentTimeLog, onClick }: Props) {
   const theme = useTheme();
 
   const blue = theme.palette.primary.main;
@@ -59,6 +60,7 @@ export default function Timer({ timeLogs, onClick }: Props) {
           </div>
 
           <StartStopButton
+            currentTimeLog={currentTimeLog}
             isRunning={isRunning}
             isOverdue={isOverdue}
             onClick={onClick}
