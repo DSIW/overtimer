@@ -4,12 +4,13 @@ import TimeLog from "../../../domain/TimeLog";
 import { todayWorkdayEnd } from "../../../domain/time-constants";
 import { format } from "date-fns";
 import { TableCell, TableRow } from "@mui/material";
+import { TIME_FORMAT } from "../../../domain/date-formats";
 
 interface Props {
   timeLogs: TimeLog[];
 }
 
-const formattedWorkdayEnd = format(todayWorkdayEnd(), "HH:mm");
+const formattedWorkdayEnd = format(todayWorkdayEnd(), TIME_FORMAT);
 const WARNING_MESSAGE = `Time logs are automatically exported after ${formattedWorkdayEnd}.`;
 
 export default function BackupInfoTableRow({ timeLogs }: Props) {

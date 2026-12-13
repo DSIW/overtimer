@@ -2,8 +2,7 @@ import { TextField } from "@mui/material";
 import { format } from "date-fns";
 import ChangeEvent, { TimeLogEventTargetName } from "./ChangeEvent";
 import * as React from "react";
-
-const TIME_FORMAT = "HH:mm";
+import { TIME_FORMAT } from "../../domain/date-formats";
 
 interface Props {
   name: TimeLogEventTargetName;
