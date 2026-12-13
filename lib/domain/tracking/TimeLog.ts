@@ -36,6 +36,14 @@ export default class TimeLog {
     return sameDay && this.startTime < end;
   }
 
+  /**
+   * Whether a backup may contain this time log. Unlike isValid(), a running
+   * one may stem from an earlier day: a timer that was left running.
+   */
+  isImportable(now: Date) {
+    return this.isRunning() ? this.startTime < now : this.isValid(now);
+  }
+
   isEmptyAt(time: Date): boolean {
     return this.reducePrecision(time) <= this.startTime;
   }

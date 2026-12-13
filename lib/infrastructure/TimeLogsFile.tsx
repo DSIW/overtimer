@@ -58,7 +58,7 @@ function toTimeLog(record: TimeLogRecord, index: number): TimeLog {
     endTime:
       record.endTime !== undefined ? parseISO(record.endTime) : undefined,
   });
-  if (!timeLog.isValid(new Date())) {
+  if (!timeLog.isImportable(new Date())) {
     throw invalid;
   }
   return timeLog;

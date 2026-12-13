@@ -100,6 +100,15 @@ describe("TimeLogsFile#read entry validity", () => {
     expect(timeLogs[0].isRunning()).toBe(true);
   });
 
+  it("accepts a timer left running from an earlier day", async () => {
+    const timeLogs = await new TimeLogsFile().read(
+      fileOf([validEntry, { startTime: "2026-10-27T17:00:00" }])
+    );
+
+    expect(timeLogs).toHaveLength(2);
+    expect(timeLogs[1].isRunning()).toBe(true);
+  });
+
   it("rejects a running entry that starts in the future", async () => {
     const read = new TimeLogsFile().read(
       fileOf([{ startTime: "2026-10-28T13:00:00" }])
