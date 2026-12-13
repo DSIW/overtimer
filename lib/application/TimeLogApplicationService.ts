@@ -8,11 +8,9 @@ import {
 } from "../domain/time-constants";
 
 export default class TimeLogApplicationService {
-  private readonly timeLogRepository: TimeLogRepository;
-
-  constructor() {
-    this.timeLogRepository = new TimeLogRepository();
-  }
+  constructor(
+    private readonly timeLogRepository: TimeLogRepository = new TimeLogRepository()
+  ) {}
 
   async getAllCount() {
     return await this.timeLogRepository.count();

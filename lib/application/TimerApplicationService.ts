@@ -4,11 +4,9 @@ import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import { exportImportApplicationService } from "./ExportImportApplicationService";
 
 export default class TimerApplicationService {
-  private readonly timeLogRepository: TimeLogRepository;
-
-  constructor() {
-    this.timeLogRepository = new TimeLogRepository();
-  }
+  constructor(
+    private readonly timeLogRepository: TimeLogRepository = new TimeLogRepository()
+  ) {}
 
   /**
    * Starts a timer unless a time log is already running. Running logs may be
