@@ -3,6 +3,7 @@ import { uniq } from "lodash";
 import TimeLog from "../../../domain/TimeLog";
 import Workday from "../../../domain/Workday";
 import { HOUR } from "../../../domain/time-constants";
+import { DAY_KEY_FORMAT } from "../../../domain/date-formats";
 
 export type CalendarDayDto = {
   /** ISO date, e.g. 2024-03-05. */
@@ -28,8 +29,6 @@ export type CalendarYearDto = {
   months: CalendarMonthLabelDto[];
 };
 
-const DAY_FORMAT = "yyyy-MM-dd";
-
 const COLOR_CAP_MS = 3 * HOUR;
 
 /** Signed intensity in [-1, 1]; negative = undertime, positive = overtime. */
@@ -44,7 +43,7 @@ export default class CalendarHeatmapDataFactory {
   createData(): CalendarYearDto[] {
     const workdays = new Map<string, Workday>();
     Workday.fromTimeLogs(this.timeLogs).forEach((workday) =>
-      workdays.set(workday.format(DAY_FORMAT), workday)
+      workdays.set(workday.format(DAY_KEY_FORMAT), workday)
     );
 
     const years = uniq(this.timeLogs.map((it) => it.startTime.getFullYear()));
@@ -78,7 +77,7 @@ function createYear(
       if (day.getDate() === 1) {
         months.push({ week, label: DateFns.format(day, "MMM") });
       }
-      const date = DateFns.format(day, DAY_FORMAT);
+      const date = DateFns.format(day, DAY_KEY_FORMAT);
       column.push(createDay(date, row, workdays.get(date)));
     }
     weeks.push(column);

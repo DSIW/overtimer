@@ -1,13 +1,14 @@
 import { Box, Chip } from "@mui/material";
 import SportsScoreIcon from "@mui/icons-material/SportsScore";
 import { format } from "date-fns";
+import { TIME_FORMAT } from "../../domain/date-formats";
 
 interface Props {
   endTime: Date;
 }
 
 export default function ForecastIndicator({ endTime }: Props) {
-  const formatted = format(endTime, "HH:mm");
+  const formatted = format(endTime, TIME_FORMAT);
 
   return (
     <Chip

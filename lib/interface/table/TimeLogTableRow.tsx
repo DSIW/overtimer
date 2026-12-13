@@ -5,8 +5,7 @@ import TableRowActionButton from "./TableRowActionButton";
 import Duration from "../Duration";
 import TitleDescription from "./TitleDescription";
 import DateCell from "./DateCell";
-
-const TIME_FORMAT = "HH:mm";
+import { TIME_FORMAT } from "../../domain/date-formats";
 
 interface Props {
   timeLog: TimeLog;

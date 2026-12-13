@@ -1,6 +1,7 @@
 import TimeLog from "./TimeLog";
 import { groupBy } from "lodash";
 import * as DateFns from "date-fns";
+import { DAY_KEY_FORMAT } from "./date-formats";
 
 export default class TimeLogCollection {
   constructor(private readonly timeLogs: TimeLog[]) {}
@@ -19,7 +20,7 @@ export default class TimeLogCollection {
 
   groupedByDay() {
     return groupBy(this.timeLogs, (timeLog) => {
-      return DateFns.format(timeLog.startTime, "yyyy-MM-dd");
+      return DateFns.format(timeLog.startTime, DAY_KEY_FORMAT);
     });
   }
 

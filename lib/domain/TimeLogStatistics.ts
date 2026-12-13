@@ -1,6 +1,7 @@
 import TimeLog from "./TimeLog";
 import * as DateFns from "date-fns";
 import { DAILY_TARGET_MS, MONDAY, withTime } from "./time-constants";
+import { DAY_KEY_FORMAT } from "./date-formats";
 
 const PAUSE_WINDOW_START = "06:00:00";
 const PAUSE_WINDOW_END = "17:00:00";
@@ -61,7 +62,7 @@ export default class TimeLogStatistics {
 
   getDays() {
     const formattedTimeLogs = this.timeLogs.map((timeLog) =>
-      DateFns.format(timeLog.startTime, "yyyy-MM-dd")
+      DateFns.format(timeLog.startTime, DAY_KEY_FORMAT)
     );
     return new Set(formattedTimeLogs).size;
   }
