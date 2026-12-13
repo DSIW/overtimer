@@ -5,7 +5,6 @@ export const MIN = 60 * SEC;
 export const HOUR = 60 * MIN;
 export const MONDAY = 1;
 export const DAILY_TARGET_MS = 8 * HOUR;
-const TODAY = new Date();
 
 export type TimeRangeOption =
   | { id: string; label: string; kind: "weeks"; weeks: number }
@@ -27,21 +26,21 @@ export const TIME_RANGE_OPTIONS: TimeRangeOption[] = [
 
 export const DEFAULT_TIME_RANGE_OPTION_ID = "w8";
 
-export function visibleTimeRangeOptions(today = TODAY): TimeRangeOption[] {
+export function visibleTimeRangeOptions(today = new Date()): TimeRangeOption[] {
   const currentQuarter = DateFns.getQuarter(today);
   return TIME_RANGE_OPTIONS.filter(
     (option) => option.kind !== "quarter" || option.quarter <= currentQuarter
   );
 }
 
-export function startOfLastWeeks(weeks: number, today = TODAY): Date {
+export function startOfLastWeeks(weeks: number, today = new Date()): Date {
   const recentLimitDate = DateFns.subWeeks(today, weeks);
   return DateFns.startOfWeek(recentLimitDate, { weekStartsOn: MONDAY });
 }
 
 export function startOfTimeRange(
   optionId: string = DEFAULT_TIME_RANGE_OPTION_ID,
-  today = TODAY
+  today = new Date()
 ): Date {
   const option =
     TIME_RANGE_OPTIONS.find((candidate) => candidate.id === optionId) ??
@@ -62,7 +61,7 @@ export function startOfTimeRange(
 // Only quarters are bounded; all other ranges run until now.
 export function endOfTimeRange(
   optionId: string = DEFAULT_TIME_RANGE_OPTION_ID,
-  today = TODAY
+  today = new Date()
 ): Date | undefined {
   const option = TIME_RANGE_OPTIONS.find(
     (candidate) => candidate.id === optionId
