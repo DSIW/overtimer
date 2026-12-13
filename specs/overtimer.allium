@@ -368,12 +368,11 @@ rule ImportTimeLogs {
 
 -- Every save of a time log asks the browser to make storage persistent:
 -- creating a log (start, start with time, import), stopping it and editing
--- it. Deleting a time log does not. The worker can also retry explicitly
--- from the warning.
+-- it. Deleting a time log does not. The request is made on every save, even
+-- if storage is already persistent (the browser ignores redundant requests).
+-- The worker can also retry explicitly from the warning.
 rule RequestStoragePersistenceOnChange {
     when: log: TimeLog.created
-
-    requires: not storage.is_persistent
 
     ensures: StoragePersistenceRequested(storage: storage)
 }
@@ -381,23 +380,17 @@ rule RequestStoragePersistenceOnChange {
 rule RequestStoragePersistenceOnStop {
     when: log: TimeLog.status transitions_to done
 
-    requires: not storage.is_persistent
-
     ensures: StoragePersistenceRequested(storage: storage)
 }
 
 rule RequestStoragePersistenceOnEdit {
     when: TimeLogEdited(log)
 
-    requires: not storage.is_persistent
-
     ensures: StoragePersistenceRequested(storage: storage)
 }
 
 rule WorkerRetriesStoragePersistence {
     when: WorkerRetriesStoragePersistence(worker, storage)
-
-    requires: not storage.is_persistent
 
     ensures: StoragePersistenceRequested(storage: storage)
 

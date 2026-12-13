@@ -72,4 +72,60 @@ describe("<YearFilter />", () => {
 
     expect(screen.getByTestId("years")).toHaveTextContent("2026");
   });
+
+  it("defaults to all years if the current year has no time logs", () => {
+    render(
+      renderFilter([doneTimeLog("2024-05-05"), doneTimeLog("2025-05-05")])
+    );
+
+    expect(screen.getByTestId("years")).toHaveTextContent("2024,2025");
+    expect(screen.getByRole("combobox")).toHaveTextContent("All");
+  });
+
+  it("offers all years plus exactly the years that have time logs", () => {
+    render(
+      renderFilter([
+        doneTimeLog("2023-05-05"),
+        doneTimeLog("2025-05-05"),
+        doneTimeLog("2025-06-06"),
+        doneTimeLog("2026-05-05"),
+      ])
+    );
+
+    fireEvent.mouseDown(screen.getByRole("combobox"));
+    const options = within(screen.getByRole("listbox"))
+      .getAllByRole("option")
+      .map((option) => option.textContent);
+
+    expect([...options].sort()).toEqual(["2023", "2025", "2026", "All"]);
+  });
+
+  it("shows the time logs of all years once all years are selected", () => {
+    render(
+      renderFilter([doneTimeLog("2025-05-05"), doneTimeLog("2026-05-05")])
+    );
+
+    fireEvent.mouseDown(screen.getByRole("combobox"));
+    fireEvent.click(within(screen.getByRole("listbox")).getByText("All"));
+
+    expect(screen.getByTestId("years")).toHaveTextContent("2025,2026");
+  });
+
+  it("keeps all years selected when the time logs change", () => {
+    const { rerender } = render(
+      renderFilter([doneTimeLog("2025-05-05"), doneTimeLog("2026-05-05")])
+    );
+
+    fireEvent.mouseDown(screen.getByRole("combobox"));
+    fireEvent.click(within(screen.getByRole("listbox")).getByText("All"));
+    rerender(
+      renderFilter([
+        doneTimeLog("2025-05-05"),
+        doneTimeLog("2026-05-05"),
+        doneTimeLog("2026-06-06"),
+      ])
+    );
+
+    expect(screen.getByTestId("years")).toHaveTextContent("2025,2026,2026");
+  });
 });
