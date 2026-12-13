@@ -335,7 +335,8 @@ rule AutomaticBackupAfterWorkdayEnd {
 
 -- Importing replaces every stored time log with the file's contents. The
 -- import is all-or-nothing: one invalid entry rejects the whole file. An
--- empty file changes nothing.
+-- empty file changes nothing. A rejected file is reported with the reason,
+-- naming the offending entry by its position.
 rule ImportTimeLogs {
     when: WorkerImportsBackup(worker, file)
 
