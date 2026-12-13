@@ -1,3 +1,4 @@
+import { vi } from "vitest";
 import {
   startOfLastWeeks,
   startOfTimeRange,
@@ -211,5 +212,23 @@ describe("time-constants", () => {
       expect(endOfTimeRange("ytd", someDayInJuly)).toBeUndefined();
       expect(endOfTimeRange("unknown", someDayInJuly)).toBeUndefined();
     });
+  });
+});
+
+describe("time ranges in a long-lived session", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("follows the current date, not the date the app was loaded", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2031-08-20T12:00:00"));
+
+    expect(startOfTimeRange("ytd")).toEqual(new Date(2031, 0, 1));
+    expect(startOfTimeRange("w4")).toEqual(new Date(2031, 6, 21));
+    expect(endOfTimeRange("q1")?.getFullYear()).toBe(2031);
+    expect(visibleTimeRangeOptions().map((option) => option.id)).not.toContain(
+      "q4"
+    );
   });
 });

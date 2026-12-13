@@ -555,6 +555,8 @@ surface TimerDashboard {
         -- are exported automatically after the workday end.
 
     @guidance
+        -- now is the moment the value is computed, never the moment the
+        -- app was opened.
         -- time_range_start(option, now):
         --   last N weeks: start (Monday 00:00) of the week containing
         --     now - N weeks
@@ -769,7 +771,8 @@ surface AnalysisPage {
 open question "'Start with time' is implemented as start-now plus an edit dialog; cancelling the dialog leaves the log started at now. Is that intended, or should cancelling abort the start?"
 open question "Every calendar day with at least one done time log is expected to have 8 h of work, including weekends and public holidays, while days without time logs count as neither over- nor undertime. Is counting weekend days as 8 h targets intended?"
 open question "Dashboard statistics (total and weekly overtime) only consider time logs inside the selected time range, so 'total overtime' changes with the range. Is total overtime meant to be range-scoped?"
-open question "The time range start and the set of selectable quarters are computed from the date the page was loaded, not the current date, so a page kept open across midnight or a quarter boundary uses a stale range. Intended?"
+open question "The shown time logs and the selectable quarters follow the current date only when they are next recomputed (a stored data change, another range selection or a reload), so a dashboard left open and idle across midnight or a quarter boundary stays outdated. Should it refresh by itself when the day changes?"
+open question "A selected quarter is kept across a new year, where it may name a quarter that has not started and is not selectable. Should the selection then fall back to the default range?"
 open question "The README says 'Limit timelogs to 8 full weeks' but nothing is ever deleted; older logs are only hidden and counted as 'outdated'. Is automatic pruning expected, or should the README change?"
 open question "Importing an empty backup file changes nothing but still reports success. Should an empty import be rejected or replace everything with nothing?"
 open question "Import validity is judged relative to the import moment: a running entry from an earlier day (e.g. a backup taken while the timer ran) makes the whole file invalid. Intended?"
