@@ -34,6 +34,7 @@
     "@typescript-eslint/eslint-plugin": "8.75.0",
     "@typescript-eslint/parser": "8.75.0",
     "@typescript-eslint/typescript-estree": "8.75.0",
+    "@vitest/coverage-v8": "5.1.2",
     "dependency-cruiser": "18.9.1",
     "eslint": "10.16.0",
     "eslint-config-next": "16.5.1",
@@ -56,7 +57,7 @@
     "test": "npm-run-all typecheck lint deps vitest test:e2e:headless",
     "test:e2e": "playwright test --ui",
     "test:e2e:headless": "playwright test",
-    "vitest": "vitest run",
+    "vitest": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "screenshots": "node scripts/pr-screenshots.js"
   }
