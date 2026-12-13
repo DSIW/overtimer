@@ -49,10 +49,6 @@ module.exports = [
 
   // Violations that predate the limits; remove an entry once the file is fixed
   {
-    files: ["lib/domain/TimeLogStatistics.ts"],
-    rules: { complexity: "off" },
-  },
-  {
     files: ["lib/domain/analysis/Duration.ts"],
     rules: { complexity: "off" },
   },

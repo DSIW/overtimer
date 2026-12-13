@@ -8,7 +8,7 @@ import Time from "./Time";
 import PauseIndicator from "./PauseIndicator";
 import ForecastIndicator from "./ForecastIndicator";
 import StartStopButton from "./StartStopButton";
-import TimeLogStatistics from "../../domain/TimeLogStatistics";
+import { timerState } from "../../domain/timer-state";
 import { useTheme } from "@mui/material";
 
 interface Props {
@@ -26,10 +26,8 @@ export default function Timer({ timeLogs, currentTimeLog, onClick }: Props) {
   const blue = theme.palette.primary.main;
   const red = theme.palette.secondary.main;
 
-  const statistics = new TimeLogStatistics(timeLogs);
-
   const { isRunning, value, percentage, isOverdue, pauseMs, endForecast } =
-    statistics.getTimerValues();
+    timerState(timeLogs);
 
   // The pause (stopped) and the forecast (running) are never shown together.
   const hasIndicator = pauseMs !== undefined || endForecast !== undefined;

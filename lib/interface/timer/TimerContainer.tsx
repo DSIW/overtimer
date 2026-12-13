@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import Timer from "./Timer";
 import { timerApplicationService } from "../../application/TimerApplicationService";
 import useWindowFocus from "use-window-focus";
-import TimeLogStatistics from "../../domain/TimeLogStatistics";
+import { timerState } from "../../domain/timer-state";
 import useTimerNotification from "./useTimerNotification";
 import Duration from "../../domain/analysis/Duration";
 
@@ -28,9 +28,7 @@ export default function TimerContainer({ timeLogs }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentTimeLog]);
 
-  const { isRunning, value, isOverdue, pauseMs } = new TimeLogStatistics(
-    timeLogs
-  ).getTimerValues();
+  const { isRunning, value, isOverdue, pauseMs } = timerState(timeLogs);
 
   // Re-render every second during a pause, because the stopwatch is paused
   const [, setTick] = useState(0);
