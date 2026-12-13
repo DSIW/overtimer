@@ -118,3 +118,28 @@ describe("<FormDialog /> with a fixed now", () => {
     expect(timeLogApplicationService.update).not.toHaveBeenCalled();
   });
 });
+
+describe("<FormDialog /> with a changed time log", () => {
+  it("saves the new time log, not the edits of the previous one", () => {
+    const timeLog = (start: string, end: string) =>
+      new TimeLog({
+        id: 1,
+        startTime: new Date(`2026-10-27T${start}`),
+        endTime: new Date(`2026-10-27T${end}`),
+      });
+    const { rerender } = render(
+      <FormDialog open timeLog={timeLog("08:00:00", "12:00:00")} />
+    );
+    fireEvent.change(screen.getByLabelText("Start"), {
+      target: { value: "09:00" },
+    });
+
+    rerender(<FormDialog open timeLog={timeLog("10:00:00", "14:00:00")} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    const saved = vi.mocked(timeLogApplicationService.update).mock.calls[0][0];
+    expect(saved.startTime).toEqual(new Date("2026-10-27T10:00:00"));
+    expect(saved.endTime).toEqual(new Date("2026-10-27T14:00:00"));
+  });
+});
