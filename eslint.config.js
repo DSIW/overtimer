@@ -53,10 +53,6 @@ module.exports = [
     rules: { complexity: "off" },
   },
   {
-    files: ["lib/interface/analysis/Analysis.tsx"],
-    rules: { "max-lines": "off", "max-lines-per-function": "off" },
-  },
-  {
     files: [
       "lib/interface/analysis/calendar/CalendarHeatmap.tsx",
       "lib/interface/analysis/timeofday/TimeOfDayDiagram.tsx",
