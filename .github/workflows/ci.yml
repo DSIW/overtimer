@@ -9,13 +9,21 @@ on:
   pull_request:
     branches: ["main"]
 
+# Jobs that install or run dependency code get a read-only token. Jobs that can
+# write install nothing and check out nothing.
+permissions:
+  contents: read
+
 jobs:
   build:
-    permissions: write-all
     runs-on: ubuntu-latest
+    outputs:
+      install: ${{ steps.install.outcome }}
 
     steps:
       - uses: actions/checkout@v3
+        with:
+          persist-credentials: false
       - name: Use Node.js
         uses: actions/setup-node@v3
         with:
@@ -23,8 +31,21 @@ jobs:
       - name: Install dependencies
         id: install
         run: npm ci
-      - name: Recover from out-of-sync lockfile on Dependabot PRs
-        if: ${{ failure() && steps.install.outcome == 'failure' && github.actor == 'dependabot[bot]' }}
+      - name: Install Playwright browsers
+        run: npx playwright install chromium
+      - run: npm run build
+      - run: npm test
+
+  recover-lockfile:
+    name: Recover from out-of-sync lockfile on Dependabot PRs
+    needs: build
+    if: ${{ always() && github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' && needs.build.outputs.install == 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Ask Dependabot to recreate the PR once
         run: |
           set -euo pipefail
           ALREADY_TRIED=$(gh pr view "$PR_URL" --json comments --jq \
@@ -39,19 +60,24 @@ jobs:
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Install Playwright browsers
-        run: npx playwright install chromium
-      - run: npm run build
-      - run: npm test
+
+  auto-merge:
+    name: Enable auto-merge for Dependabot minor and patch updates
+    needs: build
+    if: ${{ github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
       - name: Fetch dependabot metadata
-        if: ${{github.actor == 'dependabot[bot]'}}
         id: metadata
         uses: dependabot/fetch-metadata@v1.1.1
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
-      - name: Enable auto-merge for Dependabot PRs for minor and patch updates
-        if: ${{github.actor == 'dependabot[bot]' && (steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor')}}
+      - name: Enable auto-merge
+        if: ${{ steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor' }}
         run: gh pr merge --auto --squash "$PR_URL"
         env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
