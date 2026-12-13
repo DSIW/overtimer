@@ -50,7 +50,7 @@ module.exports = [
   // Violations that predate the limits; remove an entry once the file is fixed
   {
     files: ["lib/domain/TimeLogStatistics.ts"],
-    rules: { "max-lines": "off", complexity: "off" },
+    rules: { complexity: "off" },
   },
   {
     files: ["lib/domain/analysis/Duration.ts"],

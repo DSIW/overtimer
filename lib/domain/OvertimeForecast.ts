@@ -1,6 +1,6 @@
 import * as DateFns from "date-fns";
 import TimeLog from "./TimeLog";
-import TimeLogStatistics from "./TimeLogStatistics";
+import { overtimeBalanceMs } from "./overtime-balance";
 import { DAILY_TARGET_MS } from "./accounting-settings";
 import { MONDAY } from "./time-units";
 
@@ -15,10 +15,7 @@ export default class OvertimeForecast {
   ) {}
 
   getBalanceMs(): number {
-    return new TimeLogStatistics(
-      this.doneTimeLogs,
-      this.nowDate
-    ).getTotalOvertimeMs();
+    return overtimeBalanceMs(this.doneTimeLogs, this.nowDate);
   }
 
   static toDaysOff(milliseconds: number): number {
@@ -38,9 +35,7 @@ export default class OvertimeForecast {
     }
 
     const total = weeks.reduce(
-      (sum, weekLogs) =>
-        sum +
-        new TimeLogStatistics(weekLogs, this.nowDate).getTotalOvertimeMs(),
+      (sum, weekLogs) => sum + overtimeBalanceMs(weekLogs, this.nowDate),
       0
     );
     return total / weeks.length;
