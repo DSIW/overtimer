@@ -3,7 +3,8 @@ import * as DateFns from "date-fns";
 import { DAILY_TARGET_MS } from "./accounting-settings";
 import { MONDAY } from "./time-units";
 import { withTime } from "./date-helpers";
-import { DAY_KEY_FORMAT } from "./date-formats";
+import { overtimeBalanceMs } from "./overtime-balance";
+import TimeLogCollection from "./TimeLogCollection";
 
 const PAUSE_WINDOW_START = "06:00:00";
 const PAUSE_WINDOW_END = "17:00:00";
@@ -14,11 +15,10 @@ export default class TimeLogStatistics {
     private readonly nowDate: Date = new Date()
   ) {
     this.isToday = this.isToday.bind(this);
-    this.isNotToday = this.isNotToday.bind(this);
   }
 
   getTotalOvertimeMs() {
-    return this.getOvertimeUntilYesterday() + this.getOvertimeFromToday();
+    return overtimeBalanceMs(this.timeLogs, this.nowDate);
   }
 
   getWeeklyOvertimeMs() {
@@ -63,25 +63,8 @@ export default class TimeLogStatistics {
   }
 
   getDays() {
-    const formattedTimeLogs = this.timeLogs.map((timeLog) =>
-      DateFns.format(timeLog.startTime, DAY_KEY_FORMAT)
-    );
-    return new Set(formattedTimeLogs).size;
-  }
-
-  private getOvertimeUntilYesterday(): number {
-    const oldTimeLogs = this.timeLogs
-      .filter(this.isDone)
-      .filter(this.isNotToday);
-
-    return this.calcOvertimeMs(oldTimeLogs);
-  }
-
-  private getOvertimeFromToday(): number {
-    const todayTimeLogs = this.timeLogs.filter(this.isToday);
-    const todayOvertime = this.calcOvertimeMs(todayTimeLogs);
-
-    return Math.max(0, todayOvertime);
+    const byDay = new TimeLogCollection(this.timeLogs).groupedByDay();
+    return Object.keys(byDay).length;
   }
 
   /**
@@ -110,22 +93,8 @@ export default class TimeLogStatistics {
     return DAILY_TARGET_MS;
   }
 
-  private getTotalDuration() {
-    return this.timeLogs.map((timeLog) => timeLog.getDurationMs());
-  }
-
   private isDone(timeLog: TimeLog): boolean {
     return timeLog.isDone();
-  }
-
-  private calcOvertimeMs(timeLogs: TimeLog[]) {
-    const todayTimeLogs = timeLogs;
-    const todayTimeLogStatistics = new TimeLogStatistics(todayTimeLogs);
-    const durations = todayTimeLogStatistics.getTotalDuration();
-    const days = todayTimeLogStatistics.getDays();
-
-    const totalDuration = this.sum(durations);
-    return totalDuration - days * this.getTotalWorkTimeMs();
   }
 
   // expects the time logs newest first
@@ -159,10 +128,6 @@ export default class TimeLogStatistics {
 
   private sum(nums: number[]): number {
     return nums.reduce((sum, val) => sum + val, 0);
-  }
-
-  private isNotToday(timeLog: TimeLog): boolean {
-    return !this.isToday(timeLog);
   }
 
   private isToday(timeLog: TimeLog): boolean {
