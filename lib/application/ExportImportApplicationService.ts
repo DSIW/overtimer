@@ -4,11 +4,9 @@ import { format, isAfter } from "date-fns";
 import { todayWorkdayEnd } from "../domain/time-constants";
 
 export default class ExportImportApplicationService {
-  private readonly timeLogRepository: TimeLogRepository;
-
-  constructor() {
-    this.timeLogRepository = new TimeLogRepository();
-  }
+  constructor(
+    private readonly timeLogRepository: TimeLogRepository = new TimeLogRepository()
+  ) {}
 
   async importFile(file: File) {
     const timeLogs = await new TimeLogsFile().read(file);
