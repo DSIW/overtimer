@@ -36,6 +36,39 @@ module.exports = [
     },
   },
 
+  // Keep responsibilities small
+  {
+    files: ["lib/**/*.{ts,tsx}", "pages/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.{ts,tsx}"],
+    rules: {
+      "max-lines-per-function": ["error", 60],
+      "max-lines": ["error", 150],
+      complexity: ["error", 8],
+    },
+  },
+
+  // Violations that predate the limits; remove an entry once the file is fixed
+  {
+    files: ["lib/domain/TimeLogStatistics.ts"],
+    rules: { "max-lines": "off", complexity: "off" },
+  },
+  {
+    files: ["lib/domain/analysis/Duration.ts"],
+    rules: { complexity: "off" },
+  },
+  {
+    files: ["lib/interface/analysis/Analysis.tsx"],
+    rules: { "max-lines": "off", "max-lines-per-function": "off" },
+  },
+  {
+    files: [
+      "lib/interface/analysis/calendar/CalendarHeatmap.tsx",
+      "lib/interface/analysis/timeofday/TimeOfDayDiagram.tsx",
+      "lib/interface/timer/start-button/ButtonWithOptions.tsx",
+    ],
+    rules: { "max-lines-per-function": "off" },
+  },
+
   // JS files: prettier rules only
   {
     files: ["**/*.js", "**/*.jsx"],
