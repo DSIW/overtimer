@@ -24,7 +24,7 @@ export default class TimeLogCollection {
   }
 
   sorted() {
-    return this.timeLogs.sort((a, b) =>
+    return [...this.timeLogs].sort((a, b) =>
       DateFns.isBefore(a.startTime, b.startTime) ? -1 : 1
     );
   }
