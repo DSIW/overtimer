@@ -16,7 +16,7 @@ interface Props {
   width?: number;
 }
 
-export function formatMinutes(minutes: number): string {
+function formatMinutes(minutes: number): string {
   const rounded = Math.round(minutes);
   const hours = Math.floor(rounded / 60);
   const mins = rounded % 60;

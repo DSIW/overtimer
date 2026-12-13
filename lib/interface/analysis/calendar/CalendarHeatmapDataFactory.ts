@@ -30,7 +30,7 @@ export type CalendarYearDto = {
 
 const DAY_FORMAT = "yyyy-MM-dd";
 
-export const COLOR_CAP_MS = 3 * HOUR;
+const COLOR_CAP_MS = 3 * HOUR;
 
 /** Signed intensity in [-1, 1]; negative = undertime, positive = overtime. */
 export function intensityOf(overAndUndertimeMs: number): number {

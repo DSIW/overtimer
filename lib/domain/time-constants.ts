@@ -6,12 +6,12 @@ export const HOUR = 60 * MIN;
 export const MONDAY = 1;
 export const DAILY_TARGET_MS = 8 * HOUR;
 
-export type TimeRangeOption =
+type TimeRangeOption =
   | { id: string; label: string; kind: "weeks"; weeks: number }
   | { id: string; label: string; kind: "yearToDate" }
   | { id: string; label: string; kind: "quarter"; quarter: 1 | 2 | 3 | 4 };
 
-export const TIME_RANGE_OPTIONS: TimeRangeOption[] = [
+const TIME_RANGE_OPTIONS: TimeRangeOption[] = [
   { id: "w4", label: "last 4w", kind: "weeks", weeks: 4 },
   { id: "w8", label: "last 8w", kind: "weeks", weeks: 8 },
   { id: "w12", label: "last 12w", kind: "weeks", weeks: 12 },

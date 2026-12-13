@@ -9,7 +9,7 @@ import { exportImportApplicationService } from "../../../application/ExportImpor
 import ImportButton from "../ImportButton";
 import { ChangeEvent } from "react";
 import { useSnackbar } from "notistack";
-import * as Sentry from "@sentry/browser";
+import * as Sentry from "@sentry/nextjs";
 
 export default function ExportImportActionButton() {
   const popupState = usePopupState({

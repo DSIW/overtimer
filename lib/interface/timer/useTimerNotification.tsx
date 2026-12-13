@@ -4,7 +4,7 @@ import {
   requestNotificationPermission,
   showTimerNotificationIfGranted,
 } from "../../application/TimerNotification";
-import * as Sentry from "@sentry/browser";
+import * as Sentry from "@sentry/nextjs";
 
 export default function useTimerNotification(isRunning: boolean, body: string) {
   useEffect(() => {

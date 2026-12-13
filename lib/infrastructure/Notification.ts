@@ -37,6 +37,6 @@ export async function closeTimerNotification() {
   notifications.forEach((notification) => notification.close());
 }
 
-export async function getRegistration() {
+async function getRegistration() {
   return await navigator.serviceWorker.getRegistration();
 }

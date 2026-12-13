@@ -24,7 +24,7 @@ const WEEKDAY_LABELS: Record<number, string> = { 0: "Mon", 2: "Wed", 4: "Fri" };
 const UNDER_RGB: Rgb = [25, 118, 210];
 const OVER_RGB: Rgb = [230, 81, 0];
 
-export function colorOf(overAndUndertimeMs: number, neutral: Rgb): string {
+function colorOf(overAndUndertimeMs: number, neutral: Rgb): string {
   const intensity = intensityOf(overAndUndertimeMs);
   const target = intensity < 0 ? UNDER_RGB : OVER_RGB;
   const amount = Math.abs(intensity);
@@ -41,7 +41,7 @@ function formatHours(ms: number): string {
   return `${sign}${Math.floor(minutes / 60)}:${mm} h`;
 }
 
-export function describeDay(day: CalendarDayDto): string {
+function describeDay(day: CalendarDayDto): string {
   if (day.workedMs === undefined || day.overAndUndertimeMs === undefined) {
     return `${day.date}: no time logs`;
   }

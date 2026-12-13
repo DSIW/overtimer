@@ -16,7 +16,7 @@ function formatHour(hour: number): string {
   return `${String(hour).padStart(2, "0")}:00`;
 }
 
-export function cellLabel(cell: TimeOfDayCellDto): string {
+function cellLabel(cell: TimeOfDayCellDto): string {
   return `${cell.weekday}, ${formatHour(cell.hour)}: ${Math.round(
     cell.minutes
   )} min`;
