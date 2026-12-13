@@ -1,5 +1,5 @@
 import { endOfDay, isSameDay, isToday } from "date-fns";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import { exportImportApplicationService } from "./ExportImportApplicationService";
 

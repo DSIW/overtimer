@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import CalendarHeatmap from "./CalendarHeatmap";
-import CalendarHeatmapDataFactory from "./CalendarHeatmapDataFactory";
-import TimeLog from "../../../domain/TimeLog";
+import CalendarHeatmapDataFactory from "../../../domain/insights/CalendarHeatmapDataFactory";
+import TimeLog from "../../../domain/tracking/TimeLog";
 
 describe("<CalendarHeatmap />", () => {
   it("labels days with date, worked time and over/undertime", () => {

@@ -1,7 +1,7 @@
 import { Box, Chip } from "@mui/material";
 import SportsScoreIcon from "@mui/icons-material/SportsScore";
 import { format } from "date-fns";
-import { TIME_FORMAT } from "../../domain/date-formats";
+import { TIME_FORMAT } from "../../domain/shared/date-formats";
 
 interface Props {
   endTime: Date;

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { vi } from "vitest";
 import * as Sentry from "@sentry/nextjs";
-import InvalidTimeLogFileError from "../../../domain/InvalidTimeLogFileError";
+import InvalidTimeLogFileError from "../../../domain/backup/InvalidTimeLogFileError";
 import { exportImportApplicationService } from "../../../application/ExportImportApplicationService";
 import ExportImportActionButton from "./ExportImportActionButton";
 

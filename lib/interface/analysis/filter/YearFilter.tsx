@@ -1,6 +1,6 @@
 import { SelectChangeEvent } from "@mui/material/Select";
 import React, { Fragment, ReactElement, useState } from "react";
-import TimeLog from "../../../domain/TimeLog";
+import TimeLog from "../../../domain/tracking/TimeLog";
 import _ from "lodash";
 import YearSelect, { ALL_YEARS } from "./YearSelect";
 import { Box } from "@mui/material";

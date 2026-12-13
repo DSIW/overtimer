@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { vi } from "vitest";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import TimeLogSummary from "./TimeLogSummary";
 
 function doneTimeLog(start: string, end: string): TimeLog {

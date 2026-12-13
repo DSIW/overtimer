@@ -1,5 +1,5 @@
 import Dexie from "dexie";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 
 export default class IndexDb extends Dexie {
   timeLogs: Dexie.Table<TimeLog, number>;

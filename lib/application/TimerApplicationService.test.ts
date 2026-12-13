@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import TimerApplicationService from "./TimerApplicationService";
 
 const { save, update, remove, running, exportAfterWorkdayEnd } = vi.hoisted(

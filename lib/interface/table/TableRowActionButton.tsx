@@ -1,6 +1,6 @@
 import { IconButton, ListItemIcon, Menu, MenuItem } from "@mui/material";
 import { DeleteOutlined, EditOutlined, MoreVert } from "@mui/icons-material";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import FormDialog from "../form/FormDialog";
 import {
   bindMenu,

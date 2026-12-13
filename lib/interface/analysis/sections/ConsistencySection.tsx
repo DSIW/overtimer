@@ -1,6 +1,6 @@
 import React, { Fragment } from "react";
-import DomainDuration from "../../../domain/analysis/Duration";
-import StreakStatistics from "../../../domain/analysis/StreakStatistics";
+import DomainDuration from "../../../domain/shared/Duration";
+import StreakStatistics from "../../../domain/insights/StreakStatistics";
 import SectionHeading from "../SectionHeading";
 import StatisticsTile from "../StatisticsTile";
 import StatisticsTileRow from "../StatisticsTileRow";

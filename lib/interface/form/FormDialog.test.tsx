@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { setHours } from "date-fns";
 import { vi } from "vitest";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import FormDialog from "./FormDialog";
 import { timeLogApplicationService } from "../../application/TimeLogApplicationService";
 

@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 import { Payload, updateTime } from "./formDialogReducer";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import * as DateFns from "date-fns";
 
 function testDate(): Date {

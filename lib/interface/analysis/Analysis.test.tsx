@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { vi } from "vitest";
-import TimeLog from "../../domain/TimeLog";
-import { HOUR } from "../../domain/time-units";
+import TimeLog from "../../domain/tracking/TimeLog";
+import { HOUR } from "../../domain/shared/time-units";
 import Analysis from "./Analysis";
 
 const { ratioDiagram, weekdayDiagram, overtimeDiagram } = vi.hoisted(() => ({

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { vi } from "vitest";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import TableRowActionButton from "./TableRowActionButton";
 import { timeLogApplicationService } from "../../application/TimeLogApplicationService";
 
