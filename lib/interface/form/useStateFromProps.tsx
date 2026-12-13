@@ -1,7 +1,8 @@
 import TimeLog from "../../domain/TimeLog";
 import { State } from "./formDialogReducer";
-import { Dispatch, useEffect, useState } from "react";
+import { Dispatch, useState } from "react";
 
+/** Form state for a time log, reset when another time log is passed in. */
 export default function useStateFromProps(
   timeLog: TimeLog
 ): [State, Dispatch<State>] {
@@ -11,12 +12,14 @@ export default function useStateFromProps(
   };
 
   const [state, setState] = useState(initial);
+  const [source, setSource] = useState(timeLog);
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+  // adjust during render instead of in an effect, see
+  // https://react.dev/learn/you-might-not-need-an-effect
+  if (source !== timeLog) {
+    setSource(timeLog);
     setState(initial);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timeLog]);
+  }
 
   return [state, setState];
 }

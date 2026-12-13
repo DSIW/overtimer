@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 import TimeLog from "../../domain/TimeLog";
 import TimerContainer from "./TimerContainer";
@@ -188,5 +188,28 @@ describe("<TimerContainer />", () => {
 
       expect(lastNotification()[0]).toBe(false);
     });
+  });
+});
+
+describe("<TimerContainer /> ticking", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-10-28T12:00:00"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.clearAllMocks();
+  });
+
+  it("updates the remaining time while a time log is running", () => {
+    render(<TimerContainer timeLogs={[running("2026-10-28T10:00:00")]} />);
+    expect(lastNotification()).toEqual([true, "less than 6 h remaining"]);
+
+    act(() => {
+      vi.advanceTimersByTime(60 * 60 * 1000);
+    });
+
+    expect(lastNotification()).toEqual([true, "less than 5 h remaining"]);
   });
 });
