@@ -119,14 +119,12 @@ describe("<Analysis /> (AnalysisPage)", () => {
   });
 
   it("sums the signed over/undertime of past worked days into the history", () => {
-    // today is left out: whether its undertime belongs in the history is an
-    // open question in the spec
-    render(<Analysis timeLogs={timeLogs.slice(0, 3)} />);
+    render(<Analysis timeLogs={timeLogs} />);
 
     const history =
       lastData<{ overtime: number; cumulated: number }[]>(overtimeDiagram);
     const total = history.reduce((sum, entry) => sum + entry.overtime, 0);
-    // Mon +1h, Tue -2h; the running-only Sunday is not included
+    // Mon +1h, Tue -2h; today is unfinished and the Sunday only running
     expect(total).toEqual(-1 * HOUR);
     expect(history.at(-1)!.cumulated).toEqual(-1 * HOUR);
   });

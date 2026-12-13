@@ -1,5 +1,6 @@
 import TimeLog from "../tracking/TimeLog";
 import Workday from "../accounting/Workday";
+import { countedOvertimeMs } from "../accounting/overtime-balance";
 import _, { groupBy, sum } from "lodash";
 import * as DateFns from "date-fns";
 
@@ -12,7 +13,10 @@ export type OvertimeDiagramEntryDto = {
 };
 
 export default class OvertimeDiagramDataFactory {
-  constructor(private readonly timeLogs: TimeLog[]) {}
+  constructor(
+    private readonly timeLogs: TimeLog[],
+    private readonly now: Date
+  ) {}
 
   createData(): OvertimeDiagramEntryDto[] {
     const workdays = Workday.fromTimeLogs(this.timeLogs);
@@ -28,7 +32,7 @@ export default class OvertimeDiagramDataFactory {
     const entries: OvertimeDiagramEntryDto[] = [];
 
     Object.entries(groupedByWeek).forEach(([_week, workdays]) => {
-      const overtimes = workdays.map((it) => it.getOverAndUndertimeMs());
+      const overtimes = workdays.map((it) => countedOvertimeMs(it, this.now));
       const overtimeSum = sum(overtimes);
 
       const workday = workdays[0];

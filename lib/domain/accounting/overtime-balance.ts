@@ -13,11 +13,12 @@ export function overtimeBalanceMs(timeLogs: TimeLog[], now: Date): number {
     timeLogs.filter((timeLog) => timeLog.isDone())
   );
 
-  return sum(
-    workdays.map((workday) =>
-      DateFns.isSameDay(workday.getStartTime(), now)
-        ? workday.getOvertimeMs()
-        : workday.getOverAndUndertimeMs()
-    )
-  );
+  return sum(workdays.map((workday) => countedOvertimeMs(workday, now)));
+}
+
+/** What a workday adds to the balance. */
+export function countedOvertimeMs(workday: Workday, now: Date): number {
+  return DateFns.isSameDay(workday.getStartTime(), now)
+    ? workday.getOvertimeMs()
+    : workday.getOverAndUndertimeMs();
 }

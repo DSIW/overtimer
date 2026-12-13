@@ -33,7 +33,10 @@ function overtimeData(doneTimeLogs: TimeLog[]) {
     days: statistics.getDays(),
     weeklyAverageMs: forecast.getAverageWeeklyOvertimeMs(),
     projectedMs: forecast.getProjectedBalanceMs(),
-    history: new OvertimeDiagramDataFactory(doneTimeLogs).createData(),
+    history: new OvertimeDiagramDataFactory(
+      doneTimeLogs,
+      new Date()
+    ).createData(),
   };
 }
 
