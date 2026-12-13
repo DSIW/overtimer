@@ -111,5 +111,63 @@ describe("OvertimeDiagramDataFactory", () => {
         },
       ]);
     });
+
+    it("lists periods chronologically with a running total of signed over/undertime", () => {
+      // more than one year, so periods are calendar months
+      const august2022 = TimeLogTestFactory.testFulfilledTimeLog(
+        DAY,
+        "09:00:00",
+        10
+      );
+      const january2023 = TimeLogTestFactory.testFulfilledTimeLog(
+        DateFns.parseISO("2023-01-10"),
+        "09:00:00",
+        5
+      );
+      const march2023 = TimeLogTestFactory.testFulfilledTimeLog(
+        DateFns.parseISO("2023-03-15"),
+        "09:00:00",
+        9
+      );
+
+      const timeLogDiagram = new OvertimeDiagramDataFactory([
+        march2023,
+        august2022,
+        january2023,
+      ]);
+
+      expect(
+        timeLogDiagram.createData().map(({ name, overtime, cumulated }) => ({
+          name,
+          overtime,
+          cumulated,
+        }))
+      ).toEqual([
+        { name: "Aug 2022", overtime: 2 * HOUR, cumulated: 2 * HOUR },
+        { name: "Jan 2023", overtime: -3 * HOUR, cumulated: -1 * HOUR },
+        { name: "Mar 2023", overtime: 1 * HOUR, cumulated: 0 },
+      ]);
+    });
+
+    it("sums the over/undertime of all workdays in one period", () => {
+      const timeLogDiagram = new OvertimeDiagramDataFactory([
+        TimeLogTestFactory.testFulfilledTimeLog(DAY, "09:00:00", 10),
+        TimeLogTestFactory.testFulfilledTimeLog(
+          DateFns.addDays(DAY, 3),
+          "09:00:00",
+          7
+        ),
+        TimeLogTestFactory.testFulfilledTimeLog(
+          DateFns.parseISO("2023-01-10"),
+          "09:00:00",
+          8
+        ),
+      ]);
+
+      expect(timeLogDiagram.createData()[0]).toMatchObject({
+        name: "Aug 2022",
+        overtime: 1 * HOUR,
+      });
+    });
   });
 });

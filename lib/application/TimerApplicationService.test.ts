@@ -65,6 +65,20 @@ describe("TimerApplicationService#stop()", () => {
     expect(exportAfterWorkdayEnd).not.toHaveBeenCalled();
   });
 
+  it("hands the stop moment to the automatic backup after storing the stop", async () => {
+    const running = new TimeLog({
+      id: 1,
+      startTime: new Date("2026-10-28T08:00:00"),
+    });
+
+    await new TimerApplicationService().stop(running);
+
+    expect(exportAfterWorkdayEnd).toHaveBeenCalledWith(new Date());
+    expect(update.mock.invocationCallOrder[0]).toBeLessThan(
+      exportAfterWorkdayEnd.mock.invocationCallOrder[0]
+    );
+  });
+
   it("ends a time log forgotten over midnight at the end of its day", async () => {
     const running = new TimeLog({
       id: 1,
