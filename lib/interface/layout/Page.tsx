@@ -29,7 +29,10 @@ export default function Page({ children }: Children) {
           href="/favicon-16x16.png"
         />
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/apple-icon.png"></link>
+        <link
+          rel="apple-touch-icon"
+          href="/icons/ic_launcher/web_hi_res_512.png"
+        ></link>
         <meta name="theme-color" content="#317EFB" />
         <link
           rel="stylesheet"
