@@ -169,3 +169,17 @@ describe("TimeLogsFile#write", () => {
     ]);
   });
 });
+
+describe("TimeLogsFile#read rejected files", () => {
+  it.each([
+    ["no JSON", "not json", "The file is not valid JSON."],
+    ["no list", "{}", "The file does not contain a list of time logs."],
+    ["an empty entry", "[null]", "Entry 1 is invalid."],
+  ])("says why a file with %s is rejected", async (_, content, message) => {
+    const read = new TimeLogsFile().read(new File([content], "backup.json"));
+
+    await expect(read).rejects.toThrow(
+      expect.objectContaining({ name: "InvalidTimeLogFileError", message })
+    );
+  });
+});
