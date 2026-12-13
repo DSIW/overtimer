@@ -7,7 +7,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { WorkingHoursDiagramEntryDto } from "./WorkingHoursDiagramDataFactory";
+import { WorkingHoursDiagramEntryDto } from "../../../domain/insights/WorkingHoursDiagramDataFactory";
 import OvertimerTooltip from "../OvertimerTooltip";
 import { hourTicks } from "./hourTicks";
 

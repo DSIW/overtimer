@@ -1,6 +1,6 @@
 import React, { ReactElement } from "react";
 import { Cell, Legend, Pie, PieChart, Tooltip } from "recharts";
-import { OvertimeRatioDiagramEntryDto } from "./OvertimeRatioDiagramDataFactory";
+import { OvertimeRatioDiagramEntryDto } from "../../../domain/insights/OvertimeRatioDiagramDataFactory";
 
 interface Props {
   data: OvertimeRatioDiagramEntryDto[];

@@ -49,7 +49,7 @@ module.exports = [
 
   // Violations that predate the limits; remove an entry once the file is fixed
   {
-    files: ["lib/domain/analysis/Duration.ts"],
+    files: ["lib/domain/shared/Duration.ts"],
     rules: { complexity: "off" },
   },
   {

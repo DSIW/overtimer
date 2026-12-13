@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DEFAULT_TIME_RANGE_OPTION_ID } from "../../domain/time-ranges";
+import { DEFAULT_TIME_RANGE_OPTION_ID } from "../../domain/tracking/time-ranges";
 
 const STORAGE_KEY = "timeRangeOption";
 const LEGACY_WEEK_LIMIT_STORAGE_KEY = "weekLimit";

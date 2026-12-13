@@ -1,7 +1,7 @@
 import { saveAs } from "file-saver";
 import { formatISO, parseISO } from "date-fns";
-import TimeLog from "../domain/TimeLog";
-import InvalidTimeLogFileError from "../domain/InvalidTimeLogFileError";
+import TimeLog from "../domain/tracking/TimeLog";
+import InvalidTimeLogFileError from "../domain/backup/InvalidTimeLogFileError";
 
 interface TimeLogRecord {
   startTime: string;

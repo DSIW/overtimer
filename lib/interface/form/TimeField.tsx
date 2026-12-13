@@ -2,7 +2,7 @@ import { TextField } from "@mui/material";
 import { format } from "date-fns";
 import ChangeEvent, { TimeLogEventTargetName } from "./ChangeEvent";
 import * as React from "react";
-import { TIME_FORMAT } from "../../domain/date-formats";
+import { TIME_FORMAT } from "../../domain/shared/date-formats";
 
 interface Props {
   name: TimeLogEventTargetName;

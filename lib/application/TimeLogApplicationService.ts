@@ -1,11 +1,11 @@
 import { isToday } from "date-fns";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import {
   endOfTimeRange,
   startOfTimeRange,
   DEFAULT_TIME_RANGE_OPTION_ID,
-} from "../domain/time-ranges";
+} from "../domain/tracking/time-ranges";
 
 export default class TimeLogApplicationService {
   constructor(

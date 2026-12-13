@@ -3,12 +3,12 @@ import {
   buildStyles,
 } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import Time from "./Time";
 import PauseIndicator from "./PauseIndicator";
 import ForecastIndicator from "./ForecastIndicator";
 import StartStopButton from "./StartStopButton";
-import { timerState } from "../../domain/timer-state";
+import { timerState } from "../../domain/accounting/timer-state";
 import { useTheme } from "@mui/material";
 
 interface Props {

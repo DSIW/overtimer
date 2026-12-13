@@ -1,4 +1,4 @@
-import { visibleTimeRangeOptions } from "../../domain/time-ranges";
+import { visibleTimeRangeOptions } from "../../domain/tracking/time-ranges";
 import SpannedTableRow from "./SpannedTableRow";
 
 const TIME_RANGE_LABELS: Record<string, string> = {

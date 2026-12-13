@@ -1,4 +1,4 @@
-import parseMs from "../../domain/parse-ms";
+import parseMs from "../../domain/shared/parse-ms";
 
 interface Props {
   milliseconds: number;

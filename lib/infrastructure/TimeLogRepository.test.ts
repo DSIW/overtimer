@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import TimeLogRepository from "./TimeLogRepository";
 import { isPersisted, requestPersistence } from "./PersistencePermission";
 

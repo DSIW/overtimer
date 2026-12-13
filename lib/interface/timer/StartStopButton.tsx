@@ -3,7 +3,7 @@ import FormDialog from "../form/FormDialog";
 import React from "react";
 import { usePopupState } from "material-ui-popup-state/hooks";
 import StopButton from "./StopButton";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 
 interface Props {
   currentTimeLog: TimeLog | undefined;

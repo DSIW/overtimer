@@ -1,6 +1,6 @@
 import { Box, Chip } from "@mui/material";
 import FreeBreakfastIcon from "@mui/icons-material/FreeBreakfast";
-import DomainDuration from "../../domain/analysis/Duration";
+import DomainDuration from "../../domain/shared/Duration";
 
 interface Props {
   milliseconds: number;

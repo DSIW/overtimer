@@ -1,4 +1,4 @@
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import { State } from "./formDialogReducer";
 import { Dispatch, useState } from "react";
 

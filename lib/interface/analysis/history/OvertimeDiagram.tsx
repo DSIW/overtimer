@@ -8,8 +8,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { OvertimeDiagramEntryDto } from "./OvertimeDiagramDataFactory";
-import Duration from "../../../domain/analysis/Duration";
+import { OvertimeDiagramEntryDto } from "../../../domain/insights/OvertimeDiagramDataFactory";
+import Duration from "../../../domain/shared/Duration";
 import OvertimerTooltip from "../OvertimerTooltip";
 
 interface Props {

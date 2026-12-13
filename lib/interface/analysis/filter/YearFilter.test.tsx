@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
-import TimeLog from "../../../domain/TimeLog";
+import TimeLog from "../../../domain/tracking/TimeLog";
 import YearFilter from "./YearFilter";
 
 function doneTimeLog(day: string): TimeLog {

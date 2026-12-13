@@ -1,12 +1,12 @@
 import "react-circular-progressbar/dist/styles.css";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import React, { useEffect, useState } from "react";
 import Timer from "./Timer";
 import { timerApplicationService } from "../../application/TimerApplicationService";
 import useWindowFocus from "use-window-focus";
-import { timerState } from "../../domain/timer-state";
+import { timerState } from "../../domain/accounting/timer-state";
 import useTimerNotification from "./useTimerNotification";
-import Duration from "../../domain/analysis/Duration";
+import Duration from "../../domain/shared/Duration";
 
 interface Props {
   timeLogs: TimeLog[];

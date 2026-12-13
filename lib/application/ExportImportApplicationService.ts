@@ -1,7 +1,7 @@
 import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import TimeLogsFile from "../infrastructure/TimeLogsFile";
 import { format, isAfter } from "date-fns";
-import { todayWorkdayEnd } from "../domain/accounting-settings";
+import { todayWorkdayEnd } from "../domain/accounting/accounting-settings";
 
 export default class ExportImportApplicationService {
   constructor(
