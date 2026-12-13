@@ -18,7 +18,7 @@ export default class TimerApplicationService {
       return false;
     }
 
-    const timeLog = TimeLog.startedNow();
+    const timeLog = TimeLog.startedNow(new Date());
     await this.timeLogRepository.save(timeLog);
     return true;
   }

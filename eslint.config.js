@@ -78,4 +78,29 @@ module.exports = [
       "no-console": "error",
     },
   },
+
+  // the domain is given the current time, so its results are deterministic
+  {
+    files: ["lib/domain/**/*.ts"],
+    ignores: ["**/*.test.ts"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "NewExpression[callee.name='Date'][arguments.length=0]",
+          message: "Take the current time as an argument.",
+        },
+        {
+          selector:
+            "CallExpression[callee.object.name='Date'][callee.property.name='now']",
+          message: "Take the current time as an argument.",
+        },
+        {
+          selector:
+            "CallExpression[callee.property.name=/^is(Today|Yesterday|Tomorrow|This[A-Z].*|Past|Future)$/]",
+          message: "This reads the clock; compare with a given time instead.",
+        },
+      ],
+    },
+  },
 ];

@@ -41,7 +41,7 @@ export function updateTime(state: State, payload: Payload) {
     [name]: updatedTime,
   });
 
-  const error = !updatedTimeLog.isValid();
+  const error = !updatedTimeLog.isValid(new Date());
 
   if (error) {
     return { ...state, error };

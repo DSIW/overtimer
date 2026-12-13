@@ -11,7 +11,7 @@ const FORECAST_HORIZON_WEEKS = 4;
 export default class OvertimeForecast {
   constructor(
     private readonly doneTimeLogs: TimeLog[],
-    private readonly nowDate: Date = new Date()
+    private readonly nowDate: Date
   ) {}
 
   getBalanceMs(): number {

@@ -10,7 +10,7 @@ interface Props {
   timeLogs: TimeLog[];
 }
 
-const formattedWorkdayEnd = format(todayWorkdayEnd(), TIME_FORMAT);
+const formattedWorkdayEnd = format(todayWorkdayEnd(new Date()), TIME_FORMAT);
 const WARNING_MESSAGE = `Time logs are automatically exported after ${formattedWorkdayEnd}.`;
 
 export default function BackupInfoTableRow({ timeLogs }: Props) {

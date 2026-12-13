@@ -34,7 +34,7 @@ export default function FormDialog(props: Props) {
   }
 
   async function handleSubmit() {
-    if (!error && timeLog.isValid()) {
+    if (!error && timeLog.isValid(new Date())) {
       await timeLogApplicationService.update(timeLog);
       close();
     }

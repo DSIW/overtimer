@@ -10,10 +10,12 @@ import { todayWorkdayEnd } from "./accounting-settings";
 describe("time-ranges", () => {
   describe("#todayWorkdayEnd", () => {
     it("is today at 17:00:00", () => {
-      expect(todayWorkdayEnd().getDate()).toEqual(new Date().getDate());
-      expect(todayWorkdayEnd().getHours()).toEqual(17);
-      expect(todayWorkdayEnd().getMinutes()).toEqual(0);
-      expect(todayWorkdayEnd().getSeconds()).toEqual(0);
+      expect(todayWorkdayEnd(new Date()).getDate()).toEqual(
+        new Date().getDate()
+      );
+      expect(todayWorkdayEnd(new Date()).getHours()).toEqual(17);
+      expect(todayWorkdayEnd(new Date()).getMinutes()).toEqual(0);
+      expect(todayWorkdayEnd(new Date()).getSeconds()).toEqual(0);
     });
   });
 
@@ -224,11 +226,11 @@ describe("time ranges in a long-lived session", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2031-08-20T12:00:00"));
 
-    expect(startOfTimeRange("ytd")).toEqual(new Date(2031, 0, 1));
-    expect(startOfTimeRange("w4")).toEqual(new Date(2031, 6, 21));
-    expect(endOfTimeRange("q1")?.getFullYear()).toBe(2031);
-    expect(visibleTimeRangeOptions().map((option) => option.id)).not.toContain(
-      "q4"
-    );
+    expect(startOfTimeRange("ytd", new Date())).toEqual(new Date(2031, 0, 1));
+    expect(startOfTimeRange("w4", new Date())).toEqual(new Date(2031, 6, 21));
+    expect(endOfTimeRange("q1", new Date())?.getFullYear()).toBe(2031);
+    expect(
+      visibleTimeRangeOptions(new Date()).map((option) => option.id)
+    ).not.toContain("q4");
   });
 });

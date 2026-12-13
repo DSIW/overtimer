@@ -47,7 +47,10 @@ export default function TableRowActionButton({ timeLog }: Props) {
           </ListItemIcon>
           Edit
         </MenuItem>
-        <MenuItem onClick={handleDelete} disabled={!timeLog.isDeletable()}>
+        <MenuItem
+          onClick={handleDelete}
+          disabled={!timeLog.isDeletable(new Date())}
+        >
           <ListItemIcon>
             <DeleteOutlined fontSize="small" />
           </ListItemIcon>

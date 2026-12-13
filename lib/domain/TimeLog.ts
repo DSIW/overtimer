@@ -17,8 +17,8 @@ export default class TimeLog {
     this.endTime = fields.endTime && this.reducePrecision(fields.endTime);
   }
 
-  static startedNow() {
-    return new TimeLog({ startTime: new Date() });
+  static startedNow(now: Date) {
+    return new TimeLog({ startTime: now });
   }
 
   clone() {
@@ -29,8 +29,9 @@ export default class TimeLog {
     });
   }
 
-  isValid() {
-    const end = this.endTime || new Date();
+  /** A running time log is checked as if it ended now. */
+  isValid(now: Date) {
+    const end = this.endTime || now;
     const sameDay = DateFns.isSameDay(this.startTime, end);
     return sameDay && this.startTime < end;
   }
@@ -47,8 +48,8 @@ export default class TimeLog {
     return !this.isRunning();
   }
 
-  isDeletable() {
-    return !(this.isRunning() && DateFns.isToday(this.startTime));
+  isDeletable(now: Date) {
+    return !(this.isRunning() && DateFns.isSameDay(this.startTime, now));
   }
 
   getElapsedMs(nowDate: Date): number {

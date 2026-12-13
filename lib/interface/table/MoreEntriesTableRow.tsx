@@ -40,7 +40,7 @@ export default function MoreEntriesTableRow({
           cursor: "pointer",
         }}
       >
-        {visibleTimeRangeOptions().map((option) => (
+        {visibleTimeRangeOptions(new Date()).map((option) => (
           <option key={option.id} value={option.id}>
             {TIME_RANGE_LABELS[option.id]}
           </option>

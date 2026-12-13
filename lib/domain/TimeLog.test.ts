@@ -4,7 +4,7 @@ import * as DateFns from "date-fns";
 import { HOUR } from "./time-units";
 import { todayWorkdayEnd } from "./accounting-settings";
 
-const TODAY = todayWorkdayEnd();
+const TODAY = todayWorkdayEnd(new Date());
 const YESTERDAY = DateFns.subDays(TODAY, 1);
 
 describe("TimeLog", () => {
@@ -23,7 +23,7 @@ describe("TimeLog", () => {
     it("returns false if dates are at the same time", () => {
       const timeLog = new TimeLog({ startTime: TODAY, endTime: TODAY });
 
-      expect(timeLog.isValid()).toBe(false);
+      expect(timeLog.isValid(new Date())).toBe(false);
     });
 
     it("returns true if start time is older", () => {
@@ -32,7 +32,7 @@ describe("TimeLog", () => {
         endTime: DateFns.addSeconds(TODAY, 1),
       });
 
-      expect(timeLog.isValid()).toBe(true);
+      expect(timeLog.isValid(new Date())).toBe(true);
     });
 
     it("returns false if start time and end time have different date", () => {
@@ -41,7 +41,7 @@ describe("TimeLog", () => {
         endTime: DateFns.addDays(TODAY, 1),
       });
 
-      expect(timeLog.isValid()).toBe(false);
+      expect(timeLog.isValid(new Date())).toBe(false);
     });
   });
 
@@ -72,17 +72,17 @@ describe("TimeLog", () => {
   describe("isDeletable()", () => {
     it("returns true if done", () => {
       const timeLog = new TimeLog({ startTime: TODAY, endTime: TODAY });
-      expect(timeLog.isDeletable()).toBe(true);
+      expect(timeLog.isDeletable(new Date())).toBe(true);
     });
 
     it("returns true if running from yesterday", () => {
       const timeLog = new TimeLog({ startTime: YESTERDAY });
-      expect(timeLog.isDeletable()).toBe(true);
+      expect(timeLog.isDeletable(new Date())).toBe(true);
     });
 
     it("returns false if running from today", () => {
       const timeLog = new TimeLog({ startTime: TODAY });
-      expect(timeLog.isDeletable()).toBe(false);
+      expect(timeLog.isDeletable(new Date())).toBe(false);
     });
   });
 
@@ -147,25 +147,25 @@ describe("TimeLog#isValid() for a running time log", () => {
   it("is valid if it started earlier today", () => {
     const timeLog = new TimeLog({ startTime: new Date("2026-10-28T08:00:00") });
 
-    expect(timeLog.isValid()).toBe(true);
+    expect(timeLog.isValid(new Date())).toBe(true);
   });
 
   it("is invalid if it starts in the future", () => {
     const timeLog = new TimeLog({ startTime: new Date("2026-10-28T11:00:00") });
 
-    expect(timeLog.isValid()).toBe(false);
+    expect(timeLog.isValid(new Date())).toBe(false);
   });
 
   it("is invalid if it starts now", () => {
     const timeLog = new TimeLog({ startTime: new Date("2026-10-28T10:00:00") });
 
-    expect(timeLog.isValid()).toBe(false);
+    expect(timeLog.isValid(new Date())).toBe(false);
   });
 
   it("is invalid if it started on a previous day", () => {
     const timeLog = new TimeLog({ startTime: new Date("2026-10-27T08:00:00") });
 
-    expect(timeLog.isValid()).toBe(false);
+    expect(timeLog.isValid(new Date())).toBe(false);
   });
 });
 
@@ -182,12 +182,12 @@ describe("TimeLog#isDeletable() relative to now", () => {
   it("allows deleting a log still running from before midnight", () => {
     const timeLog = new TimeLog({ startTime: new Date("2026-10-27T23:00:00") });
 
-    expect(timeLog.isDeletable()).toBe(true);
+    expect(timeLog.isDeletable(new Date())).toBe(true);
   });
 
   it("forbids deleting a log running since today", () => {
     const timeLog = new TimeLog({ startTime: new Date("2026-10-28T00:10:00") });
 
-    expect(timeLog.isDeletable()).toBe(false);
+    expect(timeLog.isDeletable(new Date())).toBe(false);
   });
 });

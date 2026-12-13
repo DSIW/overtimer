@@ -7,7 +7,7 @@ import TimeLogCollection from "./TimeLogCollection";
 export default class TimeLogStatistics {
   constructor(
     private readonly timeLogs: TimeLog[],
-    private readonly nowDate: Date = new Date()
+    private readonly nowDate: Date
   ) {}
 
   getTotalOvertimeMs() {

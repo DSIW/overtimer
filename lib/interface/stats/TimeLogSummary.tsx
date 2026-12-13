@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function TimeLogSummary({ timeLogs }: Props) {
-  const timeLogStatistics = new TimeLogStatistics(timeLogs);
+  const timeLogStatistics = new TimeLogStatistics(timeLogs, new Date());
   const weeklyOvertimeMs = timeLogStatistics.getWeeklyOvertimeMs();
   const totalOvertimeMs = timeLogStatistics.getTotalOvertimeMs();
 

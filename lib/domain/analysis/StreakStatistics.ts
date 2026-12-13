@@ -8,7 +8,7 @@ export default class StreakStatistics {
 
   constructor(
     private readonly workdays: Workday[],
-    private readonly now: Date = new Date()
+    private readonly now: Date
   ) {
     this.streaks = this.calculateStreaks();
   }

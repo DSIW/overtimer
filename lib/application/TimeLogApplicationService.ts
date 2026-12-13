@@ -19,8 +19,8 @@ export default class TimeLogApplicationService {
   async getAllRecentTimeLogs(
     timeRangeOptionId: string = DEFAULT_TIME_RANGE_OPTION_ID
   ) {
-    const recentLimitDate = startOfTimeRange(timeRangeOptionId);
-    const endDate = endOfTimeRange(timeRangeOptionId);
+    const recentLimitDate = startOfTimeRange(timeRangeOptionId, new Date());
+    const endDate = endOfTimeRange(timeRangeOptionId, new Date());
     return await this.timeLogRepository.allBefore(recentLimitDate, endDate);
   }
 

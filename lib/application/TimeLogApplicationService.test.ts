@@ -24,8 +24,8 @@ describe("TimeLogApplicationService#getAllRecentTimeLogs()", () => {
     await new TimeLogApplicationService().getAllRecentTimeLogs("q1");
 
     expect(allBefore).toHaveBeenCalledWith(
-      startOfTimeRange("q1"),
-      endOfTimeRange("q1")
+      startOfTimeRange("q1", new Date()),
+      endOfTimeRange("q1", new Date())
     );
     expect(allBefore.mock.calls[0][1]).toBeInstanceOf(Date);
   });
@@ -33,13 +33,19 @@ describe("TimeLogApplicationService#getAllRecentTimeLogs()", () => {
   it("queries a week range from its start without an end", async () => {
     await new TimeLogApplicationService().getAllRecentTimeLogs("w12");
 
-    expect(allBefore).toHaveBeenCalledWith(startOfTimeRange("w12"), undefined);
+    expect(allBefore).toHaveBeenCalledWith(
+      startOfTimeRange("w12", new Date()),
+      undefined
+    );
   });
 
   it("uses last 8 weeks when no time range is given", async () => {
     await new TimeLogApplicationService().getAllRecentTimeLogs();
 
-    expect(allBefore).toHaveBeenCalledWith(startOfTimeRange("w8"), undefined);
+    expect(allBefore).toHaveBeenCalledWith(
+      startOfTimeRange("w8", new Date()),
+      undefined
+    );
   });
 });
 
