@@ -27,7 +27,7 @@ export default function Timer({ timeLogs, currentTimeLog, onClick }: Props) {
   const red = theme.palette.secondary.main;
 
   const { isRunning, value, percentage, isOverdue, pauseMs, endForecast } =
-    timerState(timeLogs);
+    timerState(timeLogs, new Date());
 
   // The pause (stopped) and the forecast (running) are never shown together.
   const hasIndicator = pauseMs !== undefined || endForecast !== undefined;

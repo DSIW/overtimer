@@ -22,7 +22,7 @@ export default class ExportImportApplicationService {
   }
 
   async exportAllTimeLogsAfterWorkdayEnd(date: Date) {
-    const afterWorkday = isAfter(date, todayWorkdayEnd());
+    const afterWorkday = isAfter(date, todayWorkdayEnd(new Date()));
     if (afterWorkday) {
       await this.exportAllTimeLogs();
     }

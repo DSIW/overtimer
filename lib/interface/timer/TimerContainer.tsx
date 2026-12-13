@@ -18,7 +18,10 @@ export default function TimerContainer({ timeLogs }: Props) {
   // Update on focus for reset after midnight
   useWindowFocus();
 
-  const { isRunning, value, isOverdue, pauseMs } = timerState(timeLogs);
+  const { isRunning, value, isOverdue, pauseMs } = timerState(
+    timeLogs,
+    new Date()
+  );
 
   // Re-render every second while the shown time changes: running or pausing
   const [, setTick] = useState(0);

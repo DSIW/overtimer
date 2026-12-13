@@ -12,7 +12,7 @@ const PAUSE_WINDOW_END = "17:00:00";
  * overdue), the pause since the last stop and the forecast end. Expects the
  * time logs newest first.
  */
-export function timerState(timeLogs: TimeLog[], now: Date = new Date()) {
+export function timerState(timeLogs: TimeLog[], now: Date) {
   const isToday = (timeLog: TimeLog) =>
     DateFns.isSameDay(timeLog.startTime, now);
   const todayLogs = timeLogs.filter(isToday);

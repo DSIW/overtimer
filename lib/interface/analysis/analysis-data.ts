@@ -19,14 +19,14 @@ export function analysisData(timeLogs: TimeLog[]) {
   return {
     overtime: overtimeData(doneTimeLogs),
     breaks: new BreakStatistics(workdays),
-    consistency: new StreakStatistics(workdays),
+    consistency: new StreakStatistics(workdays, new Date()),
     patterns: patternsData(doneTimeLogs),
   };
 }
 
 function overtimeData(doneTimeLogs: TimeLog[]) {
-  const statistics = new TimeLogStatistics(doneTimeLogs);
-  const forecast = new OvertimeForecast(doneTimeLogs);
+  const statistics = new TimeLogStatistics(doneTimeLogs, new Date());
+  const forecast = new OvertimeForecast(doneTimeLogs, new Date());
 
   return {
     totalMs: statistics.getTotalOvertimeMs(),
