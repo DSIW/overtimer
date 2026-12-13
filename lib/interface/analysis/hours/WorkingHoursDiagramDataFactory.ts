@@ -2,7 +2,7 @@ import { groupBy } from "lodash";
 import TimeLog from "../../../domain/TimeLog";
 import Workday, { Weekday } from "../../../domain/Workday";
 import median from "../../../domain/analysis/median";
-import { minutesOfDay } from "../../../domain/time-constants";
+import { minutesOfDay } from "../../../domain/date-helpers";
 
 export type WorkingHoursDiagramEntryDto = {
   weekday: Weekday;

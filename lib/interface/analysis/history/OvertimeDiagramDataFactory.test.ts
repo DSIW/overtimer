@@ -1,6 +1,6 @@
 import * as DateFns from "date-fns";
 import TimeLogTestFactory from "../../../domain/TimeLogTestFactory";
-import { HOUR } from "../../../domain/time-constants";
+import { HOUR } from "../../../domain/time-units";
 import OvertimeDiagramDataFactory from "./OvertimeDiagramDataFactory";
 
 const DAY = DateFns.parseISO("2022-08-01");

@@ -1,6 +1,6 @@
 import Duration from "./Duration";
 import { render, screen } from "@testing-library/react";
-import { HOUR, MIN, SEC } from "../domain/time-constants";
+import { HOUR, MIN, SEC } from "../domain/time-units";
 
 describe("<Duration />", () => {
   it("renders zero seconds", async () => {

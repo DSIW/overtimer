@@ -1,7 +1,7 @@
 import * as DateFns from "date-fns";
 import Workday from "../Workday";
 import median from "./median";
-import { minutesOfDay } from "../time-constants";
+import { minutesOfDay } from "../date-helpers";
 
 export default class StreakStatistics {
   private readonly streaks: { current: number; longest: number };

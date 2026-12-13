@@ -3,11 +3,11 @@ import {
   startOfLastWeeks,
   startOfTimeRange,
   endOfTimeRange,
-  todayWorkdayEnd,
   visibleTimeRangeOptions,
-} from "./time-constants";
+} from "./time-ranges";
+import { todayWorkdayEnd } from "./accounting-settings";
 
-describe("time-constants", () => {
+describe("time-ranges", () => {
   describe("#todayWorkdayEnd", () => {
     it("is today at 17:00:00", () => {
       expect(todayWorkdayEnd().getDate()).toEqual(new Date().getDate());

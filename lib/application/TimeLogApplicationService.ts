@@ -5,7 +5,7 @@ import {
   endOfTimeRange,
   startOfTimeRange,
   DEFAULT_TIME_RANGE_OPTION_ID,
-} from "../domain/time-constants";
+} from "../domain/time-ranges";
 
 export default class TimeLogApplicationService {
   constructor(

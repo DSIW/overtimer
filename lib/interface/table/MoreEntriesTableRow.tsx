@@ -1,5 +1,18 @@
-import { visibleTimeRangeOptions } from "../../domain/time-constants";
+import { visibleTimeRangeOptions } from "../../domain/time-ranges";
 import SpannedTableRow from "./SpannedTableRow";
+
+const TIME_RANGE_LABELS: Record<string, string> = {
+  w4: "last 4w",
+  w8: "last 8w",
+  w12: "last 12w",
+  w26: "last 26w",
+  w52: "last 52w",
+  ytd: "this year",
+  q1: "Q1",
+  q2: "Q2",
+  q3: "Q3",
+  q4: "Q4",
+};
 
 interface Props {
   count: number;
@@ -29,7 +42,7 @@ export default function MoreEntriesTableRow({
       >
         {visibleTimeRangeOptions().map((option) => (
           <option key={option.id} value={option.id}>
-            {option.label}
+            {TIME_RANGE_LABELS[option.id]}
           </option>
         ))}
       </select>

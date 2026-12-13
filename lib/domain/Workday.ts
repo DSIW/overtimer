@@ -2,7 +2,7 @@ import TimeLog from "./TimeLog";
 import * as DateFns from "date-fns";
 import TimeLogCollection from "./TimeLogCollection";
 import { sum } from "lodash";
-import { DAILY_TARGET_MS } from "./time-constants";
+import { DAILY_TARGET_MS } from "./accounting-settings";
 
 export type Weekday =
   | "Monday"

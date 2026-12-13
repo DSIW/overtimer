@@ -2,7 +2,7 @@ import * as DateFns from "date-fns";
 import { uniq } from "lodash";
 import TimeLog from "../../../domain/TimeLog";
 import Workday from "../../../domain/Workday";
-import { HOUR } from "../../../domain/time-constants";
+import { HOUR } from "../../../domain/time-units";
 import { DAY_KEY_FORMAT } from "../../../domain/date-formats";
 
 export type CalendarDayDto = {
