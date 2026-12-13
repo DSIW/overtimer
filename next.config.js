@@ -5,6 +5,8 @@ const nextConfig = {};
 
 const configWithPwa = withPWA({
   dest: "public",
+  // Next.js does not serve this file; precaching it would fail the installation
+  buildExcludes: [/dynamic-css-manifest\.json$/],
 })(nextConfig);
 
 const SentryWebpackPluginOptions = {
