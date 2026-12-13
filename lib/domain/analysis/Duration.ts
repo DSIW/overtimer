@@ -1,4 +1,4 @@
-import parseMs from "../../interface/parse-ms";
+import parseMs from "../parse-ms";
 import { round } from "lodash";
 
 export default class Duration {

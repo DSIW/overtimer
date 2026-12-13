@@ -9,7 +9,7 @@ import { useSnackbar } from "notistack";
 import {
   isPersisted,
   requestPersistence,
-} from "../infrastructure/PersistencePermission";
+} from "../application/StoragePersistence";
 
 interface Props {
   timeLogs: TimeLog[];
