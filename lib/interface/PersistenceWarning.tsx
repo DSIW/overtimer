@@ -4,7 +4,7 @@ import Alert from "@mui/material/Alert";
 import React from "react";
 import { useEffect } from "react";
 import { useState } from "react";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import { useSnackbar } from "notistack";
 import {
   isPersisted,

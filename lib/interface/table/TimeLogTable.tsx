@@ -7,7 +7,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import EmptyTableRow from "./EmptyTableRow";
 import ExportImportActionButton from "./backup/ExportImportActionButton";
 import TimeLogTableRow from "./TimeLogTableRow";

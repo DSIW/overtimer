@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { setHours } from "date-fns";
+import { set } from "date-fns";
 import { vi } from "vitest";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import FormDialog from "./FormDialog";
 import { timeLogApplicationService } from "../../application/TimeLogApplicationService";
 
@@ -10,12 +10,9 @@ vi.mock("../../application/TimeLogApplicationService", () => ({
 }));
 
 function doneTimeLog(): TimeLog {
-  const startTime = setHours(new Date(), 8).setMinutes(0, 0, 0);
-  const endTime = setHours(new Date(), 12).setMinutes(0, 0, 0);
-  return new TimeLog({
-    startTime: new Date(startTime),
-    endTime: new Date(endTime),
-  });
+  const at = (hours: number) =>
+    set(new Date(), { hours, minutes: 0, seconds: 0, milliseconds: 0 });
+  return new TimeLog({ startTime: at(8), endTime: at(12) });
 }
 
 describe("<FormDialog />", () => {

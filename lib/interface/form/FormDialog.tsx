@@ -5,7 +5,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@mui/material";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import { TimeField } from "./TimeField";
 import ChangeEvent, { TimeLogEventTarget } from "./ChangeEvent";
 import { updateTime } from "./formDialogReducer";
@@ -34,7 +34,7 @@ export default function FormDialog(props: Props) {
   }
 
   async function handleSubmit() {
-    if (!error && timeLog.isValid()) {
+    if (!error && timeLog.isValid(new Date())) {
       await timeLogApplicationService.update(timeLog);
       close();
     }

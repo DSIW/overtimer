@@ -3,12 +3,12 @@ import {
   buildStyles,
 } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import Time from "./Time";
 import PauseIndicator from "./PauseIndicator";
 import ForecastIndicator from "./ForecastIndicator";
 import StartStopButton from "./StartStopButton";
-import { timerState } from "../../domain/timer-state";
+import { timerState } from "../../domain/accounting/timer-state";
 import { useTheme } from "@mui/material";
 
 interface Props {
@@ -27,7 +27,7 @@ export default function Timer({ timeLogs, currentTimeLog, onClick }: Props) {
   const red = theme.palette.secondary.main;
 
   const { isRunning, value, percentage, isOverdue, pauseMs, endForecast } =
-    timerState(timeLogs);
+    timerState(timeLogs, new Date());
 
   // The pause (stopped) and the forecast (running) are never shown together.
   const hasIndicator = pauseMs !== undefined || endForecast !== undefined;

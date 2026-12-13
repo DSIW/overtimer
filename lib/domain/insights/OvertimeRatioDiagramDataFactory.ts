@@ -1,0 +1,36 @@
+import TimeLog from "../tracking/TimeLog";
+import Workday from "../accounting/Workday";
+
+export type OvertimeRatioDiagramEntryDto = {
+  name: string;
+  count: number;
+};
+
+export default class OvertimeRatioDiagramDataFactory {
+  constructor(private readonly timeLogs: TimeLog[]) {}
+
+  createData(): OvertimeRatioDiagramEntryDto[] {
+    const workdays = Workday.fromTimeLogs(this.timeLogs);
+
+    let daysWithOvertime = 0;
+    let daysWithoutOvertime = 0;
+    workdays.forEach((workday) => {
+      if (workday.hasOvertime()) {
+        daysWithOvertime = daysWithOvertime + 1;
+      } else {
+        daysWithoutOvertime = daysWithoutOvertime + 1;
+      }
+    });
+
+    return [
+      {
+        name: "With overtime",
+        count: daysWithOvertime,
+      },
+      {
+        name: "Without overtime",
+        count: daysWithoutOvertime,
+      },
+    ];
+  }
+}

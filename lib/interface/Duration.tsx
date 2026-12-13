@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import DomainDuration from "../domain/analysis/Duration";
+import DomainDuration from "../domain/shared/Duration";
 
 interface Props {
   milliseconds: number;

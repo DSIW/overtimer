@@ -1,7 +1,7 @@
 import React from "react";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import Duration from "../Duration";
-import TimeLogStatistics from "../../domain/TimeLogStatistics";
+import TimeLogStatistics from "../../domain/accounting/TimeLogStatistics";
 import StatisticsCard from "./StatisticsCard";
 import StatisticsRow from "./StatisticsRow";
 
@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function TimeLogSummary({ timeLogs }: Props) {
-  const timeLogStatistics = new TimeLogStatistics(timeLogs);
+  const timeLogStatistics = new TimeLogStatistics(timeLogs, new Date());
   const weeklyOvertimeMs = timeLogStatistics.getWeeklyOvertimeMs();
   const totalOvertimeMs = timeLogStatistics.getTotalOvertimeMs();
 

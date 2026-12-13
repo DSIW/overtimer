@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import TimeLogsFile from "./TimeLogsFile";
 
 const { saveAs } = vi.hoisted(() => ({ saveAs: vi.fn() }));

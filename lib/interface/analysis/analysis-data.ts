@@ -1,15 +1,15 @@
-import TimeLog from "../../domain/TimeLog";
-import TimeLogStatistics from "../../domain/TimeLogStatistics";
-import OvertimeForecast from "../../domain/OvertimeForecast";
-import Workday from "../../domain/Workday";
-import BreakStatistics from "../../domain/analysis/BreakStatistics";
-import StreakStatistics from "../../domain/analysis/StreakStatistics";
-import CalendarHeatmapDataFactory from "./calendar/CalendarHeatmapDataFactory";
-import OvertimeRatioDiagramDataFactory from "./days/OvertimeRatioDiagramDataFactory";
-import OvertimeDiagramDataFactory from "./history/OvertimeDiagramDataFactory";
-import WorkingHoursDiagramDataFactory from "./hours/WorkingHoursDiagramDataFactory";
-import TimeOfDayDiagramDataFactory from "./timeofday/TimeOfDayDiagramDataFactory";
-import WeekdayDiagramDataFactory from "./weekday/WeekdayDiagramDataFactory";
+import TimeLog from "../../domain/tracking/TimeLog";
+import TimeLogStatistics from "../../domain/accounting/TimeLogStatistics";
+import OvertimeForecast from "../../domain/accounting/OvertimeForecast";
+import Workday from "../../domain/accounting/Workday";
+import BreakStatistics from "../../domain/insights/BreakStatistics";
+import StreakStatistics from "../../domain/insights/StreakStatistics";
+import CalendarHeatmapDataFactory from "../../domain/insights/CalendarHeatmapDataFactory";
+import OvertimeRatioDiagramDataFactory from "../../domain/insights/OvertimeRatioDiagramDataFactory";
+import OvertimeDiagramDataFactory from "../../domain/insights/OvertimeDiagramDataFactory";
+import WorkingHoursDiagramDataFactory from "../../domain/insights/WorkingHoursDiagramDataFactory";
+import TimeOfDayDiagramDataFactory from "../../domain/insights/TimeOfDayDiagramDataFactory";
+import WeekdayDiagramDataFactory from "../../domain/insights/WeekdayDiagramDataFactory";
 
 /** Everything the analysis page shows. Running time logs are left out. */
 export function analysisData(timeLogs: TimeLog[]) {
@@ -19,14 +19,14 @@ export function analysisData(timeLogs: TimeLog[]) {
   return {
     overtime: overtimeData(doneTimeLogs),
     breaks: new BreakStatistics(workdays),
-    consistency: new StreakStatistics(workdays),
+    consistency: new StreakStatistics(workdays, new Date()),
     patterns: patternsData(doneTimeLogs),
   };
 }
 
 function overtimeData(doneTimeLogs: TimeLog[]) {
-  const statistics = new TimeLogStatistics(doneTimeLogs);
-  const forecast = new OvertimeForecast(doneTimeLogs);
+  const statistics = new TimeLogStatistics(doneTimeLogs, new Date());
+  const forecast = new OvertimeForecast(doneTimeLogs, new Date());
 
   return {
     totalMs: statistics.getTotalOvertimeMs(),

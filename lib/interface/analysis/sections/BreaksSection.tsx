@@ -1,5 +1,5 @@
 import React, { Fragment } from "react";
-import BreakStatistics from "../../../domain/analysis/BreakStatistics";
+import BreakStatistics from "../../../domain/insights/BreakStatistics";
 import Duration from "../../Duration";
 import SectionHeading from "../SectionHeading";
 import StatisticsTile from "../StatisticsTile";

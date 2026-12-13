@@ -1,11 +1,11 @@
 import { isToday } from "date-fns";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import {
   endOfTimeRange,
   startOfTimeRange,
   DEFAULT_TIME_RANGE_OPTION_ID,
-} from "../domain/time-ranges";
+} from "../domain/tracking/time-ranges";
 
 export default class TimeLogApplicationService {
   constructor(
@@ -19,8 +19,8 @@ export default class TimeLogApplicationService {
   async getAllRecentTimeLogs(
     timeRangeOptionId: string = DEFAULT_TIME_RANGE_OPTION_ID
   ) {
-    const recentLimitDate = startOfTimeRange(timeRangeOptionId);
-    const endDate = endOfTimeRange(timeRangeOptionId);
+    const recentLimitDate = startOfTimeRange(timeRangeOptionId, new Date());
+    const endDate = endOfTimeRange(timeRangeOptionId, new Date());
     return await this.timeLogRepository.allBefore(recentLimitDate, endDate);
   }
 

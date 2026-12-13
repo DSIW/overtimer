@@ -2,7 +2,7 @@ import React from "react";
 import Page from "../../lib/interface/layout/Page";
 import { useLiveQuery } from "dexie-react-hooks";
 import { timeLogApplicationService } from "../../lib/application/TimeLogApplicationService";
-import TimeLog from "../../lib/domain/TimeLog";
+import TimeLog from "../../lib/domain/tracking/TimeLog";
 import YearFilter from "../../lib/interface/analysis/filter/YearFilter";
 import Analysis from "../../lib/interface/analysis/Analysis";
 

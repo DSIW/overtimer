@@ -1,4 +1,4 @@
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import IndexDb from "./IndexDb";
 import { requestPersistence } from "./PersistencePermission";
 import { isAfter } from "date-fns";

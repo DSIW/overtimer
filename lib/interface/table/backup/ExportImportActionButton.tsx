@@ -7,7 +7,7 @@ import {
 } from "material-ui-popup-state/hooks";
 import { exportImportApplicationService } from "../../../application/ExportImportApplicationService";
 import ImportButton from "../ImportButton";
-import InvalidTimeLogFileError from "../../../domain/InvalidTimeLogFileError";
+import InvalidTimeLogFileError from "../../../domain/backup/InvalidTimeLogFileError";
 import { ChangeEvent } from "react";
 import { useSnackbar } from "notistack";
 import * as Sentry from "@sentry/nextjs";

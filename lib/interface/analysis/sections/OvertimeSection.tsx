@@ -1,6 +1,6 @@
 import React, { Fragment } from "react";
 import { Grid } from "@mui/material";
-import OvertimeForecast from "../../../domain/OvertimeForecast";
+import OvertimeForecast from "../../../domain/accounting/OvertimeForecast";
 import Duration from "../../Duration";
 import type { analysisData } from "../analysis-data";
 import DiagramCard from "../DiagramCard";

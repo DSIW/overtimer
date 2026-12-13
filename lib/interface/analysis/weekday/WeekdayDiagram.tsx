@@ -8,7 +8,7 @@ import {
   TooltipContentProps,
   XAxis,
 } from "recharts";
-import { WeekdayDiagramEntryDto } from "./WeekdayDiagramDataFactory";
+import { WeekdayDiagramEntryDto } from "../../../domain/insights/WeekdayDiagramDataFactory";
 import OvertimerTooltip from "../OvertimerTooltip";
 
 interface Props {

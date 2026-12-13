@@ -4,8 +4,8 @@ import {
   CalendarDayDto,
   CalendarYearDto,
   intensityOf,
-} from "./CalendarHeatmapDataFactory";
-import { MIN } from "../../../domain/time-units";
+} from "../../../domain/insights/CalendarHeatmapDataFactory";
+import { MIN } from "../../../domain/shared/time-units";
 
 interface Props {
   data: CalendarYearDto[];

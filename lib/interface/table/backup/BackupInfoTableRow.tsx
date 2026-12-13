@@ -1,16 +1,16 @@
 import Alert from "@mui/material/Alert";
 import React from "react";
-import TimeLog from "../../../domain/TimeLog";
-import { todayWorkdayEnd } from "../../../domain/accounting-settings";
+import TimeLog from "../../../domain/tracking/TimeLog";
+import { todayWorkdayEnd } from "../../../domain/accounting/accounting-settings";
 import { format } from "date-fns";
 import { TableCell, TableRow } from "@mui/material";
-import { TIME_FORMAT } from "../../../domain/date-formats";
+import { TIME_FORMAT } from "../../../domain/shared/date-formats";
 
 interface Props {
   timeLogs: TimeLog[];
 }
 
-const formattedWorkdayEnd = format(todayWorkdayEnd(), TIME_FORMAT);
+const formattedWorkdayEnd = format(todayWorkdayEnd(new Date()), TIME_FORMAT);
 const WARNING_MESSAGE = `Time logs are automatically exported after ${formattedWorkdayEnd}.`;
 
 export default function BackupInfoTableRow({ timeLogs }: Props) {

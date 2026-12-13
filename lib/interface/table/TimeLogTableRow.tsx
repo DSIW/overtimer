@@ -1,11 +1,11 @@
 import { TableCell, TableRow } from "@mui/material";
 import { format } from "date-fns";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import TableRowActionButton from "./TableRowActionButton";
 import Duration from "../Duration";
 import TitleDescription from "./TitleDescription";
 import DateCell from "./DateCell";
-import { TIME_FORMAT } from "../../domain/date-formats";
+import { TIME_FORMAT } from "../../domain/shared/date-formats";
 
 interface Props {
   timeLog: TimeLog;

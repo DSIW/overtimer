@@ -1,5 +1,5 @@
 import React, { Fragment } from "react";
-import TimeLog from "../../domain/TimeLog";
+import TimeLog from "../../domain/tracking/TimeLog";
 import { analysisData } from "./analysis-data";
 import BreaksSection from "./sections/BreaksSection";
 import ConsistencySection from "./sections/ConsistencySection";

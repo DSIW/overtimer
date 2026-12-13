@@ -1,5 +1,5 @@
 import { endOfDay, isSameDay, isToday } from "date-fns";
-import TimeLog from "../domain/TimeLog";
+import TimeLog from "../domain/tracking/TimeLog";
 import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import { exportImportApplicationService } from "./ExportImportApplicationService";
 
@@ -18,7 +18,7 @@ export default class TimerApplicationService {
       return false;
     }
 
-    const timeLog = TimeLog.startedNow();
+    const timeLog = TimeLog.startedNow(new Date());
     await this.timeLogRepository.save(timeLog);
     return true;
   }

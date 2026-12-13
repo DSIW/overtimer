@@ -1,7 +1,7 @@
 import { saveAs } from "file-saver";
 import { formatISO, parseISO } from "date-fns";
-import TimeLog from "../domain/TimeLog";
-import InvalidTimeLogFileError from "../domain/InvalidTimeLogFileError";
+import TimeLog from "../domain/tracking/TimeLog";
+import InvalidTimeLogFileError from "../domain/backup/InvalidTimeLogFileError";
 
 interface TimeLogRecord {
   startTime: string;
@@ -58,7 +58,7 @@ function toTimeLog(record: TimeLogRecord, index: number): TimeLog {
     endTime:
       record.endTime !== undefined ? parseISO(record.endTime) : undefined,
   });
-  if (!timeLog.isValid()) {
+  if (!timeLog.isValid(new Date())) {
     throw invalid;
   }
   return timeLog;

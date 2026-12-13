@@ -3,7 +3,7 @@ import { alpha, useTheme } from "@mui/material";
 import {
   TimeOfDayCellDto,
   TimeOfDayDiagramDto,
-} from "./TimeOfDayDiagramDataFactory";
+} from "../../../domain/insights/TimeOfDayDiagramDataFactory";
 
 interface Props {
   data: TimeOfDayDiagramDto;
