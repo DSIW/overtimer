@@ -175,6 +175,7 @@ rule StartTimer {
     when: WorkerStartsTimer(worker)
 
     requires: not (TimeLogs).any(l => l.status = running)
+    requires: not (TimeLogs).any(l => overlaps(l.started_at, l.ended_at, now, null))
 
     ensures: TimeLog.created(started_at: now, status: running)
 
@@ -182,6 +183,12 @@ rule StartTimer {
         -- The dashboard offers stop while any time log runs, including one
         -- outside the selected time range, and stops the latest running
         -- one. A start while any log runs is ignored.
+        -- overlaps(start_a, end_a, start_b, end_b): the two spans share any
+        -- time, compared by the minute as times are edited, so touching ends
+        -- do not overlap. A span without an end lasts until the end of its
+        -- start's day. A start that would overlap is refused and the worker
+        -- is told why. No rule may create an overlap; overlaps stored
+        -- before this was enforced are kept and flagged on the dashboard.
 }
 
 -- "Start with time": the worker is already working and back-dates the
@@ -193,6 +200,7 @@ rule StartTimerWithStartTime {
     requires: not (TimeLogs).any(l => l.status = running)
     requires: started_at < now
     requires: day_of(started_at) = day_of(now)
+    requires: not (TimeLogs).any(l => overlaps(l.started_at, l.ended_at, started_at, null))
 
     ensures: TimeLog.created(started_at: started_at, status: running)
 }
@@ -257,6 +265,7 @@ rule EditDoneTimeLog {
     requires: day_of(started_at) = log.day
     requires: day_of(ended_at) = log.day
     requires: started_at < ended_at
+    requires: not (TimeLogs).any(l => l != log and overlaps(l.started_at, l.ended_at, started_at, ended_at))
 
     ensures:
         log.started_at = started_at
@@ -273,6 +282,7 @@ rule EditRunningTimeLog {
     requires: day_of(started_at) = log.day
     requires: started_at < now
     requires: day_of(now) = log.day
+    requires: not (TimeLogs).any(l => l != log and overlaps(l.started_at, l.ended_at, started_at, null))
 
     ensures: log.started_at = started_at
     ensures: TimeLogEdited(log: log)
@@ -343,6 +353,8 @@ rule ImportTimeLogs {
     requires: file.entries.count > 0
     requires: file.entries.all(e => is_valid_entry(e, now))
     requires: file.entries.all(a => file.entries.count(b => b.started_at = a.started_at) = 1)
+    requires: file.entries.count(e => e.ended_at = null) <= 1
+    requires: file.entries.all(a => not file.entries.any(b => b != a and overlaps(a.started_at, a.ended_at, b.started_at, b.ended_at)))
 
     ensures:
         for existing in TimeLogs:
@@ -537,6 +549,7 @@ surface TimerDashboard {
             log.ended_at when log.status = done
             log.duration
             log.is_deletable
+            (TimeLogs).any(l => l != log and overlaps(l.started_at, l.ended_at, log.started_at, log.ended_at))
         hidden_log_count
         preferences.time_range
 

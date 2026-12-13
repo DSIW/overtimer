@@ -12,9 +12,10 @@ vi.mock("./backup/ExportImportActionButton", () => ({
   default: () => null,
 }));
 vi.mock("./TimeLogTableRow", () => ({
-  default: () => (
+  default: ({ isOverlapping }: { isOverlapping: boolean }) => (
     <tr>
       <td>time log</td>
+      {isOverlapping && <td>flagged</td>}
     </tr>
   ),
 }));
@@ -56,5 +57,23 @@ describe("<TimeLogTable />", () => {
     );
 
     expect(screen.queryByText(/outdated/)).toBeNull();
+  });
+
+  it("flags stored time logs that overlap", () => {
+    const shown = [
+      doneTimeLog("2026-10-27"),
+      doneTimeLog("2026-10-28"),
+      doneTimeLog("2026-10-28"),
+    ];
+
+    render(
+      <TimeLogTable
+        timeLogs={shown}
+        timeRangeOptionId="w8"
+        onTimeRangeOptionChange={() => undefined}
+      />
+    );
+
+    expect(screen.getAllByText("flagged")).toHaveLength(2);
   });
 });

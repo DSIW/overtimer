@@ -1,4 +1,4 @@
-import { TableCell, TableRow } from "@mui/material";
+import { TableCell, TableRow, Typography } from "@mui/material";
 import { format } from "date-fns";
 import TimeLog from "../../domain/tracking/TimeLog";
 import TableRowActionButton from "./TableRowActionButton";
@@ -9,9 +9,10 @@ import { TIME_FORMAT } from "../../domain/shared/date-formats";
 
 interface Props {
   timeLog: TimeLog;
+  isOverlapping?: boolean;
 }
 
-export default function TimerLogTableRow({ timeLog }: Props) {
+export default function TimerLogTableRow({ timeLog, isOverlapping }: Props) {
   const duration = timeLog.getDurationMs();
 
   const formattedStartTime = format(timeLog.startTime, TIME_FORMAT);
@@ -33,6 +34,11 @@ export default function TimerLogTableRow({ timeLog }: Props) {
           title={formattedDuration}
           description={formattedTimeRange}
         />
+        {isOverlapping && (
+          <Typography variant="caption" color="error">
+            overlaps another time log
+          </Typography>
+        )}
       </TableCell>
       <TableCell align="right">
         <TableRowActionButton timeLog={timeLog} />

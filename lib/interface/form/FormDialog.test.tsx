@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { set } from "date-fns";
 import { vi } from "vitest";
 import TimeLog from "../../domain/tracking/TimeLog";
+import OverlappingTimeLogError from "../../domain/tracking/OverlappingTimeLogError";
 import FormDialog from "./FormDialog";
 import { timeLogApplicationService } from "../../application/TimeLogApplicationService";
 
@@ -138,5 +139,22 @@ describe("<FormDialog /> with a changed time log", () => {
     const saved = vi.mocked(timeLogApplicationService.update).mock.calls[0][0];
     expect(saved.startTime).toEqual(new Date("2026-10-27T10:00:00"));
     expect(saved.endTime).toEqual(new Date("2026-10-27T14:00:00"));
+  });
+});
+
+describe("<FormDialog /> saving an overlap", () => {
+  it("says why it was not saved and stays open", async () => {
+    vi.mocked(timeLogApplicationService.update).mockRejectedValueOnce(
+      new OverlappingTimeLogError()
+    );
+    const onClose = vi.fn();
+    render(<FormDialog open timeLog={doneTimeLog()} onClose={onClose} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "This overlaps another time log."
+    );
+    expect(onClose).not.toHaveBeenCalled();
   });
 });

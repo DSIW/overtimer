@@ -1,4 +1,5 @@
 import {
+  Alert,
   Button,
   Dialog,
   DialogActions,
@@ -6,11 +7,11 @@ import {
   DialogTitle,
 } from "@mui/material";
 import TimeLog from "../../domain/tracking/TimeLog";
-import { TimeField } from "./TimeField";
+import TimeFields from "./TimeFields";
 import ChangeEvent, { TimeLogEventTarget } from "./ChangeEvent";
 import { updateTime } from "./formDialogReducer";
 import useStateFromProps from "./useStateFromProps";
-import { timeLogApplicationService } from "../../application/TimeLogApplicationService";
+import useSaveTimeLog from "./useSaveTimeLog";
 
 interface Props {
   open: boolean;
@@ -23,24 +24,28 @@ export default function FormDialog(props: Props) {
 
   const [state, setState] = useStateFromProps(props.timeLog);
 
+  const { refusal, save, clearRefusal } = useSaveTimeLog();
+
   const { timeLog, error } = state;
-  const { startTime, endTime } = timeLog;
 
   function handleTime(event: ChangeEvent) {
     const { name, value } = event.target as TimeLogEventTarget;
     const [hours, minutes] = value.split(":");
+    clearRefusal();
 
     setState(updateTime(state, { name, hours: +hours, minutes: +minutes }));
   }
 
   async function handleSubmit() {
     if (!error && timeLog.isValid(new Date())) {
-      await timeLogApplicationService.update(timeLog);
-      close();
+      if (await save(timeLog)) {
+        close();
+      }
     }
   }
 
   function close() {
+    clearRefusal();
     if (onClose) {
       onClose();
     }
@@ -50,22 +55,8 @@ export default function FormDialog(props: Props) {
     <Dialog open={open} onClose={close} aria-labelledby="form-dialog-title">
       <DialogTitle id="form-dialog-title">Edit</DialogTitle>
       <DialogContent>
-        <TimeField
-          name="startTime"
-          label="Start"
-          defaultTime={startTime}
-          error={error}
-          onChange={handleTime}
-        />
-        {endTime && (
-          <TimeField
-            name="endTime"
-            label="End"
-            defaultTime={endTime}
-            error={error}
-            onChange={handleTime}
-          />
-        )}
+        <TimeFields timeLog={timeLog} error={error} onChange={handleTime} />
+        {refusal && <Alert severity="error">{refusal}</Alert>}
       </DialogContent>
       <DialogActions>
         <Button onClick={close} color="primary">

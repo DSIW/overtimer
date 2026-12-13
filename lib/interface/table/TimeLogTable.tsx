@@ -8,6 +8,7 @@ import {
   TableRow,
 } from "@mui/material";
 import TimeLog from "../../domain/tracking/TimeLog";
+import { overlapsAny } from "../../domain/tracking/overlap";
 import EmptyTableRow from "./EmptyTableRow";
 import ExportImportActionButton from "./backup/ExportImportActionButton";
 import TimeLogTableRow from "./TimeLogTableRow";
@@ -49,6 +50,7 @@ export default function TimerLogTable({
             <TimeLogTableRow
               key={`${timeLog.startTime}-${timeLog.endTime}`}
               timeLog={timeLog}
+              isOverlapping={overlapsAny(timeLog, timeLogs)}
             />
           ))}
           <MoreEntriesTableRow

@@ -2,18 +2,19 @@ import { vi } from "vitest";
 import TimeLog from "../domain/tracking/TimeLog";
 import TimerApplicationService from "./TimerApplicationService";
 
-const { save, update, remove, running, exportAfterWorkdayEnd } = vi.hoisted(
-  () => ({
+const { all, save, update, remove, running, exportAfterWorkdayEnd } =
+  vi.hoisted(() => ({
+    all: vi.fn(async (): Promise<unknown[]> => []),
     save: vi.fn(),
     update: vi.fn(),
     remove: vi.fn(),
     running: vi.fn(),
     exportAfterWorkdayEnd: vi.fn(),
-  })
-);
+  }));
 
 vi.mock("../infrastructure/TimeLogRepository", () => ({
   default: class {
+    all = all;
     save = save;
     update = update;
     delete = remove;
@@ -227,5 +228,31 @@ describe("TimerApplicationService#stop() after midnight", () => {
 
     expect(remove).toHaveBeenCalledWith(running);
     expect(update).not.toHaveBeenCalled();
+  });
+});
+
+describe("TimerApplicationService#start() with a time log ahead", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-28T10:00:00"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.clearAllMocks();
+  });
+
+  it("refuses to start a timer that would overlap it", async () => {
+    running.mockResolvedValue([]);
+    all.mockResolvedValueOnce([
+      new TimeLog({
+        id: 1,
+        startTime: new Date("2026-10-28T09:00:00"),
+        endTime: new Date("2026-10-28T11:00:00"),
+      }),
+    ]);
+
+    expect(await new TimerApplicationService().start()).toBe(false);
+    expect(save).not.toHaveBeenCalled();
   });
 });

@@ -1,6 +1,7 @@
 import "react-circular-progressbar/dist/styles.css";
 import TimeLog from "../../domain/tracking/TimeLog";
 import React, { useEffect, useState } from "react";
+import { useSnackbar } from "notistack";
 import Timer from "./Timer";
 import { timerApplicationService } from "../../application/TimerApplicationService";
 import useWindowFocus from "use-window-focus";
@@ -14,6 +15,8 @@ interface Props {
 
 export default function TimerContainer({ timeLogs }: Props) {
   const currentTimeLog = timeLogs.find((timeLog) => timeLog.isRunning());
+
+  const { enqueueSnackbar } = useSnackbar();
 
   // Update on focus for reset after midnight
   useWindowFocus();
@@ -45,7 +48,13 @@ export default function TimerContainer({ timeLogs }: Props) {
     if (currentTimeLog) {
       await timerApplicationService.stop(currentTimeLog);
     } else {
-      return timerApplicationService.start();
+      const started = await timerApplicationService.start();
+      if (!started) {
+        enqueueSnackbar("A time log already covers the current time.", {
+          variant: "error",
+        });
+      }
+      return started;
     }
   }
 
