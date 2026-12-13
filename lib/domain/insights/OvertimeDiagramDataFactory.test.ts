@@ -4,6 +4,8 @@ import { HOUR } from "../shared/time-units";
 import OvertimeDiagramDataFactory from "./OvertimeDiagramDataFactory";
 
 const DAY = DateFns.parseISO("2022-08-01");
+// after every time log of these tests
+const NOW = DateFns.parseISO("2030-01-01");
 
 describe("OvertimeDiagramDataFactory", () => {
   describe("getData()", () => {
@@ -24,11 +26,10 @@ describe("OvertimeDiagramDataFactory", () => {
         9
       );
 
-      const timeLogDiagram = new OvertimeDiagramDataFactory([
-        timeLog,
-        timeLog2,
-        timeLog3,
-      ]);
+      const timeLogDiagram = new OvertimeDiagramDataFactory(
+        [timeLog, timeLog2, timeLog3],
+        NOW
+      );
 
       expect(timeLogDiagram.createData()).toEqual([
         {
@@ -56,7 +57,8 @@ describe("OvertimeDiagramDataFactory", () => {
             "09:00:00",
             9
           )
-        )
+        ),
+        NOW
       ).createData();
 
       expect(data.map((it) => it.name)).toEqual(["31", "32"]);
@@ -70,7 +72,8 @@ describe("OvertimeDiagramDataFactory", () => {
             "09:00:00",
             9
           )
-        )
+        ),
+        NOW
       ).createData();
 
       expect(data.map((it) => it.name)).toEqual(["01", "01"]);
@@ -89,10 +92,10 @@ describe("OvertimeDiagramDataFactory", () => {
         9
       );
 
-      const timeLogDiagram = new OvertimeDiagramDataFactory([
-        timeLog,
-        timeLog2,
-      ]);
+      const timeLogDiagram = new OvertimeDiagramDataFactory(
+        [timeLog, timeLog2],
+        NOW
+      );
 
       expect(timeLogDiagram.createData()).toEqual([
         {
@@ -130,11 +133,10 @@ describe("OvertimeDiagramDataFactory", () => {
         9
       );
 
-      const timeLogDiagram = new OvertimeDiagramDataFactory([
-        march2023,
-        august2022,
-        january2023,
-      ]);
+      const timeLogDiagram = new OvertimeDiagramDataFactory(
+        [march2023, august2022, january2023],
+        NOW
+      );
 
       expect(
         timeLogDiagram.createData().map(({ name, overtime, cumulated }) => ({
@@ -150,24 +152,58 @@ describe("OvertimeDiagramDataFactory", () => {
     });
 
     it("sums the over/undertime of all workdays in one period", () => {
-      const timeLogDiagram = new OvertimeDiagramDataFactory([
-        TimeLogTestFactory.testFulfilledTimeLog(DAY, "09:00:00", 10),
-        TimeLogTestFactory.testFulfilledTimeLog(
-          DateFns.addDays(DAY, 3),
-          "09:00:00",
-          7
-        ),
-        TimeLogTestFactory.testFulfilledTimeLog(
-          DateFns.parseISO("2023-01-10"),
-          "09:00:00",
-          8
-        ),
-      ]);
+      const timeLogDiagram = new OvertimeDiagramDataFactory(
+        [
+          TimeLogTestFactory.testFulfilledTimeLog(DAY, "09:00:00", 10),
+          TimeLogTestFactory.testFulfilledTimeLog(
+            DateFns.addDays(DAY, 3),
+            "09:00:00",
+            7
+          ),
+          TimeLogTestFactory.testFulfilledTimeLog(
+            DateFns.parseISO("2023-01-10"),
+            "09:00:00",
+            8
+          ),
+        ],
+        NOW
+      );
 
       expect(timeLogDiagram.createData()[0]).toMatchObject({
         name: "Aug 2022",
         overtime: 1 * HOUR,
       });
     });
+  });
+
+  it("leaves today's undertime out, as the total overtime does", () => {
+    const yesterday = TimeLogTestFactory.testFulfilledTimeLog(
+      DAY,
+      "09:00:00",
+      9
+    );
+    const today = TimeLogTestFactory.testFulfilledTimeLog(
+      DateFns.addDays(DAY, 1),
+      "09:00:00",
+      3
+    );
+
+    const data = new OvertimeDiagramDataFactory(
+      [yesterday, today],
+      today.endTime!
+    ).createData();
+
+    expect(data.at(-1)!.cumulated).toBe(1 * HOUR);
+  });
+
+  it("counts today's overtime", () => {
+    const today = TimeLogTestFactory.testFulfilledTimeLog(DAY, "09:00:00", 10);
+
+    const data = new OvertimeDiagramDataFactory(
+      [today],
+      today.endTime!
+    ).createData();
+
+    expect(data.at(-1)!.cumulated).toBe(2 * HOUR);
   });
 });

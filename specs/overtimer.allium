@@ -640,12 +640,14 @@ surface AnalysisPage {
         -- and late end) and Patterns (the remaining diagrams). Breaks is left out
         -- when there is no break data.
 
-        -- "Overtime history" (in the Overtime section): over/undertime (signed) summed per period plus the
-        -- running cumulative total, in chronological order.
+        -- "Overtime history" (in the Overtime section): counted over/undertime
+        -- (signed) summed per period plus the running cumulative total, in
+        -- chronological order. It counts days as the total does, so it ends
+        -- on the total overtime.
         for wd in selected_workdays:
             wd.day
             wd.over_and_undertime
-        history_of(selected_workdays)
+        history_of(selected_workdays, now)
 
         -- "Overtime days": workdays with overtime versus without.
         (selected_workdays where has_overtime).count
@@ -724,7 +726,8 @@ surface AnalysisPage {
         -- are no selected workdays.
         -- history_of: a period is a week when all selected workdays fall in
         -- one calendar year, otherwise a calendar month; each period's
-        -- value is the sum of its workdays' over_and_undertime. A week is a
+        -- value is the sum over its workdays of over_and_undertime, except
+        -- that today counts only its overtime, as in overtime_of. A week is a
         -- Monday-start ISO 8601 week identified by ISO week-year and week
         -- number, so late-December and early-January days only share a
         -- period when they fall in the same ISO week.
@@ -779,5 +782,4 @@ open question "Importing an empty backup file changes nothing but still reports 
 open question "Import validity is judged relative to the import moment: a running entry from an earlier day (e.g. a backup taken while the timer ran) makes the whole file invalid. Intended?"
 open question "Backups are only made when the timer is stopped after 17:00. Days on which the worker stops earlier (or never stops) get no automatic backup. Is a stop-triggered backup the intended policy, or is a once-per-day backup expected?"
 open question "Is Worker a single implicit actor (single-user, device-local app), or should multiple people/devices be modelled?"
-open question "Analysis history sums signed over/undertime per workday, so today's unfinished day shows as undertime, while the total overtime figures ignore today's undertime. Should history exclude today's undertime too?"
 open question "The analysis page uses every stored time log regardless of the dashboard time range, while the dashboard's 'total overtime' is range-scoped. Should the two totals agree?"
