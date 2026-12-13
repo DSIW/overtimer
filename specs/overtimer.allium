@@ -359,9 +359,10 @@ rule ImportTimeLogs {
                 )
 
     @guidance
-        -- is_valid_entry: the entry starts before its end (or before now if
-        -- it has no end) and both lie on the same calendar day. A running
-        -- entry is therefore only valid if it started earlier today.
+        -- is_valid_entry: an entry with an end starts before it, on the same
+        -- calendar day. A running entry only has to start before now: one
+        -- from an earlier day is imported as running, like a forgotten
+        -- timer (see CloseOpenTimeLogsBeforeToday).
 }
 
 -- Storage persistence ----------------------------------------
@@ -779,7 +780,6 @@ open question "The shown time logs and the selectable quarters follow the curren
 open question "A selected quarter is kept across a new year, where it may name a quarter that has not started and is not selectable. Should the selection then fall back to the default range?"
 open question "The README says 'Limit timelogs to 8 full weeks' but nothing is ever deleted; older logs are only hidden and counted as 'outdated'. Is automatic pruning expected, or should the README change?"
 open question "Importing an empty backup file changes nothing but still reports success. Should an empty import be rejected or replace everything with nothing?"
-open question "Import validity is judged relative to the import moment: a running entry from an earlier day (e.g. a backup taken while the timer ran) makes the whole file invalid. Intended?"
 open question "Backups are only made when the timer is stopped after 17:00. Days on which the worker stops earlier (or never stops) get no automatic backup. Is a stop-triggered backup the intended policy, or is a once-per-day backup expected?"
 open question "Is Worker a single implicit actor (single-user, device-local app), or should multiple people/devices be modelled?"
 open question "The analysis page uses every stored time log regardless of the dashboard time range, while the dashboard's 'total overtime' is range-scoped. Should the two totals agree?"
