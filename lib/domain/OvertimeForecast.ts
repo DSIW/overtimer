@@ -3,9 +3,9 @@ import TimeLog from "./TimeLog";
 import TimeLogStatistics from "./TimeLogStatistics";
 import { DAILY_TARGET_MS, MONDAY } from "./time-constants";
 
-export const FORECAST_AVERAGE_WEEKS = 8;
-export const FORECAST_MIN_WEEKS = 2;
-export const FORECAST_HORIZON_WEEKS = 4;
+const FORECAST_AVERAGE_WEEKS = 8;
+const FORECAST_MIN_WEEKS = 2;
+const FORECAST_HORIZON_WEEKS = 4;
 
 export default class OvertimeForecast {
   constructor(

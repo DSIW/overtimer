@@ -75,5 +75,3 @@ export default class TimeLogRepository {
     await this.db.timeLogs.delete(timeLog.id);
   }
 }
-
-export const timeLogRepository = new TimeLogRepository();

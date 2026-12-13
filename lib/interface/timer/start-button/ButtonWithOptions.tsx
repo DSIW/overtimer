@@ -19,7 +19,7 @@ interface Props {
   options: Option[];
 }
 
-export interface Option {
+interface Option {
   key: string;
   name: string;
   onClick: () => Promise<void>;
