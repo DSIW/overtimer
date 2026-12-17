@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.6.2](https://github.com/DSIW/overtimer/compare/overtimer-v1.6.1...overtimer-v1.6.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* add a 512px app icon and repair the Apple touch icon link ([#1503](https://github.com/DSIW/overtimer/issues/1503)) ([460b7fe](https://github.com/DSIW/overtimer/commit/460b7fe432eff4b9611f30b9d0d2341f189ff1dc))
+* compute time ranges from the current date ([#1481](https://github.com/DSIW/overtimer/issues/1481)) ([6d83dfc](https://github.com/DSIW/overtimer/commit/6d83dfcb63831c3f3802ef0f8d828176d33b809e))
+* do not reorder the given time logs when sorting ([#1478](https://github.com/DSIW/overtimer/issues/1478)) ([8096ea0](https://github.com/DSIW/overtimer/commit/8096ea0761a49319a3803aafc56f938c7a0e1d14))
+* import a backup containing a timer left running from an earlier day ([#1505](https://github.com/DSIW/overtimer/issues/1505)) ([f03fbdf](https://github.com/DSIW/overtimer/commit/f03fbdf8b866a0a8fe57651487a1a452f4b62e4f))
+* keep the timer independent of the selected time range ([#1480](https://github.com/DSIW/overtimer/issues/1480)) ([75fd51c](https://github.com/DSIW/overtimer/commit/75fd51c87a225ebc70f88dfe684498559d17f883))
+* leave today's undertime out of the overtime history ([#1504](https://github.com/DSIW/overtimer/issues/1504)) ([4ab9c7a](https://github.com/DSIW/overtimer/commit/4ab9c7a03950acbd52ffca307fb19dff86b58369))
+* say why an import failed and report errors from the browser ([#1497](https://github.com/DSIW/overtimer/issues/1497)) ([590afb1](https://github.com/DSIW/overtimer/commit/590afb176a7364b0910b8b3a75f73eb3b61ac262))
+
 ## [1.6.1](https://github.com/DSIW/overtimer/compare/overtimer-v1.6.0...overtimer-v1.6.1) (2026-12-12)
 
 
