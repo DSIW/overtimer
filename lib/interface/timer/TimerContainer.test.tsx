@@ -12,6 +12,8 @@ const { start, stop, notification } = vi.hoisted(() => ({
 vi.mock("../../application/TimerApplicationService", () => ({
   timerApplicationService: { start, stop },
 }));
+const { enqueueSnackbar } = vi.hoisted(() => ({ enqueueSnackbar: vi.fn() }));
+vi.mock("notistack", () => ({ useSnackbar: () => ({ enqueueSnackbar }) }));
 vi.mock("./useTimerNotification", () => ({
   default: notification,
 }));
@@ -211,5 +213,25 @@ describe("<TimerContainer /> ticking", () => {
     });
 
     expect(lastNotification()).toEqual([true, "less than 5 h remaining"]);
+  });
+});
+
+describe("<TimerContainer /> refused start", () => {
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("says why no timer was started", async () => {
+    start.mockResolvedValueOnce(false);
+    render(<TimerContainer timeLogs={[]} />);
+
+    fireEvent.click(screen.getByRole("button", { name: /Start/ }));
+
+    await vi.waitFor(() =>
+      expect(enqueueSnackbar).toHaveBeenCalledWith(
+        "A time log already covers the current time.",
+        { variant: "error" }
+      )
+    );
   });
 });

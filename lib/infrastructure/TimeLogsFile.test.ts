@@ -129,6 +129,31 @@ describe("TimeLogsFile#read entry validity", () => {
   });
 });
 
+describe("TimeLogsFile#read overlaps", () => {
+  it.each([
+    [
+      "two entries share time",
+      [
+        { startTime: "2020-01-01T09:00:00", endTime: "2020-01-01T17:00:00" },
+        { startTime: "2020-01-01T10:00:00", endTime: "2020-01-01T18:00:00" },
+      ],
+      "Entry 2 overlaps another entry.",
+    ],
+    [
+      "two entries are running",
+      [
+        { startTime: "2020-01-01T09:00:00" },
+        { startTime: "2020-01-02T09:00:00" },
+      ],
+      "More than one entry is running.",
+    ],
+  ])("rejects a file in which %s", async (_, records, message) => {
+    const read = new TimeLogsFile().read(fileOf(records));
+
+    await expect(read).rejects.toThrow(message);
+  });
+});
+
 describe("TimeLogsFile#write", () => {
   afterEach(() => {
     vi.clearAllMocks();

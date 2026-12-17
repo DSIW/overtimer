@@ -1,5 +1,6 @@
 import { endOfDay, isSameDay, isToday } from "date-fns";
 import TimeLog from "../domain/tracking/TimeLog";
+import { overlapsAny } from "../domain/tracking/overlap";
 import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import { exportImportApplicationService } from "./ExportImportApplicationService";
 
@@ -9,8 +10,9 @@ export default class TimerApplicationService {
   ) {}
 
   /**
-   * Starts a timer unless a time log is already running. Running logs may be
-   * hidden by the selected time range, so the whole history is checked.
+   * Starts a timer unless a time log is already running or one already covers
+   * the current time. Such logs may be hidden by the selected time range, so
+   * the whole history is checked.
    * Returns whether a timer was started.
    */
   async start(): Promise<boolean> {
@@ -19,6 +21,9 @@ export default class TimerApplicationService {
     }
 
     const timeLog = TimeLog.startedNow(new Date());
+    if (overlapsAny(timeLog, await this.timeLogRepository.all())) {
+      return false;
+    }
     await this.timeLogRepository.save(timeLog);
     return true;
   }
