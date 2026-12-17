@@ -20,6 +20,34 @@ test.describe("Home", () => {
   });
 });
 
+test.describe("Offline support", () => {
+  // the build has to run next-pwa, otherwise there is no service worker
+  test("registers a service worker", async ({ page }) => {
+    await page.goto("/");
+    const scope = await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      return new URL(registration.scope).pathname;
+    });
+    expect(scope).toBe("/");
+  });
+
+  test("loads without a network after the first visit", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/");
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    // the second visit is served through the worker and fills its caches
+    await page.reload();
+    await expect(page.getByText("08:00:00")).toBeVisible();
+
+    await context.setOffline(true);
+    await page.reload();
+
+    await expect(page.getByText("08:00:00")).toBeVisible();
+  });
+});
+
 test.describe("App icons", () => {
   test("every linked and manifest icon exists", async ({ page, request }) => {
     await page.goto("/");
