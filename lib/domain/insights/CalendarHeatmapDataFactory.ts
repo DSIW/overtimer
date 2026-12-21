@@ -16,7 +16,7 @@ export type CalendarDayDto = {
   overAndUndertimeMs?: number;
 };
 
-export type CalendarMonthLabelDto = {
+type CalendarMonthLabelDto = {
   /** Column of the week containing the 1st of the month. */
   week: number;
   label: string;
