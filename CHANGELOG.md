@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/DSIW/overtimer/compare/overtimer-v1.6.2...overtimer-v1.6.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* refuse overlapping time logs and flag stored ones ([#1506](https://github.com/DSIW/overtimer/issues/1506)) ([0ffb88f](https://github.com/DSIW/overtimer/commit/0ffb88f0e8342b913f46561badba8d29e532a25b))
+
 ## [1.6.2](https://github.com/DSIW/overtimer/compare/overtimer-v1.6.1...overtimer-v1.6.2) (2026-12-23)
 
 
