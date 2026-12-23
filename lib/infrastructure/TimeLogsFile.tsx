@@ -1,6 +1,7 @@
 import { saveAs } from "file-saver";
 import { formatISO, parseISO } from "date-fns";
 import TimeLog from "../domain/tracking/TimeLog";
+import { overlapsAny } from "../domain/tracking/overlap";
 import InvalidTimeLogFileError from "../domain/backup/InvalidTimeLogFileError";
 
 interface TimeLogRecord {
@@ -27,6 +28,8 @@ export default class TimeLogsFile {
     const records = parseRecords(await file.text());
     const timeLogs = records.map(toTimeLog);
     assertUniqueStartTimes(timeLogs);
+    assertOneRunning(timeLogs);
+    assertNoOverlaps(timeLogs);
     return timeLogs;
   }
 }
@@ -82,5 +85,21 @@ function assertUniqueStartTimes(timeLogs: TimeLog[]) {
       );
     }
     startTimes.add(startTime);
+  });
+}
+
+function assertOneRunning(timeLogs: TimeLog[]) {
+  if (timeLogs.filter((timeLog) => timeLog.isRunning()).length > 1) {
+    throw new InvalidTimeLogFileError("More than one entry is running.");
+  }
+}
+
+function assertNoOverlaps(timeLogs: TimeLog[]) {
+  timeLogs.forEach((timeLog, index) => {
+    if (overlapsAny(timeLog, timeLogs.slice(0, index))) {
+      throw new InvalidTimeLogFileError(
+        `Entry ${index + 1} overlaps another entry.`
+      );
+    }
   });
 }

@@ -59,6 +59,8 @@ function sampleLogs() {
     logs.push([at(back, start), at(back, lunch)]);
     logs.push([at(back, resume), at(back, end)]);
   }
+  // overlaps a log of the day before, as older data can
+  logs.push([at(1, 9 * 60), at(1, 10 * 60)]);
   logs.push([at(0, 8 * 60), at(0, 12 * 60)]);
   logs.push([at(0, 12 * 60 + 30), null]);
   return logs;

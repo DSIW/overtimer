@@ -1,5 +1,7 @@
 import { isToday } from "date-fns";
 import TimeLog from "../domain/tracking/TimeLog";
+import { overlapsAny } from "../domain/tracking/overlap";
+import OverlappingTimeLogError from "../domain/tracking/OverlappingTimeLogError";
 import TimeLogRepository from "../infrastructure/TimeLogRepository";
 import {
   endOfTimeRange,
@@ -39,7 +41,11 @@ export default class TimeLogApplicationService {
     return await this.timeLogRepository.all();
   }
 
+  /** Throws OverlappingTimeLogError rather than storing an overlap. */
   async update(timeLog: TimeLog) {
+    if (overlapsAny(timeLog, await this.timeLogRepository.all())) {
+      throw new OverlappingTimeLogError();
+    }
     await this.timeLogRepository.update(timeLog);
   }
 
