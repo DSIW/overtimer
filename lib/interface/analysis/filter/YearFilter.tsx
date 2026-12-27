@@ -1,5 +1,5 @@
 import { SelectChangeEvent } from "@mui/material/Select";
-import React, { Fragment, ReactElement, useState } from "react";
+import React, { Fragment, ReactElement, useMemo, useState } from "react";
 import TimeLog from "../../../domain/tracking/TimeLog";
 import _ from "lodash";
 import YearSelect, { ALL_YEARS } from "./YearSelect";
@@ -30,12 +30,11 @@ export default function YearFilter(props: Props) {
     (selectedYear === ALL_YEARS || years.includes(parseInt(selectedYear)));
   const yearFilter = selectionIsAvailable ? selectedYear : "" + defaultYear;
 
-  const timeLogs = props.timeLogs.filter((timeLog) => {
-    return (
-      yearFilter === ALL_YEARS ||
-      timeLog.startTime.getFullYear() === parseInt(yearFilter)
-    );
-  });
+  const timeLogs = useMemo(() => {
+    if (yearFilter === ALL_YEARS) return props.timeLogs;
+    const year = parseInt(yearFilter);
+    return props.timeLogs.filter((log) => log.startTime.getFullYear() === year);
+  }, [props.timeLogs, yearFilter]);
 
   function handleYearSelect(event: SelectChangeEvent) {
     setSelectedYear(event.target.value);

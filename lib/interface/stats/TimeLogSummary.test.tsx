@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { vi } from "vitest";
+import TimeLogStatistics from "../../domain/accounting/TimeLogStatistics";
 import TimeLog from "../../domain/tracking/TimeLog";
 import TimeLogSummary from "./TimeLogSummary";
 
@@ -14,7 +15,45 @@ describe("<TimeLogSummary />", () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.useRealTimers();
+  });
+
+  it("reuses both totals until the logs change or a new day starts", () => {
+    const weekly = vi.spyOn(TimeLogStatistics.prototype, "getWeeklyOvertimeMs");
+    const total = vi.spyOn(TimeLogStatistics.prototype, "getTotalOvertimeMs");
+    const timeLogs = [
+      doneTimeLog("2026-10-28T08:00:00", "2026-10-28T15:00:00"),
+    ];
+    const { rerender } = render(<TimeLogSummary timeLogs={timeLogs} />);
+
+    vi.setSystemTime(new Date("2026-10-28T23:59:59"));
+    rerender(<TimeLogSummary timeLogs={timeLogs} />);
+    expect(weekly).toHaveBeenCalledTimes(1);
+    expect(total).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("0 s")).toBeInTheDocument();
+
+    vi.setSystemTime(new Date("2026-10-29T00:00:00"));
+    rerender(<TimeLogSummary timeLogs={timeLogs} />);
+    expect(screen.getAllByText("-1 h")).toHaveLength(2);
+
+    rerender(<TimeLogSummary timeLogs={[]} />);
+    expect(screen.queryByText("week overtime")).toBeNull();
+    expect(screen.getByText("0 s")).toBeInTheDocument();
+  });
+
+  it("resets weekly overtime on Monday and keeps the total", () => {
+    const timeLogs = [
+      doneTimeLog("2026-10-28T08:00:00", "2026-10-28T17:00:00"),
+    ];
+    vi.setSystemTime(new Date("2026-11-01T23:59:59"));
+    const { rerender } = render(<TimeLogSummary timeLogs={timeLogs} />);
+    expect(screen.getAllByText("1 h")).toHaveLength(2);
+
+    vi.setSystemTime(new Date("2026-11-02T00:00:00"));
+    rerender(<TimeLogSummary timeLogs={timeLogs} />);
+    expect(screen.queryByText("week overtime")).toBeNull();
+    expect(screen.getByText("1 h")).toBeInTheDocument();
   });
 
   it("shows week overtime although total overtime is zero", () => {

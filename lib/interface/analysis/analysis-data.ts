@@ -12,31 +12,28 @@ import TimeOfDayDiagramDataFactory from "../../domain/insights/TimeOfDayDiagramD
 import WeekdayDiagramDataFactory from "../../domain/insights/WeekdayDiagramDataFactory";
 
 /** Everything the analysis page shows. Running time logs are left out. */
-export function analysisData(timeLogs: TimeLog[]) {
+export function analysisData(timeLogs: TimeLog[], today: Date) {
   const doneTimeLogs = timeLogs.filter((timeLog) => timeLog.isDone());
   const workdays = Workday.fromTimeLogs(doneTimeLogs);
 
   return {
-    overtime: overtimeData(doneTimeLogs),
+    overtime: overtimeData(doneTimeLogs, today),
     breaks: new BreakStatistics(workdays),
-    consistency: new StreakStatistics(workdays, new Date()),
+    consistency: new StreakStatistics(workdays, today),
     patterns: patternsData(doneTimeLogs),
   };
 }
 
-function overtimeData(doneTimeLogs: TimeLog[]) {
-  const statistics = new TimeLogStatistics(doneTimeLogs, new Date());
-  const forecast = new OvertimeForecast(doneTimeLogs, new Date());
+function overtimeData(doneTimeLogs: TimeLog[], today: Date) {
+  const statistics = new TimeLogStatistics(doneTimeLogs, today);
+  const forecast = new OvertimeForecast(doneTimeLogs, today);
 
   return {
     totalMs: statistics.getTotalOvertimeMs(),
     days: statistics.getDays(),
     weeklyAverageMs: forecast.getAverageWeeklyOvertimeMs(),
     projectedMs: forecast.getProjectedBalanceMs(),
-    history: new OvertimeDiagramDataFactory(
-      doneTimeLogs,
-      new Date()
-    ).createData(),
+    history: new OvertimeDiagramDataFactory(doneTimeLogs, today).createData(),
   };
 }
 

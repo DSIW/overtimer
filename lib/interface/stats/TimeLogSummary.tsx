@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useMemo } from "react";
+import { startOfToday } from "date-fns";
 import TimeLog from "../../domain/tracking/TimeLog";
 import Duration from "../Duration";
 import TimeLogStatistics from "../../domain/accounting/TimeLogStatistics";
@@ -10,9 +11,15 @@ interface Props {
 }
 
 export default function TimeLogSummary({ timeLogs }: Props) {
-  const timeLogStatistics = new TimeLogStatistics(timeLogs, new Date());
-  const weeklyOvertimeMs = timeLogStatistics.getWeeklyOvertimeMs();
-  const totalOvertimeMs = timeLogStatistics.getTotalOvertimeMs();
+  // A short day starts counting against the balance after local midnight.
+  const today = startOfToday().getTime();
+  const { weeklyOvertimeMs, totalOvertimeMs } = useMemo(() => {
+    const statistics = new TimeLogStatistics(timeLogs, new Date(today));
+    return {
+      weeklyOvertimeMs: statistics.getWeeklyOvertimeMs(),
+      totalOvertimeMs: statistics.getTotalOvertimeMs(),
+    };
+  }, [timeLogs, today]);
 
   const showWeekly = weeklyOvertimeMs !== 0;
 

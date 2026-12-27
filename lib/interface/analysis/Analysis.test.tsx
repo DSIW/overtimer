@@ -3,6 +3,7 @@ import { vi } from "vitest";
 import TimeLog from "../../domain/tracking/TimeLog";
 import { HOUR } from "../../domain/shared/time-units";
 import Analysis from "./Analysis";
+import YearFilter from "./filter/YearFilter";
 
 const { ratioDiagram, weekdayDiagram, overtimeDiagram } = vi.hoisted(() => ({
   ratioDiagram: vi.fn(),
@@ -79,6 +80,27 @@ describe("<Analysis /> (AnalysisPage)", () => {
     render(<Analysis timeLogs={timeLogs} />);
 
     expect(statistic("total overtime")).toHaveTextContent("-1 h");
+  });
+
+  it("reuses the selected year's analysis until the day or logs change", () => {
+    const page = (logs: TimeLog[]) => (
+      <YearFilter timeLogs={logs}>
+        {(filtered) => <Analysis timeLogs={filtered} />}
+      </YearFilter>
+    );
+    const { rerender } = render(page(timeLogs));
+    const history = lastData(overtimeDiagram);
+
+    vi.setSystemTime(new Date("2026-10-28T23:59:59"));
+    rerender(page(timeLogs));
+    expect(lastData(overtimeDiagram)).toBe(history);
+
+    vi.setSystemTime(new Date("2026-10-29T00:00:00"));
+    rerender(page(timeLogs));
+    expect(statistic("total overtime")).toHaveTextContent("-2 h");
+
+    rerender(page([]));
+    expect(statistic("total overtime")).toHaveTextContent("0 s");
   });
 
   it("counts today's overtime once today exceeds the daily target", () => {
