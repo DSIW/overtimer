@@ -1,4 +1,5 @@
-import React, { Fragment } from "react";
+import React, { Fragment, useMemo } from "react";
+import { startOfToday } from "date-fns";
 import TimeLog from "../../domain/tracking/TimeLog";
 import { analysisData } from "./analysis-data";
 import BreaksSection from "./sections/BreaksSection";
@@ -11,7 +12,11 @@ interface Props {
 }
 
 export default function Analysis({ timeLogs }: Props) {
-  const data = analysisData(timeLogs);
+  const today = startOfToday().getTime();
+  const data = useMemo(
+    () => analysisData(timeLogs, new Date(today)),
+    [timeLogs, today]
+  );
 
   return (
     <Fragment>
